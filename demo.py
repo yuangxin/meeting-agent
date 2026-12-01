@@ -1,3 +1,4 @@
+from base64 import b64encode
 from datetime import datetime, timezone
 from functools import lru_cache
 from hashlib import file_digest, sha256
@@ -5,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+from secrets import compare_digest
 from shutil import rmtree
 from tempfile import TemporaryDirectory
 from threading import RLock
@@ -14,7 +16,7 @@ from uuid import uuid4
 from dotenv import load_dotenv
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 import httpx
 from pydantic import BaseModel, Field
@@ -25,7 +27,7 @@ from transcribe import extract_audio
 
 
 ROOT = Path(__file__).resolve().parent
-HISTORY_ROOT = ROOT / "output" / "history"
+HISTORY_ROOT = Path(os.getenv("MEETING_HISTORY_ROOT", ROOT / "output" / "history"))
 RUN_ID = uuid4().hex
 TRANSCRIBING = {"extracting", "uploading", "transcribing"}
 MAX_MEDIA_BYTES = 512 * 1024 * 1024
@@ -34,6 +36,37 @@ app = FastAPI()
 app.mount("/assets", StaticFiles(directory=ROOT / "web"), name="assets")
 jobs = {}
 job_lock = RLock()
+
+
+class CloudAccess:
+    def __init__(self, app, password):
+        self.app = app
+        self.authorization = b"Basic " + b64encode(f"meeting:{password}".encode("utf-8"))
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http":
+            health_check = scope["path"] == "/healthz" and scope["method"] in {"GET", "HEAD"}
+            authorization = dict(scope["headers"]).get(b"authorization", b"")
+            if not health_check and not compare_digest(self.authorization, authorization):
+                response = Response(status_code=401, headers={
+                    "WWW-Authenticate": 'Basic realm="Meeting Agent", charset="UTF-8"',
+                    "Cache-Control": "no-store",
+                })
+                await response(scope, receive, send)
+                return
+        await self.app(scope, receive, send)
+
+
+if os.getenv("MEETING_CLOUD") == "1":
+    cloud_password = os.getenv("MEETING_ACCESS_PASSWORD", "")
+    if len(cloud_password) < 16:
+        raise RuntimeError("Cloud mode requires MEETING_ACCESS_PASSWORD of at least 16 characters.")
+    app.add_middleware(CloudAccess, password=cloud_password)
+
+
+@app.api_route("/healthz", methods=["GET", "HEAD"], include_in_schema=False)
+def health_check():
+    return Response(status_code=204)
 
 
 class TextInput(BaseModel):

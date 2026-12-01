@@ -9,13 +9,22 @@ import wave
 from fastapi.testclient import TestClient
 from imageio_ffmpeg import get_ffmpeg_exe
 
-from demo import app
+from demo import CloudAccess, app
 
 
 class DemoTest(TestCase):
     def setUp(self):
         scratch = self.enterContext(TemporaryDirectory())
         self.enterContext(patch("demo.HISTORY_ROOT", Path(scratch)))
+
+    def test_cloud_mode_protects_application_and_leaves_health_check_available(self):
+        password = "test-only-cloud-password"
+        with TestClient(CloudAccess(app, password)) as client:
+            self.assertEqual(client.get("/healthz").status_code, 204)
+            self.assertEqual(client.get("/").status_code, 401)
+            self.assertEqual(client.get("/api/history", auth=("meeting", "wrong")).status_code, 401)
+            self.assertEqual(client.get("/api/history/" + "a" * 32 + "/media").status_code, 401)
+            self.assertEqual(client.get("/api/history", auth=("meeting", password)).status_code, 200)
 
     def test_meeting_scope_persists_followups_and_keeps_evidence_separate(self):
         from demo import HISTORY_ROOT, update_job, write_job
