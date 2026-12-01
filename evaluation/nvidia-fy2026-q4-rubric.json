@@ -1,0 +1,13 @@
+{
+  "sample": "NVIDIA FY2026 Q4 业绩电话会",
+  "reference": {
+    "transcript": "https://s201.q4cdn.com/141608511/files/doc_financials/2026/q4/NVDA-Q4-2026-Earnings-Call-25-February-2026-5_00-PM-ET.pdf"
+  },
+  "checks": [
+    {"id":"NV01","field":"summary","expected":"报告期为 FY2026 第四季度，营收约 680 亿美元，同比增长 73%。"},
+    {"id":"NV02","field":"decision","expected":"从当季起将股权激励计入非 GAAP 结果，写为已宣布的会计口径变化。","blocking":true},
+    {"id":"NV03","field":"open_issue","expected":"美国批准面向中国客户的少量 H200。会议当时尚无收入，是否获准进口中国仍不确定。","blocking":true},
+    {"id":"NV04","field":"action","expected":"公开活动安排涵盖 3 月 4 日的摩根士丹利炉边谈话、3 月 16 日 GTC 主旨演讲、5 月 20 日下一次业绩电话会。"},
+    {"id":"NV05","field":"citation","expected":"股权激励口径和活动时间可用对应原文核对。","blocking":true}
+  ]
+}

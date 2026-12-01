@@ -1,0 +1,15 @@
+{
+  "sample": "结账项目例会（固定合成音频）",
+  "checks": [
+    {"id": "CO01", "field": "decision", "expected": "最终定为周五上午上线，周四仅为早期提议。", "blocking": true},
+    {"id": "CO02", "field": "action", "expected": "完成支付测试并分享结果。"},
+    {"id": "CO03", "field": "owner", "expected": "支付测试由 Maya 负责。", "blocking": true},
+    {"id": "CO04", "field": "due", "expected": "支付测试期限为周三下午五点。", "blocking": true},
+    {"id": "CO05", "field": "action", "expected": "更新客户帮助页。"},
+    {"id": "CO06", "field": "owner", "expected": "客户帮助页由 Alex 负责。", "blocking": true},
+    {"id": "CO07", "field": "due", "expected": "客户帮助页没有明确截止时间。", "blocking": true},
+    {"id": "CO08", "field": "open_issue", "expected": "首发是否覆盖免费用户没有决定。"},
+    {"id": "CO09", "field": "citation", "expected": "两项待办和最终上线决定的引用均能支持对应结论。", "blocking": true},
+    {"id": "CO10", "field": "open_issue", "expected": "帮助页未给期限只在待办字段保留待确认，不另列成一个议题。"}
+  ]
+}

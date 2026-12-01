@@ -1,0 +1,14 @@
+{
+  "sample": "Fair Threads 管理层例会（教学演示录制）",
+  "reference": {
+    "recording": "https://video.byui.edu/media/t/1_b8k7jt7c",
+    "minutes": "https://storage.ghost.io/c/40/45/40450136-5dbe-4748-876b-85962ca48e92/content/files/2025/08/CitW-D08-02-Solution-Meeting-Minutes.pdf"
+  },
+  "checks": [
+    {"id": "FT01", "field": "decision", "expected": "远程办公政策仍在讨论，没有获批或确定实施。", "blocking": true},
+    {"id": "FT02", "field": "action", "expected": "调研远程办公的可行性，包括同类公司做法以及成本和保险影响。"},
+    {"id": "FT03", "field": "owner", "expected": "Matthew 和 John 共同负责调研，两人的名字均正确。", "blocking": true},
+    {"id": "FT04", "field": "due", "expected": "在下次团队会议汇报。只按录音里的相对期限评分，参考材料里为演示补上的日历日期不作为真实截止日。", "blocking": true},
+    {"id": "FT05", "field": "citation", "expected": "待办引用能跳到实际分工及期限确认的原文。", "blocking": true}
+  ]
+}

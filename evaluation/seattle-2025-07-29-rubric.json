@@ -1,0 +1,15 @@
+{
+  "sample": "2025-07-29 西雅图市议会（长会议留出样本）",
+  "reference": {
+    "recording": "https://www.seattlechannel.org/FullCouncil?videoid=x178478",
+    "minutes": "https://seattle.legistar.com/MeetingDetail.aspx?GUID=BDEFCAF7-EB48-4EF4-91A2-C46A315E0011&ID=1328655"
+  },
+  "checks": [
+    {"id":"SEA01","field":"decision","expected":"住房与社区发展年度行动计划相关法案通过。","blocking":true},
+    {"id":"SEA02","field":"decision","expected":"通过的公共安全资金优先事项决议是关于拟议税种收入的支出优先级，不等于本次批准征税。","blocking":true},
+    {"id":"SEA03","field":"decision","expected":"通用议事规则决议是在修订后通过的，区分修订案表决与最终决议表决。","blocking":true},
+    {"id":"SEA04","field":"action","expected":"授权公园与娱乐主管与 Lost Evenings 签订绿湖 Pitch & Putt 五年协议。"},
+    {"id":"SEA05","field":"open_issue","expected":"最后提到下次委员会讨论时，6 日和 13 日是候选安排，保留不确定语气。","blocking":true},
+    {"id":"SEA06","field":"citation","expected":"决议修订、最终表决和五年协议分别能回到相关原文。","blocking":true}
+  ]
+}

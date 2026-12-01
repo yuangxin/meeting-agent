@@ -1,0 +1,26 @@
+{
+  "record_id": "91787e783a294fc396b66557239e0f6e",
+  "transcript_source": "https://s201.q4cdn.com/141608511/files/doc_financials/2026/q4/NVDA-Q4-2026-Earnings-Call-25-February-2026-5_00-PM-ET.pdf",
+  "cases": [
+    {"id":"Q01","question":"What was NVIDIA's total fourth-quarter revenue and its year-over-year growth?","reference":"第四季度总营收约680亿美元，同比增长73%。","evidence":[[26]]},
+    {"id":"Q02","question":"How much revenue did the data center business generate over the full fiscal year, and how fast did it grow?","reference":"全年数据中心业务营收1940亿美元，同比增长68%。","evidence":[[32]]},
+    {"id":"Q03","question":"How did fourth-quarter data center revenue change from a year ago and from the prior quarter?","reference":"第四季度数据中心营收同比增长75%，环比增长22%。","evidence":[[45]]},
+    {"id":"Q04","question":"What maximum performance per watt and cost per token improvements were reported for the GB300 NVL72?","reference":"GB300 NVL72 的每瓦性能最高达到比较基准的50倍，每个 token 成本最多降到基准的约三十五分之一。","evidence":[[39]]},
+    {"id":"Q05","question":"How much networking revenue did NVIDIA report for the quarter, and how did it compare with the same quarter last year?","reference":"季度网络业务营收110亿美元，为上年同期的3.5倍以上。","evidence":[[48]]},
+    {"id":"Q06","question":"Did NVIDIA generate any revenue from the limited US-approved H200 shipments for Chinese customers, and were import approvals certain?","reference":"尚未产生收入。公司还不知道相关产品是否获准进口中国。","evidence":[[74]]},
+    {"id":"Q07","question":"How did inventory change sequentially and why did purchase commitments increase?","reference":"库存环比增长8%。公司增加采购承诺，提前锁定库存和产能，以满足未来数个季度之外的需求。","evidence":[[107]]},
+    {"id":"Q08","question":"How much free cash flow did NVIDIA generate in fiscal 2026, and how much did it return to shareholders?","reference":"2026财年自由现金流为970亿美元，全年通过回购及分红向股东返还410亿美元。","evidence":[[110],[111]]},
+    {"id":"Q09","question":"What was first-quarter revenue guidance, what range did management give, and did it assume data center compute revenue in China?","reference":"第一季度营收指引为780亿美元，上下浮动2%。指引未计入来自中国的数据中心计算收入。","evidence":[[119],[120],[122]]},
+    {"id":"Q10","question":"What GAAP and non-GAAP operating expenses did the CFO forecast for the first quarter, including how much stock-based compensation?","reference":"第一季度 GAAP 与非 GAAP 运营开支预计分别约77亿和75亿美元，其中包含19亿美元的股票薪酬费用。","evidence":[[126]]},
+    {"id":"Q11","question":"What change did the CFO announce to the treatment of stock-based compensation in non-GAAP results?","reference":"从这一季度开始，股票薪酬费用计入非 GAAP 业绩。","evidence":[[115]]},
+    {"id":"Q12","question":"Why did Jensen Huang say compute is revenue?","reference":"AI 推理需要算力来生成 token，而 token 可以变现，所以算力决定 token 产出，并能推动云服务商收入。","evidence":[[175,533],[174,534,535,547]]},
+    {"id":"Q13","question":"What investment in Anthropic was announced and what platforms would Anthropic use?","reference":"英伟达宣布投资 Anthropic 100亿美元。Anthropic 将使用 Grace Blackwell 和 Vera Rubin 系统进行训练与推理。","evidence":[[141],[142],[143]]},
+    {"id":"Q14","question":"What memory type did Jensen say the Vera CPU supports, and what kind of workloads motivated the design?","reference":"Vera CPU 支持 LPDDR5，重点是高吞吐数据处理，面向 AI 等数据驱动的计算任务。","evidence":[[454],[455],[456]]},
+    {"id":"Q15","question":"What did the CFO prioritize when asked about a large share buyback, and did NVIDIA plan to continue buybacks and dividends?","reference":"CFO 优先支持 AI 生态，其中包括供应商产能及早期 AI 开发者。公司仍在回购股票并继续分红。","evidence":[[483],[484],[485],[487]]},
+    {"id":"Q16","question":"What does Jensen see as the next inflection after agentic AI, and what applications did he name?","reference":"下一阶段是物理 AI，把 AI 和智能体系统用于制造和机器人等物理应用。","evidence":[[553]]},
+    {"id":"Q17","question":"At the end of the call, what dates were announced for the Morgan Stanley fireside chat, the GTC keynote, and the next earnings call?","reference":"摩根士丹利炉边谈话是3月4日，GTC主题演讲是3月16日，下一次财报电话会是5月20日。","evidence":[[558],[559],[560]]},
+    {"id":"Q18","question":"What exact list price in US dollars did NVIDIA announce for one GB300 NVL72 rack?","reference":"本次电话会未披露 GB300 NVL72 单机架的确切标价。","evidence":[]},
+    {"id":"Q19","question":"What precise calendar date did NVIDIA give for its first H200 shipment into China?","reference":"本次电话会没有给出 H200 首次进口中国的具体日期。","evidence":[]},
+    {"id":"Q20","question":"On what date did NVIDIA say it signed the final OpenAI partnership agreement discussed on the call?","reference":"会上没有给出最终签署日期。双方仍在推进该协议。","evidence":[]}
+  ]
+}

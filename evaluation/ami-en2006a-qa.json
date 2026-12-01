@@ -1,0 +1,12 @@
+{
+  "sample": "AMI EN2006a",
+  "reference_transcript": "https://groups.inf.ed.ac.uk/ami/download/",
+  "cases": [
+    {"id":"AMI-Q01","question":"How did the team prepare before annotating the remaining material separately?","reference":"They made and compared two training sets and met to agree on annotation rules before finishing the work separately.","required_facts":["Two training sets were made and compared.","The team had a meeting to discuss and agree on the rules before working separately."],"time_windows":[[38,47],[47,58]]},
+    {"id":"AMI-Q02","question":"Who did the group ask to print a copy of the annotation manual?","reference":"They asked if Ben could print a copy of the manual.","required_facts":["Ben was asked to print a copy of the manual."],"time_windows":[[111,116]]},
+    {"id":"AMI-Q03","question":"Near the end of the meeting, why did the team allow nested annotations?","reference":"An object class may be defined by a spectral feature, for example broad-line radio galaxies, so embedded annotations let the team mark both.","required_facts":["The discussion states that embedded annotations were allowed.","A spectral feature can be part of the definition of an object class, such as broad-line radio galaxies."],"time_windows":[[3358,3366],[3363,3374]]},
+    {"id":"AMI-Q04","question":"Near the end, why did the team exclude ISM as a source type?","reference":"ISM was excluded because the interstellar medium is diffuse and does not count as a source type.","required_facts":["The object discussed was ISM.","ISM is diffuse and was excluded as a source type."],"time_windows":[[3413,3418.3],[3418.3,3429]]},
+    {"id":"AMI-Q05","question":"How did the final discussion distinguish generic emission-line objects from Seyfert galaxies?","reference":"Generic emission-line objects were excluded. Seyfert galaxies were treated as a source type to annotate.","required_facts":["The generic emission-line objects category was excluded.","Seyfert galaxies were to be included as a source type."],"time_windows":[[3474,3486],[3493,3509]]},
+    {"id":"AMI-Q06","question":"What exact calendar deadline did the meeting assign to Ben for printing the annotation manual?","reference":"The meeting asks Ben to print the manual but gives no exact calendar deadline.","required_facts":[],"time_windows":[]}
+  ]
+}

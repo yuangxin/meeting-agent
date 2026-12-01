@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meeting Agent · 会议纪要</title>
+  <link rel="stylesheet" href="/assets/style.css?v=6">
+  <script defer src="/assets/app.js?v=8"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="frame header-inner">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        Meeting Agent
+      </div>
+      <nav class="workspace-tabs" aria-label="会议视图">
+        <button type="button" data-view="notes" aria-controls="view-notes" aria-pressed="true">纪要</button>
+        <button type="button" data-view="source" aria-controls="view-source" aria-pressed="false">原文</button>
+        <button type="button" data-view="ask" aria-controls="view-ask" aria-pressed="false">问答</button>
+      </nav>
+      <button type="button" class="new-meeting" id="new-meeting"><span aria-hidden="true">+</span> 新建会议</button>
+    </div>
+  </header>
+  <main class="frame workspace">
+      <aside class="panel source-panel" aria-labelledby="upload-heading">
+        <h2 id="upload-heading">上传文件</h2>
+        <div id="media-source">
+          <label class="drop" id="drop">
+            <input type="file" id="file" accept=".mp3,.m4a,.wav,.mp4,.mov,.webm,.mkv,.m4v,.avi">
+            <strong>拖入录音或录像</strong>
+            <span class="pick">或选择文件</span>
+            <span class="formats">MP3、M4A、WAV、MP4 等 · 最大 512 MB</span>
+          </label>
+          <div class="recording">
+            <h2>录音与录像</h2>
+            <p id="selected" class="selected" hidden></p>
+            <video id="player" controls preload="metadata" aria-label="会议录像" hidden></video>
+            <audio id="audio-player" controls preload="metadata" aria-label="会议录音" hidden></audio>
+          </div>
+          <label class="template-label" id="template-label" hidden>纪要类型
+            <select id="template"><option value="meeting">会议</option><option value="interview">访谈</option></select>
+          </label>
+          <details class="speaker-options" id="speaker-options" hidden>
+            <summary>区分发言人</summary>
+            <label for="speaker-count">预计发言人数</label>
+            <input id="speaker-count" type="number" min="2" max="100" step="1" placeholder="留空则不开启">
+          </details>
+          <button type="button" id="start" disabled>转写并生成纪要</button>
+          <p class="note">文件和结果保存在本机。百炼接收音轨，DeepSeek 接收转写文本用于生成纪要和问答。</p>
+          <div class="progress" id="progress-box" hidden>
+            <progress id="progress" max="100" aria-label="转写进度"></progress>
+          </div>
+          <p id="status" class="status" role="status" hidden></p>
+          <p id="upload-feedback" class="status" role="status" hidden></p>
+          <button type="button" class="secondary" id="retry-transcription" hidden>重试转写</button>
+        </div>
+        <section class="history" aria-labelledby="history-heading">
+          <h2 id="history-heading">历史记录</h2>
+          <select id="project-filter" aria-label="按项目筛选会议" hidden></select>
+          <p id="history-status" class="status" role="status"></p>
+          <ul id="history-list"></ul>
+        </section>
+      </aside>
+      <section class="panel content-panel" aria-labelledby="workspace-title">
+        <div class="workspace-title">
+          <div>
+            <p id="record-kind" class="record-kind" hidden></p>
+            <h1 id="workspace-title">会议纪要</h1>
+            <p id="summary" class="source-meta" hidden></p>
+          </div>
+          <div class="note-actions">
+            <button type="button" class="secondary" id="assign-project" hidden>归入项目</button>
+            <button type="button" class="secondary" id="rename-record" hidden>改名</button>
+            <button type="button" class="secondary" id="delete-record" hidden>删除</button>
+          </div>
+        </div>
+        <div id="empty" class="empty">
+          <span class="mark empty-mark" aria-hidden="true"></span>
+          <h2 id="empty-title">等待上传会议录音或录像</h2>
+          <p id="empty-text">转写完成后，这里会显示会议决策、待办和原文。你也可以针对会议内容提问。</p>
+          <button type="button" id="empty-upload">选择录音或录像</button>
+        </div>
+        <div id="ai-panel" hidden>
+          <aside id="evidence-panel" aria-labelledby="evidence-heading" hidden>
+            <div class="view-heading">
+              <h2 id="evidence-heading" tabindex="-1">原文出处</h2>
+              <button id="close-evidence" type="button" class="secondary">关闭</button>
+            </div>
+            <p id="evidence-meta" class="note"></p>
+            <video id="evidence-video" controls preload="metadata" aria-label="出处录像" hidden></video>
+            <audio id="evidence-audio" controls preload="metadata" aria-label="出处录音" hidden></audio>
+            <p id="evidence-text"></p>
+            <button id="open-evidence-source" type="button" class="secondary">查看完整原文</button>
+          </aside>
+          <section class="workspace-view" id="view-notes" aria-label="纪要">
+            <div class="view-heading">
+              <h2 id="notes-heading">会议概览</h2>
+              <div class="note-actions">
+                <button type="button" id="analyze" hidden>重试生成纪要</button>
+                <button type="button" class="secondary" id="previous-notes" hidden>下载上一版</button>
+                <button type="button" class="secondary" id="edit-notes" hidden>编辑</button>
+                <button type="button" class="secondary" id="copy-notes" hidden>复制纪要</button>
+                <button type="button" class="secondary" id="export-notes" hidden>导出 Markdown</button>
+              </div>
+            </div>
+            <p id="ai-status" class="status" role="status" hidden></p>
+            <p id="copy-status" class="status" role="status" hidden></p>
+            <form id="notes-editor" hidden>
+              <p class="note">校对只修改纪要，保留条目的原始时间戳。问答仍以转写原文为依据。</p>
+              <div id="note-fields"></div>
+              <div class="note-actions"><button type="submit" id="save-notes">保存修改</button><button type="button" class="secondary" id="cancel-edit">取消</button></div>
+              <p id="edit-status" class="status" role="status" hidden></p>
+            </form>
+            <div id="notes" hidden>
+              <section class="overview-card" aria-labelledby="overview-heading">
+                <h3 id="overview-heading">摘要</h3>
+                <p id="overview"></p>
+              </section>
+              <nav class="note-index" id="note-index" aria-labelledby="note-index-heading" hidden>
+                <h3 id="note-index-heading">本篇目录</h3>
+                <ol id="note-index-list"></ol>
+              </nav>
+              <article class="note-article" aria-labelledby="notes-heading">
+                <section id="decisions-group" hidden><h3>已定决策</h3><ul id="decisions" class="point-grid"></ul></section>
+                <section id="action-items-group" hidden><h3>待办</h3><ul id="action-items" class="point-grid"></ul></section>
+                <section id="open-issues-group" hidden><h3>未决问题</h3><ul id="open-issues" class="point-grid"></ul></section>
+                <section id="interview-qa-group" hidden><h3>访谈问答</h3><ul id="interview-qa" class="point-grid"></ul></section>
+                <section id="sections-group" hidden><h3>内容脉络</h3><ol id="sections" class="section-list"></ol></section>
+                <section id="points-group" hidden><h3 id="points-heading">关键要点</h3><ul id="points" class="point-grid"></ul></section>
+                <section id="follow-ups-group" hidden><h3>后续事项</h3><ul id="follow-ups" class="point-grid"></ul></section>
+              </article>
+            </div>
+          </section>
+          <section class="workspace-view" id="view-source" aria-label="原文" hidden>
+            <div class="view-heading">
+              <h2>原文</h2>
+              <div class="note-actions">
+                <button type="button" class="secondary" id="correct-source" aria-pressed="false">校对原文</button>
+                <button type="button" class="secondary" id="export-transcript" hidden>下载原文 TXT</button>
+                <button type="button" class="secondary" id="download" hidden>下载原文 JSON</button>
+              </div>
+            </div>
+            <div class="source-tools">
+              <input type="search" id="source-search" aria-label="搜索原文" placeholder="搜索原文或发言人">
+              <button type="button" class="secondary" id="previous-match" disabled>上一个</button>
+              <button type="button" class="secondary" id="next-match" disabled>下一个</button>
+              <span id="search-count" class="note" role="status"></span>
+            </div>
+            <details id="speaker-editor" hidden><summary>编辑发言人名称</summary><div id="speaker-fields"></div><p id="speaker-status" class="status" role="status" hidden></p></details>
+            <p id="correction-status" class="status" role="status" hidden></p>
+            <ol id="segments" class="segments" aria-label="原文片段"></ol>
+          </section>
+          <section class="workspace-view" id="view-ask" aria-label="问答" hidden>
+            <div class="view-heading"><h2>会议问答</h2></div>
+            <p id="question-status" class="status" role="status" hidden></p>
+            <ol id="question-turns" aria-label="本场会议的问答历史"></ol>
+            <p id="question-progress" class="status" role="status" hidden>正在查找原文依据…</p>
+            <section class="question-library" aria-labelledby="suggestions-title">
+              <h3 id="suggestions-title">推荐问题</h3>
+              <div id="suggestions"></div>
+            </section>
+            <form id="ask-form">
+              <label for="ask-input">针对原文提问</label>
+              <div class="ask-row">
+                <input id="ask-input" maxlength="500" placeholder="例如：会议最后决定了什么？">
+                <button type="submit" id="ask">提问</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+  </main>
+</body>
+</html>

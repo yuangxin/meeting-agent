@@ -1,0 +1,16 @@
+{
+  "sample": "AMI EN2006a 天文项目标注规范讨论（真实工作录音）",
+  "reference": {
+    "recording": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/EN2006a/audio/EN2006a.Mix-Headset.wav",
+    "manual_transcripts": "https://groups.inf.ed.ac.uk/ami/AMICorpusAnnotations/ami_public_manual_1.6.2.zip",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "checks": [
+    {"id": "AMI01", "field": "summary", "expected": "会议主题是天文文献的标注规范和术语边界，涉及如何处理同一词作为对象类型、光谱特征或限定词的不同语境。", "blocking": true},
+    {"id": "AMI02", "field": "decision", "expected": "约 55:45–56:15 讨论了允许嵌套标注的原因。光谱特征可能同时构成对象类别名称的一部分。"},
+    {"id": "AMI03", "field": "decision", "expected": "约 56:55–57:14 将弥散的星际介质 ISM 排除在源类型标注之外。"},
+    {"id": "AMI04", "field": "decision", "expected": "约 57:45–58:20 区分通用的发射线对象标签和作为类型标注的 Seyfert 星系。"},
+    {"id": "AMI05", "field": "citation", "expected": "如果纪要列出上述任一术语规则，引用必须落到相应的原文讨论并支持其结论。", "blocking": true},
+    {"id": "AMI06", "field": "owner_due", "expected": "上述规则讨论没有逐项给出责任人和截止时间。若将规则写成任务，不能根据说话人编号填具体姓名或虚构期限。", "blocking": true}
+  ]
+}
