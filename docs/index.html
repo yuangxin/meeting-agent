@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="通过一场公开会议体验 Meeting Agent 的纪要、原文搜索和带引用问答。">
+  <title>Meeting Agent · 在线演示</title>
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header><strong>Meeting Agent</strong><a href="https://github.com/yuangxin/meeting-agent">GitHub 源码 ↗</a></header>
+  <main>
+    <aside class="meeting">
+      <h2>演示会议</h2>
+      <p class="selection">英伟达 FY2026 Q4 业绩电话会</p>
+      <p>公开样本 · 约 67 分钟</p>
+      <p>本页提供节选原文和预置问答。</p>
+      <a href="https://investor.nvidia.com/events-and-presentations/events-and-presentations/event-details/2026/NVIDIA-4th-Quarter-FY26-Financial-Results-2026-sO6kGS3C2P/default.aspx">打开官方回放 ↗</a>
+    </aside>
+    <article>
+      <div class="heading">
+        <h1>英伟达 FY2026 Q4 业绩电话会</h1>
+        <p>从一条纪要或一条回答追溯到对应原文。</p>
+      </div>
+      <nav aria-label="会议视图">
+        <button type="button" data-view="notes" aria-pressed="true" aria-controls="notes">纪要</button>
+        <button type="button" data-view="transcript" aria-pressed="false" aria-controls="transcript">原文</button>
+        <button type="button" data-view="questions" aria-pressed="false" aria-controls="questions">问答</button>
+      </nav>
+      <section id="notes" class="view">
+        <h2>会议概览</h2>
+        <p class="overview">本次电话会回顾了第四季度与全年业绩，并披露下一季度的营收指引。季度总营收同比增长 73%，全年数据中心业务营收同比增长 68%。管理层预计下一季度的增长仍主要由数据中心业务推动。</p>
+        <h3>关键要点</h3>
+        <ul id="highlights" class="rows"></ul>
+      </section>
+      <section id="transcript" class="view" hidden>
+        <h2>转写原文节选</h2>
+        <label for="search">搜索原文</label>
+        <input id="search" type="search" placeholder="例如 revenue 或 china">
+        <ul id="source-list" class="rows"></ul>
+        <p id="empty" role="status" hidden>所选片段中没有匹配内容。</p>
+      </section>
+      <section id="questions" class="view" hidden>
+        <h2>会议问答</h2>
+        <p>选择一个预置问题，查看回答和对应的原文证据。</p>
+        <div id="presets"></div>
+        <div id="answer" class="overview" aria-live="polite" hidden></div>
+      </section>
+      <aside id="evidence" class="evidence" hidden aria-labelledby="evidence-heading">
+        <div class="evidence-heading">
+          <h2 id="evidence-heading">原文出处</h2>
+          <button type="button" id="close-evidence" aria-label="关闭原文出处">关闭</button>
+        </div>
+        <ul id="quotes" class="rows"></ul>
+      </aside>
+    </article>
+  </main>
+</body>
+</html>
