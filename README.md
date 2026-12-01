@@ -4,6 +4,21 @@
 
 拖入文件后，Meeting Agent 自动转写并生成会议概览、决策、待办和未决问题。点击引用即可定位到原文和播放时间，也可以继续追问本场会议。
 
+## 界面演示
+
+以下截图使用英伟达 FY2026 Q4 公开业绩电话会。可以从纪要打开时间戳，也可以在问答页查看回答引用的原句。
+
+![纪要工作台，展示会议摘要、决策、时间戳和章节目录](docs/images/meeting-notes.png)
+
+<details>
+<summary>查看原文和问答界面</summary>
+
+![原文页面，展示逐句转写、时间戳、搜索和校对入口](docs/images/meeting-transcript.png)
+
+![问答页面，展示回答、时间戳引用和原文出处侧栏](docs/images/meeting-qa.png)
+
+</details>
+
 ## 功能
 
 | 使用场景 | 功能 |
