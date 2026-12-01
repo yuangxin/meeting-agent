@@ -126,10 +126,14 @@ progress { display: block; width: 100%; height: .55rem; margin-top: .8rem; accen
 #project-filter { width: 100%; margin-top: .65rem; padding: .4rem; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--paper); font: inherit; font-size: .84rem; }
 #assign-project { max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #history-list { margin: .65rem 0 0; padding: 0; list-style: none; }
+#history-list li { display: grid; grid-template-columns: minmax(0, 1fr) 2.25rem; gap: .2rem; align-items: center; }
 #history-list li + li { margin-top: .25rem; }
-#history-list button { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; width: 100%; padding: .6rem .65rem; background: transparent; color: var(--ink); text-align: left; font-size: .86rem; }
-#history-list button:hover { background: var(--surface); }
-#history-list button[aria-pressed="true"] { background: var(--selection); color: var(--accent-dark); }
+#history-list .history-open { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; width: 100%; padding: .6rem .65rem; background: transparent; color: var(--ink); text-align: left; font-size: .86rem; }
+#history-list .history-open:hover { background: var(--surface); }
+#history-list .history-open[aria-pressed="true"] { background: var(--selection); color: var(--accent-dark); }
+#history-list .history-delete { width: 2.25rem; height: 2.25rem; padding: 0; background: transparent; color: var(--muted); }
+#history-list .history-delete svg { width: 1.05rem; height: 1.05rem; }
+#history-list .history-delete:hover:not(:disabled), #history-list .history-delete:focus-visible { background: #fff1f1; color: #a52a34; }
 #history-list strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 #history-list span { color: var(--muted); font-size: .74rem; font-weight: 400; }
 .empty {

@@ -34,6 +34,7 @@ let completedAnalysis;
 let sourceEditing = false;
 let sourceEditor;
 let busy = false;
+const deletingRecords = new Set();
 let notesRevision = 0;
 let speakerNames = {};
 let searchMatches = [];
@@ -227,7 +228,7 @@ async function watchRecord(id, version) {
       }
       activeJob = job;
       showProject();
-      const processing = Boolean(stateLabels[job.status]) || job.analysis_status === "running";
+      const processing = recordProcessing(job);
       element("delete-record").hidden = processing;
       if (job.status === "failed") {
         element("empty-title").textContent = "转写失败";
@@ -305,6 +306,10 @@ function historyLabel(record) {
   return record.analysis_status === "complete" ? "已完成" : "已转写";
 }
 
+function recordProcessing(record) {
+  return Boolean(stateLabels[record.status]) || record.analysis_status === "running";
+}
+
 async function refreshHistory() {
   try {
     historyRecords = await requestJson("/api/history");
@@ -326,6 +331,7 @@ function renderHistory() {
     const row = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
+    button.className = "history-open";
     button.setAttribute("aria-pressed", String(record.id === activeId));
     const title = document.createElement("strong");
     title.textContent = record.title;
@@ -335,7 +341,15 @@ function renderHistory() {
     detail.textContent = [date, historyLabel(record), record.project].filter(Boolean).join(" · ");
     button.append(title, detail);
     button.addEventListener("click", () => openRecord(record.id));
-    row.append(button);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "history-delete";
+    remove.disabled = recordProcessing(record) || deletingRecords.has(record.id);
+    remove.title = recordProcessing(record) ? "处理完成后可以删除" : "删除会议";
+    remove.setAttribute("aria-label", `删除会议：${record.title}`);
+    remove.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v6m4-6v6"/></svg>';
+    remove.addEventListener("click", () => deleteMeetingRecord(record));
+    row.append(button, remove);
     return row;
   });
   element("history-list").replaceChildren(...rows);
@@ -384,24 +398,36 @@ element("rename-record").addEventListener("click", async () => {
   }
 });
 
-element("delete-record").addEventListener("click", async () => {
-  const id = activeId;
-  if (!activeJob || busy || !window.confirm("永久删除这条记录、本地录音或录像及纪要？")) return;
-  const mediaUrl = player?.getAttribute("src");
+async function deleteMeetingRecord(record) {
+  if (!record || busy || deletingRecords.has(record.id) || recordProcessing(record)) return;
+  const { id, title } = record;
+  if (!window.confirm(`永久删除「${title}」以及项目内的音视频副本、转写和纪要？`)) return;
+  deletingRecords.add(id);
+  renderHistory();
+  const mediaPlayer = id === activeId ? player : undefined;
+  if (id === activeId) closeEvidence();
+  const mediaUrl = mediaPlayer?.getAttribute("src");
   if (mediaUrl) {
-    player.removeAttribute("src");
-    player.load();
+    mediaPlayer.removeAttribute("src");
+    mediaPlayer.load();
   }
+  let errorMessage;
   try {
     await requestJson(`/api/history/${id}`, "DELETE");
     if (id === activeId) resetView();
-    refreshHistory();
+    historyRecords = historyRecords.filter((item) => item.id !== id);
   } catch (error) {
-    if (id === activeId) {
-      if (mediaUrl) player.src = mediaUrl;
-      message(error.message, true);
-    }
+    if (id === activeId && mediaUrl) mediaPlayer.src = mediaUrl;
+    errorMessage = error.message;
   }
+  deletingRecords.delete(id);
+  renderHistory();
+  if (errorMessage) screenMessage("history-status", errorMessage, true);
+  else refreshHistory();
+}
+
+element("delete-record").addEventListener("click", () => {
+  if (activeJob) deleteMeetingRecord({ ...activeJob, id: activeId });
 });
 
 element("retry-transcription").addEventListener("click", async () => {
