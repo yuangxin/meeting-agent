@@ -1,0 +1,68 @@
+[
+  {
+    "start": 0.0,
+    "speaker": "Emma",
+    "text": "Let's confirm the rollout plan for the new checkout. Today we need a launch date, owners, and a decision on which customers are included.",
+    "translation": "今天确认新结账功能的上线时间、任务负责人和首发范围。"
+  },
+  {
+    "start": 11.73,
+    "speaker": "Emma",
+    "text": "I originally proposed Thursday morning. Is that still realistic?",
+    "translation": "我原来提议周四上午上线。这个时间还来得及吗？"
+  },
+  {
+    "start": 18.06,
+    "speaker": "Maya",
+    "text": "Thursday is too early. We still need to test card payments, refunds, and the retry after a failed payment.",
+    "translation": "周四太早。我们还要测试银行卡支付、退款和支付失败后的重试。"
+  },
+  {
+    "start": 27.93,
+    "speaker": "Maya",
+    "text": "I can run those tests and share the results by Wednesday at five in the afternoon.",
+    "translation": "我负责做这些测试，周三下午五点前分享结果。"
+  },
+  {
+    "start": 34.4,
+    "speaker": "Alex",
+    "text": "I'll update the help page with the new checkout steps and add a section on how to retry a failed payment.",
+    "translation": "我会更新帮助中心的结账操作说明，补上支付失败后的重试指引。"
+  },
+  {
+    "start": 42.52,
+    "speaker": "Emma",
+    "text": "We haven't set a deadline for the help page. Alex, let's confirm it after support reviews the draft.",
+    "translation": "帮助页的截止时间还没定。Alex，等客服团队看过草稿再确认。"
+  },
+  {
+    "start": 52.04,
+    "speaker": "Maya",
+    "text": "If the payment tests fail, we should pause the rollout and review the blocking issue together.",
+    "translation": "如果支付测试没通过，就暂停上线，一起处理阻断问题。"
+  },
+  {
+    "start": 59.23,
+    "speaker": "Emma",
+    "text": "Agreed. The launch is Friday morning, provided the payment tests pass. The Thursday proposal is canceled.",
+    "translation": "同意。支付测试通过后，周五上午上线。取消周四的提议。"
+  },
+  {
+    "start": 69.6,
+    "speaker": "Alex",
+    "text": "Will free plan customers get the new checkout in the first release? Support needs to know before announcing it.",
+    "translation": "免费版用户会纳入首发吗？客服需要在发布公告前知道范围。"
+  },
+  {
+    "start": 78.89,
+    "speaker": "Emma",
+    "text": "That is still open. Let's decide at the next rollout review. The launch plan stays the same for now.",
+    "translation": "首发是否覆盖免费版用户还没决定，下次上线评审再定。当前上线计划照旧。"
+  },
+  {
+    "start": 88.16,
+    "speaker": "Emma",
+    "text": "To recap, Maya owns payment testing, Alex owns the help page, and we will revisit the free plan rollout at the next review.",
+    "translation": "确认一下，Maya 负责支付测试，Alex 负责更新帮助页，免费版首发范围下次再讨论。"
+  }
+]

@@ -1,55 +1,95 @@
-const segments = {
-  quarter: ["02:14.5", "Total revenue of 68 billion was up 73% year over year accelerating from Q3."],
-  year: ["03:12.8", "On a full year basis data center generated revenue of 194 billion up 68% year over year."],
-  forecast: ["18:40.4", "Total revenue is expected to be 78 billion."],
-  range: ["18:44.6", "Plus or minus 2%."],
-  growth: ["18:46.7", "We expect most of our growth to be driven by data center consistent with last quarter."],
-  china: ["18:52.0", "We are not assuming any data center compute revenue from China in our outlook."],
-};
+const noteGroups = [
+  ["决策", [
+    ["支付测试通过后，周五上午上线。取消原定周四的提议。", [7]],
+    ["如果支付测试失败，暂停上线并一起处理阻断问题。", [6, 7]],
+  ]],
+  ["待办", [
+    ["Maya · 周三 17:00 前完成支付测试并分享结果。测试覆盖银行卡支付、退款和失败重试。", [2, 3]],
+    ["Alex · 更新帮助页和失败重试指引。客服审核草稿后再确定截止时间。", [4, 5]],
+  ]],
+  ["未决事项", [
+    ["免费版用户是否纳入首发，留到下次上线评审决定。", [8, 9]],
+  ]],
+];
 
-const items = [
-  {
-    summary: "第四季度总营收为 680 亿美元，同比增长 73%。",
-    question: "第四季度营收是多少？",
-    references: ["quarter"],
-  },
-  {
-    summary: "全年数据中心业务营收为 1,940 亿美元，同比增长 68%。",
-    question: "全年数据中心业务表现如何？",
-    references: ["year"],
-  },
-  {
-    summary: "下一季度营收指引为 780 亿美元，上下浮动 2%。指引未计入来自中国的数据中心计算收入。",
-    question: "下一季度指引是多少？是否计入中国收入？",
-    references: ["forecast", "range", "china"],
-  },
+const questions = [
+  ["最终什么时候上线？", "团队决定周五上午上线，前提是支付测试通过。周四上午是早期提议，已取消。", [1, 7]],
+  ["为什么推迟上线？", "因为银行卡支付、退款和支付失败后的重试还没测完。测试无法通过时，团队会暂停上线。", [2, 6, 7]],
+  ["下一步谁负责什么？", "Maya 负责支付测试，周三 17:00 前分享结果。Alex 负责更新帮助页，期限要等客服审核草稿后再确定。", [3, 4, 5]],
+  ["免费版用户纳入首发了吗？", "会议尚未决定。团队会在下一次上线评审确定首发范围。", [8, 9]],
+  ["会议确定了哪些发布指标？", "会议提到了上线条件和支付测试项，没有给出转化率、故障率等量化发布指标。", []],
 ];
 
 const byId = (id) => document.getElementById(id);
 const viewButtons = document.querySelectorAll("[data-view]");
 const evidence = byId("evidence");
+const recording = byId("recording");
+let segments = [];
 let evidenceTrigger;
+let selectedSegment;
 
-function quoteRow(id) {
-  const [time, quote] = segments[id];
+function formatTime(seconds) {
+  const minutes = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const remainder = String(Math.floor(seconds % 60)).padStart(2, "0");
+  return minutes + ":" + remainder;
+}
+
+function seek(index) {
+  selectedSegment = index;
+  if (recording.readyState) recording.currentTime = segments[index].start;
+  byId("playing-from").textContent = "录音定位到 " + formatTime(segments[index].start);
+}
+
+recording.addEventListener("loadedmetadata", () => {
+  if (selectedSegment !== undefined) recording.currentTime = segments[selectedSegment].start;
+});
+
+function selectView(view) {
+  for (const button of viewButtons) {
+    const selected = button.dataset.view === view;
+    button.setAttribute("aria-pressed", String(selected));
+    byId(button.dataset.view).hidden = !selected;
+  }
+  evidence.hidden = true;
+}
+
+function quoteRow(index, transcript = false) {
+  const segment = segments[index];
   const row = document.createElement("li");
-  const stamp = document.createElement("time");
-  stamp.textContent = time;
-  row.append(stamp, quote);
+  const stamp = document.createElement(transcript ? "button" : "time");
+  stamp.textContent = formatTime(segment.start);
+  if (transcript) {
+    row.id = "segment-" + index;
+    row.tabIndex = -1;
+    stamp.type = "button";
+    stamp.className = "cite";
+    stamp.addEventListener("click", () => seek(index));
+  }
+  const speaker = document.createElement("span");
+  speaker.className = "speaker";
+  speaker.textContent = segment.speaker;
+  const quote = document.createElement("p");
+  quote.className = "quote";
+  quote.lang = "en";
+  quote.textContent = segment.text;
+  const translation = document.createElement("p");
+  translation.className = "translation";
+  translation.textContent = segment.translation;
+  row.append(stamp, speaker, quote, translation);
   return row;
 }
 
 function citations(references) {
-  return references.map((id) => {
+  return references.map((index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "cite";
-    button.textContent = segments[id][0];
-    button.setAttribute("aria-label", `查看 ${button.textContent} 的原文出处`);
+    button.textContent = formatTime(segments[index].start);
+    button.setAttribute("aria-label", "查看 " + button.textContent + " 的原文出处");
     button.addEventListener("click", () => {
       evidenceTrigger = button;
-      const adjacent = id === "forecast" || id === "range" ? ["forecast", "range"] : [id];
-      byId("quotes").replaceChildren(...adjacent.map(quoteRow));
+      seek(index);
+      byId("quotes").replaceChildren(quoteRow(index));
       evidence.hidden = false;
       byId("close-evidence").focus({ preventScroll: true });
       evidence.scrollIntoView({ block: "nearest" });
@@ -59,14 +99,7 @@ function citations(references) {
 }
 
 for (const tab of viewButtons) {
-  tab.addEventListener("click", () => {
-    for (const button of viewButtons) {
-      const selected = button === tab;
-      button.setAttribute("aria-pressed", String(selected));
-      byId(button.dataset.view).hidden = !selected;
-    }
-    evidence.hidden = true;
-  });
+  tab.addEventListener("click", () => selectView(tab.dataset.view));
 }
 
 byId("close-evidence").addEventListener("click", () => {
@@ -74,35 +107,76 @@ byId("close-evidence").addEventListener("click", () => {
   evidenceTrigger?.focus();
 });
 
+byId("play-evidence").addEventListener("click", () => {
+  seek(selectedSegment);
+  recording.play().catch(() => {
+    byId("playing-from").textContent = "录音无法播放，请重试。";
+  });
+});
+
+byId("open-source").addEventListener("click", () => {
+  selectView("transcript");
+  byId("search").value = "";
+  renderTranscript();
+  byId("segment-" + selectedSegment)?.focus();
+});
+
 function renderTranscript() {
   const search = byId("search").value.trim().toLowerCase();
-  const matches = Object.keys(segments).filter((id) => segments[id].join(" ").toLowerCase().includes(search));
-  byId("source-list").replaceChildren(...matches.map(quoteRow));
+  const matches = segments.flatMap((segment, index) => {
+    const text = [segment.speaker, segment.text, segment.translation].join(" ").toLowerCase();
+    return text.includes(search) ? [quoteRow(index, true)] : [];
+  });
+  byId("source-list").replaceChildren(...matches);
   byId("empty").hidden = matches.length > 0;
 }
 
-byId("search").addEventListener("input", renderTranscript);
-renderTranscript();
+function renderCase() {
+  for (const [title, notes] of noteGroups) {
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    const list = document.createElement("ul");
+    list.className = "rows";
+    for (const [summary, references] of notes) {
+      const row = document.createElement("li");
+      const links = document.createElement("div");
+      links.append(...citations(references));
+      row.append(summary, links);
+      list.append(row);
+    }
+    byId("notes-groups").append(heading, list);
+  }
 
-for (const item of items) {
-  const point = document.createElement("li");
-  const references = document.createElement("div");
-  references.append(...citations(item.references));
-  point.append(item.summary, references);
-  byId("highlights").append(point);
+  for (const [question, summary, references] of questions) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = question;
+    button.setAttribute("aria-pressed", "false");
+    byId("presets").append(button);
+    button.addEventListener("click", () => {
+      for (const preset of byId("presets").children) preset.setAttribute("aria-pressed", String(preset === button));
+      evidence.hidden = true;
+      const answer = byId("answer");
+      const links = document.createElement("div");
+      links.append(...citations(references));
+      answer.replaceChildren(summary, links);
+      answer.hidden = false;
+    });
+  }
 
-  const question = document.createElement("button");
-  question.type = "button";
-  question.textContent = item.question;
-  question.setAttribute("aria-pressed", "false");
-  byId("presets").append(question);
-  question.addEventListener("click", () => {
-    for (const button of byId("presets").children) button.setAttribute("aria-pressed", String(button === question));
-    evidence.hidden = true;
-    const answer = byId("answer");
-    const references = document.createElement("div");
-    references.append(...citations(item.references));
-    answer.replaceChildren(item.summary, references);
-    answer.hidden = false;
-  });
+  byId("search").addEventListener("input", renderTranscript);
+  renderTranscript();
 }
+
+fetch("demo-transcript.json")
+  .then((response) => {
+    if (!response.ok) throw new Error("Demo transcript unavailable");
+    return response.json();
+  })
+  .then((data) => {
+    segments = data;
+    renderCase();
+  })
+  .catch(() => {
+    byId("load-error").hidden = false;
+  });
