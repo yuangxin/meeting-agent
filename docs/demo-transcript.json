@@ -1,68 +1,15 @@
 [
-  {
-    "start": 0.0,
-    "speaker": "Emma",
-    "text": "Let's confirm the rollout plan for the new checkout. Today we need a launch date, owners, and a decision on which customers are included.",
-    "translation": "今天确认新结账功能的上线时间、任务负责人和首发范围。"
-  },
-  {
-    "start": 11.73,
-    "speaker": "Emma",
-    "text": "I originally proposed Thursday morning. Is that still realistic?",
-    "translation": "我原来提议周四上午上线。这个时间还来得及吗？"
-  },
-  {
-    "start": 18.06,
-    "speaker": "Maya",
-    "text": "Thursday is too early. We still need to test card payments, refunds, and the retry after a failed payment.",
-    "translation": "周四太早。我们还要测试银行卡支付、退款和支付失败后的重试。"
-  },
-  {
-    "start": 27.93,
-    "speaker": "Maya",
-    "text": "I can run those tests and share the results by Wednesday at five in the afternoon.",
-    "translation": "我负责做这些测试，周三下午五点前分享结果。"
-  },
-  {
-    "start": 34.4,
-    "speaker": "Alex",
-    "text": "I'll update the help page with the new checkout steps and add a section on how to retry a failed payment.",
-    "translation": "我会更新帮助中心的结账操作说明，补上支付失败后的重试指引。"
-  },
-  {
-    "start": 42.52,
-    "speaker": "Emma",
-    "text": "We haven't set a deadline for the help page. Alex, let's confirm it after support reviews the draft.",
-    "translation": "帮助页的截止时间还没定。Alex，等客服团队看过草稿再确认。"
-  },
-  {
-    "start": 52.04,
-    "speaker": "Maya",
-    "text": "If the payment tests fail, we should pause the rollout and review the blocking issue together.",
-    "translation": "如果支付测试没通过，就暂停上线，一起处理阻断问题。"
-  },
-  {
-    "start": 59.23,
-    "speaker": "Emma",
-    "text": "Agreed. The launch is Friday morning, provided the payment tests pass. The Thursday proposal is canceled.",
-    "translation": "同意。支付测试通过后，周五上午上线。取消周四的提议。"
-  },
-  {
-    "start": 69.6,
-    "speaker": "Alex",
-    "text": "Will free plan customers get the new checkout in the first release? Support needs to know before announcing it.",
-    "translation": "免费版用户会纳入首发吗？客服需要在发布公告前知道范围。"
-  },
-  {
-    "start": 78.89,
-    "speaker": "Emma",
-    "text": "That is still open. Let's decide at the next rollout review. The launch plan stays the same for now.",
-    "translation": "首发是否覆盖免费版用户还没决定，下次上线评审再定。当前上线计划照旧。"
-  },
-  {
-    "start": 88.16,
-    "speaker": "Emma",
-    "text": "To recap, Maya owns payment testing, Alex owns the help page, and we will revisit the free plan rollout at the next review.",
-    "translation": "确认一下，Maya 负责支付测试，Alex 负责更新帮助页，免费版首发范围下次再讨论。"
-  }
+  {"start":134.54,"speaker":"Colette Kress · 财务报告","text":"Total revenue of 68 billion was up 73% year over year","translation":"第四季度总营收为 680 亿美元，同比增长 73%。"},
+  {"start":192.78,"speaker":"Colette Kress · 财务报告","text":"","translation":"全年数据中心营收为 1,940 亿美元，同比增长 68%。"},
+  {"start":331.08,"speaker":"Colette Kress · 数据中心","text":"","translation":"第四季度数据中心营收 620 亿美元，同比增长 75%，环比增长 22%。Blackwell 和 Blackwell Ultra 是主要驱动。"},
+  {"start":721.02,"speaker":"Colette Kress · 产品进展","text":"","translation":"首批 Rubin 样品已交付客户，当时仍计划于下半年开始量产出货。"},
+  {"start":755.33,"speaker":"Colette Kress · 游戏业务","text":"","translation":"游戏业务季度营收 37 亿美元，同比增长 47%。管理层提到 Blackwell 需求和供应改善。"},
+  {"start":795.79,"speaker":"Colette Kress · 游戏展望","text":"","translation":"尽管终端需求强劲，管理层预计供应约束会影响游戏业务。"},
+  {"start":1120.4,"speaker":"Colette Kress · 下一季度指引","text":"Total revenue is expected to be 78 billion","translation":"下一季度预计总营收 780 亿美元。"},
+  {"start":1124.6,"speaker":"Colette Kress · 下一季度指引","text":"Plus or minus 2%.","translation":"营收指引的浮动区间为上下 2%。"},
+  {"start":1126.72,"speaker":"Colette Kress · 下一季度指引","text":"","translation":"管理层预计增长主要由数据中心业务带动。"},
+  {"start":1131.96,"speaker":"Colette Kress · 下一季度指引","text":"","translation":"这份指引未计入来自中国的数据中心计算收入。"},
+  {"start":1478.61,"speaker":"管理层 · 分析师问答","text":"","translation":"管理层把算力、生成 token 的能力和客户收入增长联系起来。"},
+  {"start":2260.76,"speaker":"管理层 · 分析师问答","text":"","translation":"管理层表示 Vera Rubin 刚开始爬坡时的具体规模还难以判断。"},
+  {"start":3975.86,"speaker":"投资者关系团队 · 活动安排","text":"","translation":"会议最后预告了黄仁勋 3 月 16 日在圣何塞 GTC 的主题演讲。"}
 ]

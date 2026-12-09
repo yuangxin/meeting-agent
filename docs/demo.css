@@ -25,7 +25,6 @@ main {
 article, .meeting { background: white; border: 1px solid var(--line); border-radius: 12px; }
 .meeting { padding: 1.2rem; font-size: .92rem; line-height: 1.55; }
 .meeting h2 { margin: 0; font-size: 1rem; }
-.meeting audio { width: 100%; }
 .speaker { font-weight: 700; }
 .translation { color: var(--muted); margin: .3rem 0 0; }
 .quote { margin: .25rem 0 0; }

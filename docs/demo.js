@@ -1,29 +1,31 @@
 const noteGroups = [
-  ["决策", [
-    ["支付测试通过后，周五上午上线。取消原定周四的提议。", [7]],
-    ["如果支付测试失败，暂停上线并一起处理阻断问题。", [6, 7]],
+  ["财务与业务", [
+    ["第四季度总营收 680 亿美元，同比增长 73%。第四季度数据中心营收 620 亿美元，同比增长 75%。", [0, 2]],
+    ["全年数据中心营收 1,940 亿美元。游戏业务第四季度同比增长 47%，后续仍面临供应约束。", [1, 4, 5]],
   ]],
-  ["待办", [
-    ["Maya · 周三 17:00 前完成支付测试并分享结果。测试覆盖银行卡支付、退款和失败重试。", [2, 3]],
-    ["Alex · 更新帮助页和失败重试指引。客服审核草稿后再确定截止时间。", [4, 5]],
+  ["产品进度与后续安排", [
+    ["首批 Rubin 样品已经交付，管理层计划下半年开始量产出货。", [3]],
+    ["黄仁勋计划在 3 月 16 日的 GTC 发表主题演讲。", [12]],
   ]],
-  ["未决事项", [
-    ["免费版用户是否纳入首发，留到下次上线评审决定。", [8, 9]],
+  ["下一季度展望", [
+    ["营收指引为 780 亿美元，上下浮动 2%。增长预计主要来自数据中心，指引未计入来自中国的数据中心计算收入。", [6, 7, 8, 9]],
+  ]],
+  ["问答与未决事项", [
+    ["管理层将算力供应与 token 产出及客户收入增长联系起来。Rubin 起始爬坡规模仍待明确。", [10, 11]],
   ]],
 ];
 
 const questions = [
-  ["最终什么时候上线？", "团队决定周五上午上线，前提是支付测试通过。周四上午是早期提议，已取消。", [1, 7]],
-  ["为什么推迟上线？", "因为银行卡支付、退款和支付失败后的重试还没测完。测试无法通过时，团队会暂停上线。", [2, 6, 7]],
-  ["下一步谁负责什么？", "Maya 负责支付测试，周三 17:00 前分享结果。Alex 负责更新帮助页，期限要等客服审核草稿后再确定。", [3, 4, 5]],
-  ["免费版用户纳入首发了吗？", "会议尚未决定。团队会在下一次上线评审确定首发范围。", [8, 9]],
-  ["会议确定了哪些发布指标？", "会议提到了上线条件和支付测试项，没有给出转化率、故障率等量化发布指标。", []],
+  ["第四季度营收和数据中心业务表现如何？", "公司第四季度总营收 680 亿美元，同比增长 73%。其中数据中心营收 620 亿美元，同比增长 75%，环比增长 22%。全年数据中心营收达 1,940 亿美元。", [0, 2, 1]],
+  ["下一季度营收指引是多少？包含中国收入吗？", "下一季度总营收预计为 780 亿美元，上下浮动 2%。增长预计主要来自数据中心，指引未计入来自中国的数据中心计算收入。", [6, 7, 8, 9]],
+  ["Rubin 进展如何？量产规模确定了吗？", "首批 Rubin 样品已经交付客户，管理层当时仍计划在下半年开始量产出货。问答环节称起始爬坡规模尚难确定。", [3, 11]],
+  ["游戏业务增长后还有哪些供应问题？", "游戏业务季度营收同比增长 47%，受 Blackwell 需求及供应改善推动。管理层同时预计后续仍面临供应约束。", [4, 5]],
+  ["黄仁勋何时在 GTC 演讲？", "会议公布的安排是 3 月 16 日在圣何塞 GTC 发表主题演讲。", [12]],
 ];
 
 const byId = (id) => document.getElementById(id);
 const viewButtons = document.querySelectorAll("[data-view]");
 const evidence = byId("evidence");
-const recording = byId("recording");
 let segments = [];
 let evidenceTrigger;
 let selectedSegment;
@@ -33,16 +35,6 @@ function formatTime(seconds) {
   const remainder = String(Math.floor(seconds % 60)).padStart(2, "0");
   return minutes + ":" + remainder;
 }
-
-function seek(index) {
-  selectedSegment = index;
-  if (recording.readyState) recording.currentTime = segments[index].start;
-  byId("playing-from").textContent = "录音定位到 " + formatTime(segments[index].start);
-}
-
-recording.addEventListener("loadedmetadata", () => {
-  if (selectedSegment !== undefined) recording.currentTime = segments[selectedSegment].start;
-});
 
 function selectView(view) {
   for (const button of viewButtons) {
@@ -56,14 +48,11 @@ function selectView(view) {
 function quoteRow(index, transcript = false) {
   const segment = segments[index];
   const row = document.createElement("li");
-  const stamp = document.createElement(transcript ? "button" : "time");
+  const stamp = document.createElement("time");
   stamp.textContent = formatTime(segment.start);
   if (transcript) {
     row.id = "segment-" + index;
     row.tabIndex = -1;
-    stamp.type = "button";
-    stamp.className = "cite";
-    stamp.addEventListener("click", () => seek(index));
   }
   const speaker = document.createElement("span");
   speaker.className = "speaker";
@@ -75,7 +64,9 @@ function quoteRow(index, transcript = false) {
   const translation = document.createElement("p");
   translation.className = "translation";
   translation.textContent = segment.translation;
-  row.append(stamp, speaker, quote, translation);
+  row.append(stamp, speaker);
+  if (segment.text) row.append(quote);
+  row.append(translation);
   return row;
 }
 
@@ -85,10 +76,10 @@ function citations(references) {
     button.type = "button";
     button.className = "cite";
     button.textContent = formatTime(segments[index].start);
-    button.setAttribute("aria-label", "查看 " + button.textContent + " 的原文出处");
+    button.setAttribute("aria-label", "查看 " + button.textContent + " 的引用出处");
     button.addEventListener("click", () => {
       evidenceTrigger = button;
-      seek(index);
+      selectedSegment = index;
       byId("quotes").replaceChildren(quoteRow(index));
       evidence.hidden = false;
       byId("close-evidence").focus({ preventScroll: true });
@@ -105,13 +96,6 @@ for (const tab of viewButtons) {
 byId("close-evidence").addEventListener("click", () => {
   evidence.hidden = true;
   evidenceTrigger?.focus();
-});
-
-byId("play-evidence").addEventListener("click", () => {
-  seek(selectedSegment);
-  recording.play().catch(() => {
-    byId("playing-from").textContent = "录音无法播放，请重试。";
-  });
 });
 
 byId("open-source").addEventListener("click", () => {

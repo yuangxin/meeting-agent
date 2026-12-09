@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="通过一场完整的产品上线例会体验 Meeting Agent 的录音回放、纪要和带引用问答。">
+  <meta name="description" content="通过英伟达 FY2026 Q4 业绩电话会体验会议纪要、时间轴和带引用问答。">
   <title>Meeting Agent · 在线演示</title>
   <link rel="stylesheet" href="demo.css">
   <script defer src="demo.js"></script>
@@ -13,33 +13,33 @@
   <main>
     <aside class="meeting">
       <h2>演示会议</h2>
-      <p class="selection">结账功能上线例会</p>
-      <p>合成英文录音 · 中文纪要 · 完整双语原文</p>
-      <audio id="recording" controls preload="metadata" src="checkout-demo.mp3" aria-label="会议录音"></audio>
-      <p id="playing-from" role="status"></p>
-      <p>点击时间戳，可打开原文并定位录音。</p>
+      <p class="selection">英伟达 FY2026 Q4 业绩电话会</p>
+      <p>2026 年 2 月 25 日 · 约 67 分钟 · 中文纪要</p>
+      <p>点击时间戳查看对应证据。时间轴展示用于本案例的会议片段。</p>
+      <p><a href="https://investor.nvidia.com/events-and-presentations/events-and-presentations/event-details/2026/NVIDIA-4th-Quarter-FY26-Financial-Results-2026-sO6kGS3C2P/default.aspx">英伟达官方回放 ↗</a></p>
+      <p><a href="https://s201.q4cdn.com/141608511/files/doc_financials/2026/q4/NVDA-Q4-2026-Earnings-Call-25-February-2026-5_00-PM-ET.pdf">官方完整逐字稿（PDF）↗</a></p>
     </aside>
     <article>
       <div class="heading">
-        <h1>结账功能上线例会</h1>
-        <p>Emma、Maya 和 Alex 确认上线日期、支付测试、帮助页更新及首发范围。</p>
+        <h1>英伟达 FY2026 Q4 业绩电话会</h1>
+        <p>第四季度业绩、Rubin 出货进度、下一季度指引和分析师问答。</p>
       </div>
       <nav aria-label="会议视图">
         <button type="button" data-view="notes" aria-pressed="true" aria-controls="notes">纪要</button>
-        <button type="button" data-view="transcript" aria-pressed="false" aria-controls="transcript">原文</button>
+        <button type="button" data-view="transcript" aria-pressed="false" aria-controls="transcript">时间轴</button>
         <button type="button" data-view="questions" aria-pressed="false" aria-controls="questions">问答</button>
       </nav>
       <section id="notes" class="view">
         <h2>会议概览</h2>
-        <p class="overview">因为支付测试还没完成，团队把上线从周四推到周五上午，并将通过支付测试设为上线条件。Maya 负责测试，Alex 负责帮助页。免费版用户是否纳入首发留待下次评审。</p>
+        <p class="overview">英伟达第四季度营收 680 亿美元，同比增长 73%，数据中心营收达 620 亿美元。管理层预计下一季度营收 780 亿美元、上下浮动 2%，指引未计入来自中国的数据中心计算收入。首批 Rubin 样品已经交付，管理层在问答环节说明了量产出货计划和起始爬坡的不确定性。</p>
         <div id="notes-groups"></div>
       </section>
       <section id="transcript" class="view" hidden>
-        <h2>完整会议原文</h2>
-        <label for="search">搜索原文</label>
-        <input id="search" type="search" placeholder="例如 支付、Friday 或 Maya">
+        <h2>会议时间轴</h2>
+        <label for="search">搜索会议证据</label>
+        <input id="search" type="search" placeholder="例如 数据中心、Rubin 或 GTC">
         <ul id="source-list" class="rows"></ul>
-        <p id="empty" role="status" hidden>没有匹配的原文。</p>
+        <p id="empty" role="status" hidden>没有匹配的会议片段。</p>
       </section>
       <section id="questions" class="view" hidden>
         <h2>会议问答</h2>
@@ -49,13 +49,12 @@
       </section>
       <aside id="evidence" class="evidence" hidden aria-labelledby="evidence-heading">
         <div class="evidence-heading">
-          <h2 id="evidence-heading">原文出处</h2>
-          <button type="button" id="close-evidence" aria-label="关闭原文出处">关闭</button>
+          <h2 id="evidence-heading">引用出处</h2>
+          <button type="button" id="close-evidence" aria-label="关闭引用出处">关闭</button>
         </div>
         <ul id="quotes" class="rows"></ul>
         <div class="evidence-actions">
-          <button type="button" id="play-evidence">从此处播放</button>
-          <button type="button" id="open-source">查看完整原文</button>
+          <button type="button" id="open-source">在时间轴查看</button>
         </div>
       </aside>
       <p id="load-error" class="view" role="status" hidden>演示数据加载失败，请刷新页面。</p>
