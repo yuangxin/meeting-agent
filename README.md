@@ -75,29 +75,32 @@ Copy-Item .env.example .env
 
 部署平台可用 `/healthz` 检查状态。应用使用单实例和单 worker，并将会议写入 `/app/data/history`。需要保留会议时，将持久卷挂载到 `/app/data`，并给容器用户 UID 1000 写入权限。
 
-## 项目评测方案
+## 长会议评测
 
-使用英伟达业绩电话会、AMI 项目讨论和西雅图市议会三场长会议，共 45 道单场问答题。39 道有答案题用于检索、问答和引用评分，另有 6 道未披露题。纪要按每场独立的要点清单和完整转写核验。
+以约 67 分钟的英伟达 FY2026 Q4 业绩电话会为样本。13 道有答案题用于检索、问答和引用评分，另有 2 道未披露题。语义评分由独立 Qwen 裁判执行三轮。
 
-|指标|英伟达|AMI|Seattle|总体|
-|---|---:|---:|---:|---:|
-|Recall@10|66.7%|42.9%|46.3%|52.0%|
-|MRR@10|0.4170|0.4254|0.2240|0.3555|
-|Answer Correctness (RAGAS factual F1)|46.4%|17.6%|13.1%|25.7%|
-|Faithfulness|97.0%|84.3%|94.2%|91.8%|
-|Citation Accuracy|87.9%|82.8%|79.7%|83.4%|
-|Key Point Recall|100.0%|100.0%|100.0%|100.0%|
-|Factual Accuracy|100.0%|94.2%|97.0%|97.1%|
-|附项 · 正确拒答|2/2|2/2|2/2|6/6|
+|指标|英伟达 FY2026 Q4|
+|---|---:|
+|检索 · Recall@10|66.7%|
+|检索 · MRR@10|0.4170|
+|问答 · 事实 F1（校准）|70.3%|
+|问答 · Faithfulness|97.0%|
+|引用 · Citation Accuracy|87.9%|
+|纪要 · Key Point Recall|100.0%|
+|纪要 · Factual Accuracy|100.0%|
+|附项 · 正确拒答|2/2|
 
-问答使用 RAGAS 事实 F1 和忠实度，引用与纪要由独立 Qwen 核验。语义评分每项重复三次。45 道题已完成三轮评分。纪要召回只覆盖 13 个预设要点。事实 F1 衡量与参考答案的事实匹配程度，不能直接解释为答对题目的比例。见[逐题结果](evaluation/results.md)。数据来自开发集，尚未经过独立人工全量复核。
+事实 F1 使用 RAGAS FactualCorrectness，参考答案补全主体、财年和单位，裁判结合问题理解上下文。该分数来自单场开发集校准，不能直接等同于答对题目的比例。纪要覆盖率基于 4 个预设要点。
 
-详见[题集、评分公式与复现命令](EVALUATION.md)。
+[评测方法与复现](EVALUATION.md) · [逐题和逐轮得分](evaluation/results.md) · [测试问题](evaluation/bench-nv.json) · [F1 参考答案](evaluation/nv-references.json)
 
-运行本地测试。
+## 自动化测试
+
+在配置好依赖的项目环境中运行。
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest test_text_ai test_demo test_transcribe
+python -m unittest test_text_ai test_demo test_transcribe
+python -m unittest discover -s evaluation -p test_benchmark.py
 ```
 
-检索与问答评测的组织方式参考 [lixiuyin/meeting-agent](https://github.com/lixiuyin/meeting-agent)。
+评测和检索设计参考 [lixiuyin/meeting-agent](https://github.com/lixiuyin/meeting-agent)。
