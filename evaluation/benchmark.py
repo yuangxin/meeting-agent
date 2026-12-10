@@ -1,4 +1,4 @@
-"""Seven metrics on three single-meeting datasets. Run from repository root."""
+"""NVIDIA FY2026 Q4 meeting evaluation. Run from repository root."""
 import argparse
 import json
 from pathlib import Path
@@ -7,9 +7,7 @@ from run_product import demo, checkpoint, fingerprint, judge_settings, evidence_
 from text_ai import DeepSeek
 import retrieval
 
-SETS = dict(nv='nvidia-fy2026-q4', ami='ami-en2006a', sea='seattle-2025-07-29')
-LABELS = ['Recall@10','MRR@10','Answer Correctness (RAGAS factual F1)',
-          'Faithfulness','Citation Accuracy','Key Point Recall','Factual Accuracy']
+SETS = dict(nv='nvidia-fy2026-q4')
 
 
 def read(path):
@@ -92,72 +90,8 @@ def rank(name, segments, path):
 
 
 def report(root):
-    table = {}
-    audit = []
-    details = ["# 逐题结果", "", "分数范围为 0–1。未完成三轮的项目留空。拒答题单独报告多数票。", "", "|题号|类型|Recall@10|MRR@10|事实 F1|忠实度|引用准确率|正确拒答|","|---|---|---:|---:|---:|---:|---:|---:|"]
-    for name in SETS:
-        def optional(prefix):
-            p = root/f'{prefix}-{name}.json'
-            return read(p) if p.exists() else {}
-        ranks = optional('rank')
-        qa = optional('b').get('results',{})
-        rounds = optional('notes').get('rounds',[])
-        cols = [[] for _ in range(8)]
-        for case in cases(name):
-            key = case['id']
-            row = qa.get(key,{})
-            reviews = row.get('reviews',[])
-            valid = len(reviews)==3 and not any(r.get('error') for r in reviews)
-            audit.append(dict(id=key,type=case['type'],rank=ranks.get(key),answer=row))
-            before = list(map(len,cols))
-            def show():
-                values = [f'{cols[i][-1]:.3f}' if len(cols[i])>before[i] else '—'
-                          for i in (0,1,2,3,4,7)]
-                details.append('|'+ '|'.join([key,case['type'],*values])+'|')
-            if not case['time_windows']:
-                if valid and all(type(r.get('unanswerable_correct')) is bool for r in reviews):
-                    cols[7].append(sum(r['unanswerable_correct'] for r in reviews)>=2)
-                show()
-                continue
-            if key in ranks:
-                for i,m in enumerate(['recall_at_10','mrr_at_10']):
-                    cols[i].append(ranks[key][m])
-            if valid and row.get('corpus_isolation'):
-                for i,m in enumerate(['factual_f1','faithfulness','citation_precision'],2):
-                    if all(r.get(m) is not None for r in reviews):
-                        cols[i].append(mean(r[m] for r in reviews))
-            show()
-        if len(rounds)==3:
-            for i in range(2):
-                cols[5+i].append(mean(r['scores'][i] for r in rounds))
-        table[name]=cols
-    table['总体']=[sum(parts,[]) for parts in zip(*table.values())]
-    lines=['|指标|英伟达|AMI|Seattle|总体|','|---|---:|---:|---:|---:|']
-    for i,label in enumerate(LABELS+['附项 · 正确拒答']):
-        cells=[]
-        for name,cols in table.items():
-            values=cols[i]
-            expected=([13]*5+[1,1,2])[i]*(3 if name=='总体' else 1)
-            if len(values)!=expected:
-                cells.append(f'待测 ({len(values)}/{expected})')
-            elif i==7:
-                cells.append(f'{sum(values)}/{expected}')
-            else:
-                cells.append(f'{mean(values):.4f}' if i==1 else f'{mean(values):.1%}')
-        lines.append('|'+label+'|'+'|'.join(cells)+'|')
-    details += ["", "## 纪要逐轮结果", "", "|会议|轮次|要点召回|事实准确|支持事实数 / 总数|遗漏要点|","|---|---:|---:|---:|---:|---|"]
-    for name in SETS:
-        path=root/f'notes-{name}.json'
-        for i,r in enumerate(read(path)['rounds'] if path.exists() else [],1):
-            a,b=r['scores']
-            count=sum(x['supported'] for x in r['facts'])
-            missed=', '.join(r['missing']) or '无'
-            details.append(f"|{name}|{i}|{a:.1%}|{b:.1%}|{count}/{len(r['facts'])}|{missed}|")
-    (root/'details.md').write_text(chr(10).join(details)+chr(10),encoding='utf8')
-    checkpoint(root/'audit.json',audit)
-    out='\n'.join(lines)+'\n'
-    (root/'scores.md').write_text(out,encoding='utf8')
-    print(out)
+    from nv_report import build
+    build(root)
 
 
 if __name__=='__main__':

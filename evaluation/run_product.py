@@ -294,7 +294,7 @@ def summarize(report, cases):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=ROOT / "evaluation" / "nvidia-fy2026-q4.json")
+    parser.add_argument("--dataset", type=Path, default=ROOT / "evaluation" / "bench-nv.json")
     parser.add_argument("--record-id", help="Use the saved recording associated with a timed dataset")
     parser.add_argument("--transcript", type=Path, help="Use a human reference transcript for the same recording")
     parser.add_argument("--output", type=Path)
@@ -337,6 +337,8 @@ def main():
                                   for name in ("demo.py", "text_ai.py", "retrieval.py")})
     suffix = "reference-protocol" if args.reference_protocol else "product"
     output = args.output or ROOT / "output" / "evaluation" / f"{args.dataset.stem}-{suffix}.json"
+    if args.output is None and args.dataset.name == 'bench-nv.json' and not (args.reference_protocol or args.fact_review_only or args.transcript or args.limit):
+        output = ROOT / 'output/b-nv.json'
     report = {"dataset": args.dataset.name, "dataset_fingerprint": inputs, "implementation": implementation,
               "generator": MODEL, "asr_record_id": None if args.transcript else record_id, "results": {}}
     if output.exists():

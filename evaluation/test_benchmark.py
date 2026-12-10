@@ -1,7 +1,5 @@
 import unittest
 from collections import Counter
-from pathlib import Path
-from tempfile import TemporaryDirectory
 import benchmark as b
 
 
@@ -28,8 +26,8 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(scores['recall_at_10'],.5)
         self.assertEqual(scores['mrr_at_10'],.5)
 
-    def test_incomplete(self):
-        with TemporaryDirectory() as tmp:
-            root=Path(tmp)
-            b.report(root)
-            self.assertIn('0/39',(root/'scores.md').read_text('utf8'))
+    def test_reference_coverage(self):
+        self.assertEqual(set(b.SETS), {'nv'})
+        refs = b.read('evaluation/nv-references.json')
+        self.assertEqual(set(refs), {r['id'] for r in b.cases('nv') if r['time_windows']})
+        self.assertEqual(len(refs), 13)
