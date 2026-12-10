@@ -142,13 +142,7 @@ def question_facets(question):
 
 def layered_rank(query, segments, doc_language, *, wider=False, rerank=False, trace=None, probe=True):
     texts = tuple(item["text"] for item in segments)
-    windows = [range(start, min(start + 5, len(texts))) for start in range(0, len(texts), 3)]
-    window_texts = tuple(" ".join(texts[i] for i in group) for group in windows)
     limit = 16 if wider else 10
-
-    def hybrid(question, corpus):
-        return fuse_rankings(keyword_rank(question, corpus, 2 * limit),
-                             semantic_rank(question, corpus, doc_language, 2 * limit), limit=2 * limit)
 
     lexical = keyword_rank(query, texts, 2 * limit)
     semantic = semantic_rank(query, texts, doc_language, 2 * limit)
@@ -163,18 +157,13 @@ def layered_rank(query, segments, doc_language, *, wider=False, rerank=False, tr
                      retrieval_pass="atomic_probe" if fast else "layered", rerank_applied=False)
     if fast:
         return direct[:5]
-    direct_rank = {index: rank for rank, index in enumerate(direct)}
-    windows_ranked = hybrid(query, window_texts)
-    local = []
-    for window in windows_ranked:
-        choices = [i for i in windows[window] if i in direct_rank]
-        if choices:
-            local.append(min(choices, key=direct_rank.__getitem__))
-    pooled = fuse_rankings(direct, list(dict.fromkeys(local)), limit=2 * limit, weights=(1.0, .55))
+    pooled = direct
     if len(facets) > 1:
         local = []
         for facet in facets:
-            local.extend(hybrid(facet, texts)[:(4 if wider else 2)])
+            matches = fuse_rankings(keyword_rank(facet, texts, 2 * limit),
+                                    semantic_rank(facet, texts, doc_language, 2 * limit), limit=2 * limit)
+            local.extend(matches[:(4 if wider else 2)])
         pooled = list(dict.fromkeys([*local, *pooled]))
     if rerank and len(pooled) > limit:
         terms = set(tokens(query))
