@@ -369,6 +369,310 @@
       "required_facts": [],
       "time_windows": [],
       "type": "unknown"
+    },
+    {
+      "id": "nv16",
+      "type": "fact",
+      "question": "How much sovereign AI revenue did NVIDIA report for fiscal 2026 and how fast did it grow?",
+      "reference": "英伟达2026财年主权AI收入超过300亿美元。收入为上年的三倍以上。",
+      "required_facts": [
+        "英伟达2026财年主权AI收入超过300亿美元",
+        "收入为上年的三倍以上"
+      ],
+      "time_windows": [
+        [
+          606.581,
+          615.179
+        ]
+      ]
+    },
+    {
+      "id": "nv17",
+      "type": "fact",
+      "question": "What was quarterly professional visualization revenue, and what milestone did it pass?",
+      "reference": "英伟达第四季度专业可视化收入约13亿美元。首次突破10亿美元。同比增长159%，环比增长74%。",
+      "required_facts": [
+        "英伟达第四季度专业可视化收入约13亿美元",
+        "首次突破10亿美元",
+        "同比增长159%，环比增长74%"
+      ],
+      "time_windows": [
+        [
+          810.101,
+          824.6990000000001
+        ]
+      ]
+    },
+    {
+      "id": "nv18",
+      "type": "fact",
+      "question": "How much memory did the newly announced RTX PRO 5000 Blackwell workstation product have?",
+      "reference": "英伟达介绍的RTX PRO 5000 Blackwell配备72 GB显存。",
+      "required_facts": [
+        "英伟达介绍的RTX PRO 5000 Blackwell配备72 GB显存"
+      ],
+      "time_windows": [
+        [
+          825.461,
+          835.659
+        ]
+      ]
+    },
+    {
+      "id": "nv19",
+      "type": "fact",
+      "question": "What were quarterly automotive sales and the main driver of growth?",
+      "reference": "英伟达第四季度汽车业务收入6.04亿美元，同比增长6%。主要受自动驾驶解决方案需求推动。",
+      "required_facts": [
+        "英伟达第四季度汽车业务收入6.04亿美元，同比增长6%",
+        "主要受自动驾驶解决方案需求推动"
+      ],
+      "time_windows": [
+        [
+          841.5509999999999,
+          851.7090000000001
+        ]
+      ]
+    },
+    {
+      "id": "nv20",
+      "type": "multi",
+      "question": "What drove gaming growth in Q4, and what could hold it back starting in Q1?",
+      "reference": "英伟达第四季度游戏收入37亿美元，同比增长47%，受Blackwell需求强劲和供应改善推动。尽管终端需求强劲且渠道库存健康，第一季度及以后供应限制可能拖累游戏业务。",
+      "required_facts": [
+        "英伟达第四季度游戏收入37亿美元，同比增长47%，受Blackwell需求强劲和供应改善推动",
+        "尽管终端需求强劲且渠道库存健康，第一季度及以后供应限制可能拖累游戏业务"
+      ],
+      "time_windows": [
+        [
+          755.331,
+          764.3290000000001
+        ],
+        [
+          795.7909999999999,
+          808.429
+        ]
+      ]
+    },
+    {
+      "id": "nv21",
+      "type": "multi",
+      "question": "Compare actual Q4 gross margins with Q1 guidance on both accounting bases. What range and full-year outlook were given?",
+      "reference": "英伟达第四季度GAAP和非GAAP毛利率分别为75%和75.2%。下季度预计分别为74.9%和75%，上下浮动50个基点。全年毛利率预计在75%左右。",
+      "required_facts": [
+        "英伟达第四季度GAAP和非GAAP毛利率分别为75%和75.2%",
+        "下季度预计分别为74.9%和75%，上下浮动50个基点",
+        "全年毛利率预计在75%左右"
+      ],
+      "time_windows": [
+        [
+          971.521,
+          981.1990000000001
+        ],
+        [
+          1139.181,
+          1150.019
+        ],
+        [
+          1150.701,
+          1155.219
+        ]
+      ]
+    },
+    {
+      "id": "nv22",
+      "type": "multi",
+      "question": "Connect the geographic drivers of sovereign AI to management’s longer-term view of national infrastructure spending.",
+      "reference": "英伟达主权AI增长主要来自加拿大、法国、荷兰、新加坡和英国客户。各国预计会像建设电力和互联网一样建设运营部分AI基础设施。长期看各国投入与GDP相关，主权AI机会增速预计至少与AI基础设施市场同步。",
+      "required_facts": [
+        "英伟达主权AI增长主要来自加拿大、法国、荷兰、新加坡和英国客户",
+        "各国预计会像建设电力和互联网一样建设运营部分AI基础设施",
+        "长期看各国投入与GDP相关，主权AI机会增速预计至少与AI基础设施市场同步"
+      ],
+      "time_windows": [
+        [
+          597.981,
+          606.019
+        ],
+        [
+          615.8109999999999,
+          622.609
+        ],
+        [
+          623.871,
+          636.909
+        ]
+      ]
+    },
+    {
+      "id": "nv23",
+      "type": "summary",
+      "question": "Summarize how NVIDIA connects computing within a rack, between racks and across data centers.",
+      "reference": "英伟达用NVLink及其交换机实现机架内纵向扩展。通过Spectrum-X和InfiniBand横向扩展。跨数据中心使用Spectrum-X Scale Across。客户可以组合不同方案。",
+      "required_facts": [
+        "英伟达用NVLink及其交换机实现机架内纵向扩展",
+        "通过Spectrum-X和InfiniBand横向扩展",
+        "跨数据中心使用Spectrum-X Scale Across",
+        "客户可以组合不同方案"
+      ],
+      "time_windows": [
+        [
+          1796.391,
+          1799.789
+        ],
+        [
+          1813.481,
+          1821.239
+        ],
+        [
+          1823.1209999999999,
+          1829.159
+        ],
+        [
+          1830.161,
+          1843.279
+        ]
+      ]
+    },
+    {
+      "id": "nv24",
+      "type": "summary",
+      "question": "Summarize Huang’s case for processing images in space and the cooling challenges he mentioned.",
+      "reference": "黄仁勋认为在轨处理高分辨率图像可以减少海量数据回传，只筛选有价值的信息。太空缺少气流，散热需要大型散热器。液冷面临重量和冻结问题。",
+      "required_facts": [
+        "黄仁勋认为在轨处理高分辨率图像可以减少海量数据回传，只筛选有价值的信息",
+        "太空缺少气流，散热需要大型散热器",
+        "液冷面临重量和冻结问题"
+      ],
+      "time_windows": [
+        [
+          2787.161,
+          2793.879
+        ],
+        [
+          2794.561,
+          2797.7189999999996
+        ],
+        [
+          2799.221,
+          2811.339
+        ],
+        [
+          2822.681,
+          2842.5989999999997
+        ],
+        [
+          2857.481,
+          2864.1189999999997
+        ],
+        [
+          2864.481,
+          2877.339
+        ]
+      ]
+    },
+    {
+      "id": "nv25",
+      "type": "summary",
+      "question": "Summarize how Huang contrasts traditional software delivery with real-time generative computing and its compute needs.",
+      "reference": "黄仁勋指出传统软件和内容可以预编译、预写或预录。实时生成会结合用户、情境、问题和意图。所需计算量大幅增加。",
+      "required_facts": [
+        "黄仁勋指出传统软件和内容可以预编译、预写或预录",
+        "实时生成会结合用户、情境、问题和意图",
+        "所需计算量大幅增加"
+      ],
+      "time_windows": [
+        [
+          3689.391,
+          3697.3489999999997
+        ],
+        [
+          3698.231,
+          3707.8289999999997
+        ],
+        [
+          3708.7610000000004,
+          3719.479
+        ],
+        [
+          3720.121,
+          3722.919
+        ],
+        [
+          3724.331,
+          3728.2889999999998
+        ]
+      ]
+    },
+    {
+      "id": "nv26",
+      "type": "paraphrase",
+      "question": "If a cloud operator cannot draw any more electricity, why does chip efficiency affect how much money it can make?",
+      "reference": "黄仁勋指出数据中心受电力上限约束。每瓦生成更多可变现的token意味着每瓦收入更高，从而提高固定功率下的收入潜力。",
+      "required_facts": [
+        "黄仁勋指出数据中心受电力上限约束",
+        "每瓦生成更多可变现的token意味着每瓦收入更高，从而提高固定功率下的收入潜力"
+      ],
+      "time_windows": [
+        [
+          2491.771,
+          2503.9289999999996
+        ],
+        [
+          2504.5710000000004,
+          2515.4089999999997
+        ],
+        [
+          2516.9010000000003,
+          2524.499
+        ]
+      ]
+    },
+    {
+      "id": "nv27",
+      "type": "paraphrase",
+      "question": "What sign did Huang give that even aging hardware is still in demand at cloud providers?",
+      "reference": "黄仁勋称云端甚至六年前的GPU也被充分利用，价格还在上涨。",
+      "required_facts": [
+        "黄仁勋称云端甚至六年前的GPU也被充分利用，价格还在上涨"
+      ],
+      "time_windows": [
+        [
+          2672.8810000000003,
+          2678.799
+        ]
+      ]
+    },
+    {
+      "id": "nv28",
+      "type": "paraphrase",
+      "question": "What evidence did Huang give for the breadth of software support on the popular model-sharing hub?",
+      "reference": "黄仁勋称Hugging Face上约150万个AI模型都可以在英伟达CUDA上运行。",
+      "required_facts": [
+        "黄仁勋称Hugging Face上约150万个AI模型都可以在英伟达CUDA上运行"
+      ],
+      "time_windows": [
+        [
+          3137.3810000000003,
+          3142.459
+        ]
+      ]
+    },
+    {
+      "id": "nv29",
+      "type": "unknown",
+      "question": "What exact number of new employees did NVIDIA commit to hiring in fiscal 2027?",
+      "reference": "会议未披露2027财年承诺新增招聘的确切人数。",
+      "required_facts": [],
+      "time_windows": []
+    },
+    {
+      "id": "nv30",
+      "type": "unknown",
+      "question": "What exact retail price did NVIDIA announce for the first Mercedes-Benz CLA featuring Alpamayo?",
+      "reference": "会议未公布这款奔驰CLA的确切零售价。",
+      "required_facts": [],
+      "time_windows": []
     }
   ]
 }
