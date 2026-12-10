@@ -24,6 +24,11 @@ qualifiers. During verification judge each statement against the supplied contex
 Reject contradictions and unsupported additions. Explain each verdict briefly.
 Question: """
 
+def scoring_stamp(refs,cases,model,original):
+    answers={k:original[k]['answer'] for k in refs}
+    return fingerprint([BACKGROUND,refs,cases,model,answers])
+
+
 async def main():
     cases=read('evaluation/bench-nv.json')['cases']
     refs=read('evaluation/nv-references.json')
@@ -31,7 +36,7 @@ async def main():
     assert set(refs)=={c['id'] for c in cases if c['time_windows']}
     path=Path('output/nv-context-f1.json')
     key,url,model,extra,headers=judge_settings(SimpleNamespace(use_dashscope=True))
-    stamp=fingerprint([BACKGROUND,refs,cases,model,original])
+    stamp=scoring_stamp(refs,cases,model,original)
     report=read(path) if path.exists() else dict(stamp=stamp,results={})
     if report['stamp']!=stamp:
         raise ValueError('Archive prior output before changing inputs')
@@ -41,7 +46,7 @@ async def main():
                           provider='openai',max_tokens=3000,extra_body=extra)
         async def score(case,i):
             k=case['id']
-            row=report['results'].setdefault(k,dict(old=mean(x['factual_f1'] for x in original[k]['reviews']),runs={}))
+            row=report['results'].setdefault(k,dict(runs={}))
             if 'score' in row['runs'].get(str(i),{}):
                 return
             trace=[]
