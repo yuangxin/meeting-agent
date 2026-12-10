@@ -1,59 +1,45 @@
-# Meeting Agent 评测
+# 长会议评测
 
-## 样本与评分范围
+三场英文长会议各 15 题。每场包含事实查询 4 题、多条件整合 4 题、归纳 3 题、语义改写 2 题、未披露信息 2 题。题型按主要意图划分，部分问题共享证据。每场独立检索。转写稿是固定输入，不测语音识别准确率。
 
-使用三场长会议的产品转写稿，共 31 道单场会议问答。27 道有答案，4 道检验能否正确说明信息未披露。每道题的参考答案、必答事实和证据标签只用于评分。实际检索只读取当前会议。
+|会议|问题、参考答案和证据时间段|纪要核对表|
+|---|---|---|
+|英伟达 FY2026 Q4|[15 题](evaluation/bench-nv.json)|[核对表](evaluation/nvidia-fy2026-q4-rubric.json)|
+|AMI EN2006a|[15 题](evaluation/bench-ami.json)|[核对表](evaluation/ami-en2006a-rubric.json)|
+|Seattle 市议会|[15 题](evaluation/bench-sea.json)|[核对表](evaluation/seattle-2025-07-29-rubric.json)|
 
-| 样本 | 问答题数 | 问答题集 | 纪要核对表 |
-| --- | ---: | --- | --- |
-| 英伟达 FY2026 Q4 业绩电话会 | 20 | [题集](evaluation/nvidia-fy2026-q4-long-qa.json) | [核对表](evaluation/nvidia-fy2026-q4-rubric.json) |
-| AMI EN2006a 多人会议 | 6 | [题集](evaluation/ami-en2006a-qa.json) | [核对表](evaluation/ami-en2006a-rubric.json) |
-| 西雅图市议会 2025-07-29 会议 | 5 | [题集](evaluation/seattle-2025-07-29-qa.json) | [核对表](evaluation/seattle-2025-07-29-rubric.json) |
+题集由已有标注和按转写稿整理的新题组成，尚未经过独立人工全量审核。三场都用于开发，结果适合回归检查，不能代表未见会议表现。重新转写后应抽查时间对齐。参考答案和核对表只供评分使用。
 
-评测记录问答、引用和纪要质量。媒体录制文件和本地转写记录需自行准备。 [英伟达官方回放](https://investor.nvidia.com/events-and-presentations/events-and-presentations/event-details/2026/NVIDIA-4th-Quarter-FY26-Financial-Results-2026-sO6kGS3C2P/default.aspx) · [AMI 下载与授权](https://groups.inf.ed.ac.uk/ami/download/) · [西雅图市议会会议档案](https://seattle.legistar.com/MeetingDetail.aspx?GUID=BDEFCAF7-EB48-4EF4-91A2-C46A315E0011&ID=1328655)
+## 七项指标
 
-## 首轮检索实测
+|模块|指标|计算方式|
+|---|---|---|
+|检索|Recall@10|把标注时间段映射为相交的转写片段，前十名命中的不同标注片段数除以全部标注片段数。相同信息出现多次时可能低估实际可答性。|
+|检索|MRR@10|首个相关片段排名的倒数，前十未命中记零，逐题平均。|
+|问答|回答正确性|使用 RAGAS 0.4.3 FactualCorrectness 的事实 F1，比较回答与参考答案的事实。没有使用带嵌入相似度的 AnswerCorrectness 算子。|
+|问答|Faithfulness|RAGAS 检查回答中的陈述有多少能由实际送入模型的上下文支持。|
+|引用|Citation Accuracy|逐题计算支持回答的引用占比，无引用记零。程序另查会议归属、片段 ID 和原文一致性。该指标不衡量引用是否齐全。|
+|纪要|Key Point Recall|核对表中完整且正确出现的内容项占比。排除引用检查和缺失字段约束。复合要点漏掉一部分即不计分。|
+|纪要|Factual Accuracy|裁判将已保存纪要拆成去重事实，对照全场转写核验，支持数除以事实总数。保留理由和证据 ID。|
 
-对 27 道有答案题运行首轮检索。长会议默认融合 BM25 和向量排名，各保留前 20 条候选。融合并补充子问题候选后选取前 10 条核心片段，按相邻规则组装上下文。对于涉及开场或结尾的问题，额外补充相应时段的证据。
+检索固定使用首轮混合排序，关闭额外探测和重排。问答走实际接口，可扩搜并补上下文。前五项在 39 道有答案题上逐题平均。问答、引用和纪要由独立 Qwen 各评三遍，先在同一题或同一场内平均。纪要总体为三场等权平均。六道未披露题另报多数票正确拒答数。重复评分用于观察波动，不能当成独立样本。缺测时只显示完成数。
 
-| 指标 | 结果 | 题数 |
-| --- | ---: | ---: |
-| 上下文证据组覆盖率 | 84.0% | 27 |
-| 全部必需证据命中率 | 77.8% | 27 |
-| Recall@10 | 63.0% | 27 |
-| MRR@10 | 0.4545 | 27 |
-| nDCG@10 | 0.4315 | 27 |
+## 复现
 
-## 评测方法
-
-- **检索** 在最终排序上按标注片段 ID 计算 Recall、MRR、nDCG。上下文证据组覆盖率衡量送入生成模型的片段命中了多少组必需证据。每组命中任一等价片段即算命中，全部组命中才计入全证据命中率。
-- **问答** 通过产品接口生成实际回答。默认用独立 Qwen 裁判给每道题评分三遍，先对单题取平均，再汇总有效题目。裁判评估回答的忠实度、相关性、正确性，以及上下文对问题和参考事实的覆盖。上下文精确率按生成模型接收的片段顺序，从相关片段位置计算平均精确率。
-- **引用** 程序检查引用的会议、片段 ID 和转写内容。裁判分别评估引用支持与引用完整性，两项等权汇总。无答案题单独记录系统是否正确说明信息未披露。
-- **纪要** 使用独立核对表核验决策、待办及未决事项。待办按事项、负责人、期限核对，缺失字段留空。虚构负责人或日期、把提议记为决策、关键引用与结论不符，均记为阻断项。
-
-问答采用项目内实现的 Ragas 对齐评分协议。 [评测协议参考](https://github.com/lixiuyin/meeting-agent/blob/main/backend/docs/benchmarking.md#rag-answer)
-
-## 复现评测
-
-完成 README 的本地安装后，在同一 Python 环境安装评测依赖。通过应用转写测试媒体，并从本地 `/api/history` 查询对应记录的 `id`。以下命令示例使用英伟达题集，使用百炼的独立 Qwen 裁判评分。
+按 README 安装并配置应用，在同一环境安装评测依赖。导入三场录音并生成纪要，从本地 /api/history 取得记录 ID。下列命令在仓库根目录执行。rank 使用本地向量模型，首次可能下载权重。问答会调用 DeepSeek，评分会向百炼发送评测材料，包括纪要核验所需的完整转写，按用量计费。仅使用可授权处理的材料。
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install "ragas==0.4.3" openai instructor
-$recordId = Read-Host "会议记录 ID"
-.\.venv\Scripts\python.exe evaluation/run_product.py --dataset evaluation/nvidia-fy2026-q4-long-qa.json --record-id $recordId --reference-protocol --use-dashscope --output output/evaluation/nvidia-answer.json
-.\.venv\Scripts\python.exe evaluation/run_meeting.py --record-id $recordId --rubric evaluation/nvidia-fy2026-q4-rubric.json --output output/evaluation/nvidia-notes.json
+python -m pip install "ragas==0.4.3" openai instructor
+$ids = @{ nv="英伟达记录ID"; ami="AMI记录ID"; sea="Seattle记录ID" }
+foreach ($n in "nv","ami","sea") {
+  python evaluation/benchmark.py rank $n $ids[$n]
+  python evaluation/run_product.py --dataset evaluation/bench-$n.json --record-id $ids[$n] --use-dashscope --output output/b-$n.json
+  python evaluation/benchmark.py notes $n $ids[$n] --use-dashscope
+}
+python evaluation/benchmark.py report
+python -m unittest discover -s evaluation -p test_benchmark.py
 ```
 
-问答报告保留逐题回答、排序片段 ID、实际上下文 ID、引用、评分和耗时。纪要报告的 `checks` 用于填写 `pass` 或 `fail` 并记录支持判断的时间戳。
+查看 output/scores.md 总表。rank 文件保留候选排序和证据标签，b 文件保留真实回答、引用、裁判理由与拒答结果，notes 文件保留每轮遗漏项和逐事实证据。audit.json 汇总有答案题。原始文件含会议内容，仅保存在本地。相同输入可重跑未完成的评分。更换题集、会议或配置前归档对应输出，避免混用。
 
-## 功能验收
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest test_text_ai test_demo test_transcribe
-```
-
-1. 上传 MP4 或 MP3，完成转写后可以播放音视频。点击纪要或回答的引用，可定位原文和播放时间。
-2. 保存的会议在重启服务后仍可打开。转写和纪要各自支持失败后重试。
-3. 编辑并保存纪要，可复制或导出 Markdown。可搜索和校对转写，含发言人标签的记录可编辑姓名。
-4. 问答只使用当前会议的内容，并可重新打开历史对话。
-5. 历史列表支持改名和删除。确认删除后，从历史记录中移除该会议及项目内保存的音视频副本、转写和纪要。
+人工复核建议每场抽查至少三道题，另查全部争议题、错误拒答和纪要中缺少支持的数字、负责人及日期。记录题号、原文位置、裁判结论和人工意见。自动分与人工修订分应分开报告。

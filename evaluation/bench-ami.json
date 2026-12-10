@@ -1,0 +1,299 @@
+{
+  "cases": [
+    {
+      "id": "ami1",
+      "question": "Who did the group ask to print a copy of the annotation manual?",
+      "reference": "They asked if Ben could print a copy of the manual.",
+      "required_facts": [
+        "Ben was asked to print a copy of the manual."
+      ],
+      "time_windows": [
+        [
+          111,
+          116
+        ]
+      ],
+      "type": "fact"
+    },
+    {
+      "question": "How many training sets did they recall making?",
+      "reference": "Two.",
+      "required_facts": [
+        "Two."
+      ],
+      "time_windows": [
+        [
+          43.291,
+          47.129000000000005
+        ]
+      ],
+      "id": "ami2",
+      "type": "fact"
+    },
+    {
+      "question": "Which word did the speaker contrast with abundance?",
+      "reference": "Strength.",
+      "required_facts": [
+        "Strength."
+      ],
+      "time_windows": [
+        [
+          2182.8610000000003,
+          2185.6989999999996
+        ]
+      ],
+      "id": "ami3",
+      "type": "fact"
+    },
+    {
+      "question": "What was the instrument explicitly distinguished from?",
+      "reference": "A research group.",
+      "required_facts": [
+        "A research group."
+      ],
+      "time_windows": [
+        [
+          2744.4410000000003,
+          2746.5989999999997
+        ]
+      ],
+      "id": "ami4",
+      "type": "fact"
+    },
+    {
+      "id": "ami5",
+      "question": "How did the team prepare before annotating the remaining material separately?",
+      "reference": "They made and compared two training sets and met to agree on annotation rules before finishing the work separately.",
+      "required_facts": [
+        "Two training sets were made and compared.",
+        "The team had a meeting to discuss and agree on the rules before working separately."
+      ],
+      "time_windows": [
+        [
+          38,
+          47
+        ],
+        [
+          47,
+          58
+        ]
+      ],
+      "type": "multi"
+    },
+    {
+      "id": "ami6",
+      "question": "How did the final discussion distinguish generic emission-line objects from Seyfert galaxies?",
+      "reference": "Generic emission-line objects were excluded. Seyfert galaxies were treated as a source type to annotate.",
+      "required_facts": [
+        "The generic emission-line objects category was excluded.",
+        "Seyfert galaxies were to be included as a source type."
+      ],
+      "time_windows": [
+        [
+          3474,
+          3486
+        ],
+        [
+          3493,
+          3509
+        ]
+      ],
+      "type": "multi"
+    },
+    {
+      "question": "Contrast the treatment of ISM and Seyfert galaxies.",
+      "reference": "ISM was excluded because the interstellar medium is diffuse and does not count as a source type. Generic emission-line objects were excluded. Seyfert galaxies were treated as a source type to annotate.",
+      "required_facts": [
+        "The object discussed was ISM.",
+        "ISM is diffuse and was excluded as a source type.",
+        "The generic emission-line objects category was excluded.",
+        "Seyfert galaxies were to be included as a source type."
+      ],
+      "time_windows": [
+        [
+          3413,
+          3418.3
+        ],
+        [
+          3418.3,
+          3429
+        ],
+        [
+          3474,
+          3486
+        ],
+        [
+          3493,
+          3509
+        ]
+      ],
+      "id": "ami7",
+      "type": "multi"
+    },
+    {
+      "question": "How did the team coordinate initially and who was asked for the manual?",
+      "reference": "They made and compared two training sets and met to agree on annotation rules before finishing the work separately. They asked if Ben could print a copy of the manual.",
+      "required_facts": [
+        "Two training sets were made and compared.",
+        "The team had a meeting to discuss and agree on the rules before working separately.",
+        "Ben was asked to print a copy of the manual."
+      ],
+      "time_windows": [
+        [
+          38,
+          47
+        ],
+        [
+          47,
+          58
+        ],
+        [
+          111,
+          116
+        ]
+      ],
+      "id": "ami8",
+      "type": "multi"
+    },
+    {
+      "question": "Summarize the closing rules on nesting and source exclusions.",
+      "reference": "An object class may be defined by a spectral feature, for example broad-line radio galaxies, so embedded annotations let the team mark both. ISM was excluded because the interstellar medium is diffuse and does not count as a source type. Generic emission-line objects were excluded. Seyfert galaxies were treated as a source type to annotate.",
+      "required_facts": [
+        "The discussion states that embedded annotations were allowed.",
+        "A spectral feature can be part of the definition of an object class, such as broad-line radio galaxies.",
+        "The object discussed was ISM.",
+        "ISM is diffuse and was excluded as a source type.",
+        "The generic emission-line objects category was excluded.",
+        "Seyfert galaxies were to be included as a source type."
+      ],
+      "time_windows": [
+        [
+          3358,
+          3366
+        ],
+        [
+          3363,
+          3374
+        ],
+        [
+          3413,
+          3418.3
+        ],
+        [
+          3418.3,
+          3429
+        ],
+        [
+          3474,
+          3486
+        ],
+        [
+          3493,
+          3509
+        ]
+      ],
+      "id": "ami9",
+      "type": "summary"
+    },
+    {
+      "question": "Summarize the initial disagreement and how the team worked afterwards.",
+      "reference": "They discussed spectral feature boundaries without recalling strong opposing sides; They later worked separately.",
+      "required_facts": [
+        "They discussed spectral feature boundaries without recalling strong opposing sides",
+        "They later worked separately."
+      ],
+      "time_windows": [
+        [
+          82.831,
+          96.95899999999999
+        ],
+        [
+          97.571,
+          100.04899999999999
+        ],
+        [
+          49.330999999999996,
+          53.489000000000004
+        ]
+      ],
+      "id": "ami10",
+      "type": "summary"
+    },
+    {
+      "question": "Summarize the interpretation of strength in the Fe example.",
+      "reference": "Strength was contrasted with abundance; It was interpreted as flux across Fe lines.",
+      "required_facts": [
+        "Strength was contrasted with abundance",
+        "It was interpreted as flux across Fe lines."
+      ],
+      "time_windows": [
+        [
+          2182.8610000000003,
+          2185.6989999999996
+        ],
+        [
+          2185.8610000000003,
+          2190.499
+        ]
+      ],
+      "id": "ami11",
+      "type": "summary"
+    },
+    {
+      "id": "ami12",
+      "question": "Why can one marked span sit inside another?",
+      "reference": "An object class may be defined by a spectral feature, for example broad-line radio galaxies, so embedded annotations let the team mark both.",
+      "required_facts": [
+        "The discussion states that embedded annotations were allowed.",
+        "A spectral feature can be part of the definition of an object class, such as broad-line radio galaxies."
+      ],
+      "time_windows": [
+        [
+          3358,
+          3366
+        ],
+        [
+          3363,
+          3374
+        ]
+      ],
+      "type": "paraphrase"
+    },
+    {
+      "id": "ami13",
+      "question": "Why did the stuff between stars fail the source test?",
+      "reference": "ISM was excluded because the interstellar medium is diffuse and does not count as a source type.",
+      "required_facts": [
+        "The object discussed was ISM.",
+        "ISM is diffuse and was excluded as a source type."
+      ],
+      "time_windows": [
+        [
+          3413,
+          3418.3
+        ],
+        [
+          3418.3,
+          3429
+        ]
+      ],
+      "type": "paraphrase"
+    },
+    {
+      "id": "ami14",
+      "question": "What exact calendar deadline did the meeting assign to Ben for printing the annotation manual?",
+      "reference": "The meeting asks Ben to print the manual but gives no exact calendar deadline.",
+      "required_facts": [],
+      "time_windows": [],
+      "type": "unknown"
+    },
+    {
+      "question": "What exact printing cost was approved for the manual?",
+      "reference": "No exact cost was disclosed.",
+      "required_facts": [],
+      "time_windows": [],
+      "id": "ami15",
+      "type": "unknown"
+    }
+  ]
+}

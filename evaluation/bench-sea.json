@@ -1,0 +1,308 @@
+{
+  "cases": [
+    {
+      "question": "Who chaired the meeting?",
+      "reference": "Sarah Nelson.",
+      "required_facts": [
+        "Sarah Nelson."
+      ],
+      "time_windows": [
+        [
+          26.661,
+          30.339
+        ]
+      ],
+      "id": "sea1",
+      "type": "fact"
+    },
+    {
+      "question": "How many members were present?",
+      "reference": "Eight.",
+      "required_facts": [
+        "Eight."
+      ],
+      "time_windows": [
+        [
+          56.061,
+          56.659
+        ]
+      ],
+      "id": "sea2",
+      "type": "fact"
+    },
+    {
+      "question": "Who was excused?",
+      "reference": "Rivera.",
+      "required_facts": [
+        "Rivera."
+      ],
+      "time_windows": [
+        [
+          66.01100000000001,
+          68.56899999999999
+        ]
+      ],
+      "id": "sea3",
+      "type": "fact"
+    },
+    {
+      "question": "What was the meeting date?",
+      "reference": "July 29, 2025.",
+      "required_facts": [
+        "July 29, 2025."
+      ],
+      "time_windows": [
+        [
+          20.101000000000003,
+          24.939
+        ]
+      ],
+      "id": "sea4",
+      "type": "fact"
+    },
+    {
+      "id": "sea5",
+      "question": "What did City Council Bill 121034 authorize, and what was the final vote?",
+      "reference": "The bill adopted the 2025 Annual Action Plan updates for housing and community development and authorized grant-related submission and acceptance. It passed 8–0.",
+      "required_facts": [
+        "The bill concerned the housing and community development Annual Action Plan.",
+        "It authorized submission of the plans and acceptance of federal grant funds.",
+        "It passed 8–0."
+      ],
+      "time_windows": [
+        [
+          1968.341,
+          1977.579
+        ],
+        [
+          1978.021,
+          1981.779
+        ],
+        [
+          1982.941,
+          1998.8990000000001
+        ],
+        [
+          2099.391,
+          2108.779
+        ]
+      ],
+      "type": "multi"
+    },
+    {
+      "id": "sea6",
+      "question": "Did the Seattle City Council adopt its general rules and procedures as originally proposed, or as amended?",
+      "reference": "The council adopted a separate amendment and then adopted the rules resolution as amended, with an 8–0 final vote.",
+      "required_facts": [
+        "The amendment was adopted separately.",
+        "The rules resolution was adopted as amended.",
+        "The final vote was 8–0."
+      ],
+      "time_windows": [
+        [
+          3244.5510000000004,
+          3246.749
+        ],
+        [
+          3303.9210000000003,
+          3307.0389999999998
+        ],
+        [
+          3302.681,
+          3303.6789999999996
+        ]
+      ],
+      "type": "multi"
+    },
+    {
+      "question": "How many signed up in each format and what could they discuss?",
+      "reference": "11 in person and six remote; Agenda items, introduction and referral calendar, council work program.",
+      "required_facts": [
+        "11 in person and six remote",
+        "Agenda items, introduction and referral calendar, council work program."
+      ],
+      "time_windows": [
+        [
+          75.491,
+          81.729
+        ],
+        [
+          84.051,
+          87.20899999999999
+        ]
+      ],
+      "id": "sea7",
+      "type": "multi"
+    },
+    {
+      "question": "Did the funding resolution itself raise taxes, and what was the proposed rate increment?",
+      "reference": "No; One tenth of one percent.",
+      "required_facts": [
+        "No",
+        "One tenth of one percent."
+      ],
+      "time_windows": [
+        [
+          2120.951,
+          2138.269
+        ],
+        [
+          2149.911,
+          2153.709
+        ]
+      ],
+      "id": "sea8",
+      "type": "multi"
+    },
+    {
+      "question": "Summarize the housing bill and public safety priorities.",
+      "reference": "The bill adopted the 2025 Annual Action Plan updates for housing and community development and authorized grant-related submission and acceptance. It passed 8–0. It stated public-safety spending priorities in anticipation of the proposed local public-safety sales tax.",
+      "required_facts": [
+        "The bill concerned the housing and community development Annual Action Plan.",
+        "It authorized submission of the plans and acceptance of federal grant funds.",
+        "It passed 8–0.",
+        "The resolution concerns public-safety funding priorities.",
+        "The priorities are tied to the proposed local public-safety sales tax."
+      ],
+      "time_windows": [
+        [
+          1968.341,
+          1977.579
+        ],
+        [
+          1978.021,
+          1981.779
+        ],
+        [
+          1982.941,
+          1998.8990000000001
+        ],
+        [
+          2099.391,
+          2108.779
+        ],
+        [
+          2120.951,
+          2138.269
+        ]
+      ],
+      "id": "sea9",
+      "type": "summary"
+    },
+    {
+      "question": "Recap the rules vote and parks agreement.",
+      "reference": "The council adopted a separate amendment and then adopted the rules resolution as amended, with an 8–0 final vote. The Superintendent of Seattle Parks and Recreation was authorized to enter a five-year agreement with Lost Evenings.",
+      "required_facts": [
+        "The amendment was adopted separately.",
+        "The rules resolution was adopted as amended.",
+        "The final vote was 8–0.",
+        "The Superintendent of Parks and Recreation was authorized.",
+        "The counterparty was Lost Evenings.",
+        "The term was five years."
+      ],
+      "time_windows": [
+        [
+          3244.5510000000004,
+          3246.749
+        ],
+        [
+          3303.9210000000003,
+          3307.0389999999998
+        ],
+        [
+          3302.681,
+          3303.6789999999996
+        ],
+        [
+          3315.731,
+          3332.9289999999996
+        ]
+      ],
+      "id": "sea10",
+      "type": "summary"
+    },
+    {
+      "question": "Summarize opening attendance and public participation.",
+      "reference": "Eight present; Rivera excused; 11 in person and six remote signed up.",
+      "required_facts": [
+        "Eight present",
+        "Rivera excused",
+        "11 in person and six remote signed up."
+      ],
+      "time_windows": [
+        [
+          56.061,
+          56.659
+        ],
+        [
+          66.01100000000001,
+          68.56899999999999
+        ],
+        [
+          84.051,
+          87.20899999999999
+        ]
+      ],
+      "id": "sea11",
+      "type": "summary"
+    },
+    {
+      "id": "sea12",
+      "question": "Who can sign the small golf course operating deal, with whom and for how long?",
+      "reference": "The Superintendent of Seattle Parks and Recreation was authorized to enter a five-year agreement with Lost Evenings.",
+      "required_facts": [
+        "The Superintendent of Parks and Recreation was authorized.",
+        "The counterparty was Lost Evenings.",
+        "The term was five years."
+      ],
+      "time_windows": [
+        [
+          3315.731,
+          3332.9289999999996
+        ]
+      ],
+      "type": "paraphrase"
+    },
+    {
+      "id": "sea13",
+      "question": "Can I put a firm date on the next committee discussion?",
+      "reference": "The speaker expected the sixth at Land Use, or otherwise the thirteenth at Housing and Human Services, and said it would be within two weeks. The date was not confirmed.",
+      "required_facts": [
+        "The sixth at Land Use was tentative.",
+        "The thirteenth at Housing and Human Services was offered as the fallback.",
+        "No firm date was confirmed."
+      ],
+      "time_windows": [
+        [
+          3590.141,
+          3594.0989999999997
+        ],
+        [
+          3600.7810000000004,
+          3603.339
+        ],
+        [
+          3603.9010000000003,
+          3610.299
+        ]
+      ],
+      "type": "paraphrase"
+    },
+    {
+      "question": "What exact annual salary was announced for the golf course manager?",
+      "reference": "No salary was disclosed.",
+      "required_facts": [],
+      "time_windows": [],
+      "id": "sea14",
+      "type": "unknown"
+    },
+    {
+      "question": "What exact home address did the chair give for the excused member?",
+      "reference": "No address was given.",
+      "required_facts": [],
+      "time_windows": [],
+      "id": "sea15",
+      "type": "unknown"
+    }
+  ]
+}
