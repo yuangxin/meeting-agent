@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 
 from rank_bm25 import BM25Plus
+from langchain_core.documents import Document
+from langchain_core.runnables import RunnableParallel
 
 
 EN_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
@@ -107,16 +109,36 @@ def position_indices(question, size):
     return anchors
 
 
+def hybrid_search(segments, doc_language, limit):
+    documents = [
+        Document(page_content=row["text"], metadata={"position": i, **{
+            key: row[key] for key in ("id", "record_id", "speaker", "start_seconds", "end_seconds")
+            if key in row
+        }})
+        for i, row in enumerate(segments)
+    ]
+    texts = tuple(doc.page_content for doc in documents)
+
+    def lexical(query):
+        return [documents[i] for i in keyword_rank(query, texts, limit)]
+
+    def semantic(query):
+        return [documents[i] for i in semantic_rank(query, texts, doc_language, limit)]
+
+    def merge(results):
+        # Positions are local to this meeting or time window, even for repeated text.
+        keywords = [doc.metadata["position"] for doc in results["keywords"]]
+        vectors = [doc.metadata["position"] for doc in results["vectors"]]
+        return fuse_rankings(keywords, vectors, limit=limit), set(keywords[:3]) & set(vectors[:3])
+
+    return RunnableParallel(keywords=lexical, vectors=semantic) | merge
+
+
 def retrieve_segments(question, segments, doc_language, limit=6):
-    texts = tuple(item["text"] for item in segments)
-    if not texts:
+    if not segments:
         return []
-    indices = fuse_rankings(
-        keyword_rank(question, texts, limit * 2),
-        semantic_rank(question, texts, doc_language, limit * 2),
-        limit=limit,
-    )
-    return [segments[index] for index in indices]
+    indices, _ = hybrid_search(segments, doc_language, limit * 2).invoke(question)
+    return [segments[index] for index in indices[:limit]]
 
 
 LONG_MEETING_SEGMENTS = 40
@@ -141,16 +163,12 @@ def question_facets(question):
 
 
 def layered_rank(query, segments, doc_language, *, wider=False, rerank=False, trace=None, probe=True):
-    texts = tuple(item["text"] for item in segments)
     limit = 16 if wider else 10
-
-    lexical = keyword_rank(query, texts, 2 * limit)
-    semantic = semantic_rank(query, texts, doc_language, 2 * limit)
-    direct = fuse_rankings(lexical, semantic, limit=2 * limit)
+    search = hybrid_search(segments, doc_language, 2 * limit)
+    direct, agreed = search.invoke(query)
     facets = question_facets(query)
     synthesis = len(facets) > 1 or _SYNTHESIS_QUESTION.search(query)
     atomic = not synthesis and _FACT_QUESTION.search(query) and not _COMPOUND_QUESTION.search(query)
-    agreed = set(lexical[:3]) & set(semantic[:3])
     fast = probe and not wider and atomic and bool(direct) and direct[0] in agreed
     if trace is not None:
         trace.update(query_shape="atomic" if atomic else "synthesis" if synthesis else "focused",
@@ -161,14 +179,13 @@ def layered_rank(query, segments, doc_language, *, wider=False, rerank=False, tr
     if len(facets) > 1:
         local = []
         for facet in facets:
-            matches = fuse_rankings(keyword_rank(facet, texts, 2 * limit),
-                                    semantic_rank(facet, texts, doc_language, 2 * limit), limit=2 * limit)
+            matches, _ = search.invoke(facet)
             local.extend(matches[:(4 if wider else 2)])
         pooled = list(dict.fromkeys([*local, *pooled]))
     if rerank and len(pooled) > limit:
         terms = set(tokens(query))
         base = {i: rank for rank, i in enumerate(pooled)}
-        pooled.sort(key=lambda i: -(1 / (12 + base[i]) + .013 * len(terms.intersection(tokens(texts[i])))))
+        pooled.sort(key=lambda i: -(1 / (12 + base[i]) + .013 * len(terms.intersection(tokens(segments[i]["text"])))))
         if trace is not None:
             trace["rerank_applied"] = True
     return pooled[:limit]

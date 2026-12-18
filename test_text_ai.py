@@ -4,11 +4,23 @@ from unittest.mock import patch
 
 import httpx
 
-from retrieval import complete_reference_ids, expand_context, fuse_rankings, keyword_rank, position_indices
+from retrieval import (complete_reference_ids, expand_context, fuse_rankings, keyword_rank,
+                       position_indices, retrieve_segments)
 from text_ai import DeepSeek, NO_EVIDENCE, is_overview_request, text_segments
 
 
 class TextAITest(TestCase):
+    def test_hybrid_search_keeps_duplicate_quotes_at_distinct_times(self):
+        segments = [
+            {"id": "segment-0001", "text": "周五上线", "start_seconds": 10},
+            {"id": "segment-0002", "text": "周五上线", "start_seconds": 900},
+        ]
+        with patch("retrieval.semantic_rank", return_value=[1]):
+            matches = retrieve_segments("上线", segments, "zh")
+            self.assertEqual(matches, [segments[1], segments[0]])
+        with patch("retrieval.semantic_rank", return_value=[]):
+            self.assertEqual(retrieve_segments("上线", segments, "zh"), segments)
+
     def test_overview_matches_document_requests_without_swallowing_specific_followups(self):
         for question in ("总结一下", "帮我总结全文。", "这个视频主要讲了什么？", "Summarize the transcript",
                          "帮我总结这场会议", "本次电话会的重点是什么？", "Summarize this interview"):

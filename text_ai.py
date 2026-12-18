@@ -4,6 +4,7 @@ import os
 import re
 
 import httpx
+from langchain_core.runnables import RunnableLambda
 from retrieval import (LONG_MEETING_SEGMENTS, complete_reference_ids, expand_context, language,
                        layered_rank, position_indices, retrieve_segments)
 
@@ -359,12 +360,27 @@ class DeepSeek:
         return selected, full_source, compact_source
 
     def answer(self, question, segments, suggested_evidence=(), *, history=(), trace=None):
-        question = self.resolve_followup(question, history)
-        if is_overview_request(question):
+        def resolve(query):
+            return self.resolve_followup(query, history)
+
+        def retrieve(query):
+            if is_overview_request(query):
+                return query, None
+            return query, self.select_evidence(query, segments, suggested_evidence, trace=trace)
+
+        def generate(state):
+            query, evidence = state
+            return self.generate_answer(query, evidence, segments, suggested_evidence, trace)
+
+        chain = RunnableLambda(resolve) | retrieve | generate
+        return chain.invoke(question)
+
+    def generate_answer(self, question, evidence, segments, suggested_evidence, trace):
+        if evidence is None:
             if trace is not None:
                 trace.update(route="summary", context_ids=[item["id"] for item in segments])
             return overview_answer(self.summarize(segments))
-        selected, full_source, compact_source = self.select_evidence(question, segments, suggested_evidence, trace=trace)
+        selected, full_source, compact_source = evidence
         answer = self.answer_from_evidence(question, selected, full_source)
         partial = answer.pop("needs_more_evidence", False)
         if not answer["evidence_ids"] and compact_source and not full_source:
