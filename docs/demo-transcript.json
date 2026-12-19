@@ -1,15 +1,2664 @@
-[
-  {"start":134.54,"speaker":"Colette Kress · 财务报告","text":"Total revenue of 68 billion was up 73% year over year","translation":"第四季度总营收为 680 亿美元，同比增长 73%。"},
-  {"start":192.78,"speaker":"Colette Kress · 财务报告","text":"","translation":"全年数据中心营收为 1,940 亿美元，同比增长 68%。"},
-  {"start":331.08,"speaker":"Colette Kress · 数据中心","text":"","translation":"第四季度数据中心营收 620 亿美元，同比增长 75%，环比增长 22%。Blackwell 和 Blackwell Ultra 是主要驱动。"},
-  {"start":721.02,"speaker":"Colette Kress · 产品进展","text":"","translation":"首批 Rubin 样品已交付客户，当时仍计划于下半年开始量产出货。"},
-  {"start":755.33,"speaker":"Colette Kress · 游戏业务","text":"","translation":"游戏业务季度营收 37 亿美元，同比增长 47%。管理层提到 Blackwell 需求和供应改善。"},
-  {"start":795.79,"speaker":"Colette Kress · 游戏展望","text":"","translation":"尽管终端需求强劲，管理层预计供应约束会影响游戏业务。"},
-  {"start":1120.4,"speaker":"Colette Kress · 下一季度指引","text":"Total revenue is expected to be 78 billion","translation":"下一季度预计总营收 780 亿美元。"},
-  {"start":1124.6,"speaker":"Colette Kress · 下一季度指引","text":"Plus or minus 2%.","translation":"营收指引的浮动区间为上下 2%。"},
-  {"start":1126.72,"speaker":"Colette Kress · 下一季度指引","text":"","translation":"管理层预计增长主要由数据中心业务带动。"},
-  {"start":1131.96,"speaker":"Colette Kress · 下一季度指引","text":"","translation":"这份指引未计入来自中国的数据中心计算收入。"},
-  {"start":1478.61,"speaker":"管理层 · 分析师问答","text":"","translation":"管理层把算力、生成 token 的能力和客户收入增长联系起来。"},
-  {"start":2260.76,"speaker":"管理层 · 分析师问答","text":"","translation":"管理层表示 Vera Rubin 刚开始爬坡时的具体规模还难以判断。"},
-  {"start":3975.86,"speaker":"投资者关系团队 · 活动安排","text":"","translation":"会议最后预告了黄仁勋 3 月 16 日在圣何塞 GTC 的主题演讲。"}
-]
+{
+  "summary": "英伟达于 2026 年 2 月 25 日举行 FY2026 第四季度财报电话会。CFO 报告季度总营收 680 亿美元、同比增长 73%，数据中心季度收入 620 亿美元、同比增长 75%，全年数据中心收入 1940 亿美元、同比增长 68%。公司预计 2026 日历年各季度收入将环比增长，并称已为延伸至 2027 日历年的需求备有库存与供应承诺。管理层同时提示，面向中国的 H200 产品虽获部分批准但尚未产生收入，能否获准进口仍不确定；游戏业务预计受供应约束。公司宣布从本季度起将股权激励费用计入 non-GAAP 结果。",
+  "groups": [
+    {
+      "title": "议题脉络",
+      "items": [
+        {
+          "title": "季度与全年业绩：数据中心和 Blackwell 拉动增长",
+          "text": "第四季度总营收 680 亿美元、同比增长 73%，数据中心季度收入 620 亿美元、同比增长 75%、环比增长 22%，主要由 Blackwell 与 Blackwell Ultra 的持续放量推动；Grace Blackwell 系统约占当季数据中心收入的三分之二。全年数据中心收入 1940 亿美元、同比增长 68%。公司预计 2026 日历年各季度收入将环比增长，并称已备好库存与供应承诺以应对延伸至 2027 日历年的需求。",
+          "detail": "",
+          "refs": [
+            25,
+            33,
+            45
+          ]
+        },
+        {
+          "title": "网络业务与生态扩张",
+          "text": "网络业务第四季度收入 110 亿美元、同比增长超过 3.5 倍，主要由 NVLink、Spectrum-X 以太网与 InfiniBand 的采用推动；全年网络收入超过 310 亿美元。管理层称网络是平台的一大延伸，Spectrum-X 以太网交换平台年化规模估计从上半年约 100 亿美元升至下半年约 110–120 亿美元，并筹划在 GTC 公布低延迟解码方案。公司同时以资产负债表投资生态：与 Anthropic 合作并投资 100 亿美元，与 Groq 签署非独家许可协议并接收工程师加入。",
+          "detail": "",
+          "refs": [
+            48,
+            140,
+            141,
+            152,
+            211
+          ]
+        },
+        {
+          "title": "游戏、汽车与物理 AI：高增长但供应承压",
+          "text": "游戏收入 37 亿美元、同比增长 47%，但公司预计 Q1 及之后供应约束将成为游戏业务的逆风。专业可视化收入首次突破 10 亿美元门槛，达 13 亿美元、同比增长 159%。汽车收入 6.04 亿美元、同比增长 6%；Robotaxi 商业车队预计从 2025 年的数千辆扩展到未来十年的数百万辆，形成规模达数千亿美元的市场。",
+          "detail": "",
+          "refs": [
+            86,
+            91,
+            92,
+            95,
+            98
+          ]
+        },
+        {
+          "title": "Q1 指引与非 GAAP 口径变更",
+          "text": "公司预计 Q1 总收入 780 亿美元、上下浮动 2%，增长主要由数据中心驱动，展望中假设来自中国的数据中心计算收入为零。GAAP 与 non-GAAP 毛利率预计分别为 74.9% 和 75%。公司宣布从本季度起将股权激励费用计入 non-GAAP 结果，称股权激励是吸引和留住人才的基础薪酬组成部分。",
+          "detail": "",
+          "refs": [
+            116,
+            118,
+            120
+          ]
+        },
+        {
+          "title": "中国业务与 Rubin 平台进展",
+          "text": "面向中国客户的少量 H200 产品已获美国政府批准，但尚未产生任何收入，也不清楚是否会有进口获准进入中国。公司上月在 CES 发布由六款新芯片组成的 Rubin 平台，本周已向客户交付首批样品，仍计划于下半年开始量产发货。",
+          "detail": "",
+          "refs": [
+            74,
+            81
+          ]
+        },
+        {
+          "title": "长期算力需求与资本回馈",
+          "text": "管理层称 agentic AI 已在近两三个月出现拐点，token 需求快速增长，物理 AI 是下一轮拐点；其参照系是当前全球每年约 3000–4000 亿美元的经典计算投入，并认为到 2030 年数据中心资本开支可达 3–4 万亿美元。公司将继续回购股票与派息，同时把支持 AI 生态系统的战略投资放在重要位置，但未承诺大规模集中回购。会后日程包括 3 月 4 日摩根士丹利 TMT 大会、3 月 16 日 GTC 主题演讲及 5 月 20 日 FY2027 Q1 财报电话会。",
+          "detail": "",
+          "refs": [
+            481,
+            504,
+            535,
+            555
+          ]
+        }
+      ]
+    },
+    {
+      "title": "关键发现",
+      "items": [
+        {
+          "title": "增长预测高于此前机会规模",
+          "text": "管理层称 2026 日历年各季度收入环比增幅将超过去年给出的 5000 亿美元 Blackwell 与 Rubin 收入机会中所含水平。",
+          "detail": "",
+          "refs": [
+            33,
+            34
+          ]
+        },
+        {
+          "title": "中国市场仍存在收入缺口与竞争风险",
+          "text": "H200 对华销售虽获部分批准，但公司尚未确认进口许可或产生收入；管理层还指出中国竞争对手长期可能改变全球 AI 产业格局。",
+          "detail": "",
+          "refs": [
+            74,
+            75
+          ]
+        },
+        {
+          "title": "供应约束贯穿多个业务线",
+          "text": "公司预计先进架构供应紧张将持续，游戏业务在 Q1 及之后也面临供应约束；库存环比增长 8%、采购承诺显著增加，公司称这是战略性锁定库存和产能。",
+          "detail": "",
+          "refs": [
+            91,
+            107,
+            109
+          ]
+        },
+        {
+          "title": "每瓦性能被视为客户关键决策指标",
+          "text": "管理层称每个数据中心都受电力约束，客户基于每瓦性能做架构决策；公司称 GB300 NVL72 在推理场景下每瓦性能最高提升 50 倍。",
+          "detail": "",
+          "refs": [
+            37,
+            38
+          ]
+        },
+        {
+          "title": "架构兼容性支撑长期投资",
+          "text": "公司称 die 拼接设计减少跨接口、降低延迟与功耗，CUDA 优化可在 Blackwell、Hopper、Ampere 间复用，这是对定制硅路线的回应。",
+          "detail": "",
+          "refs": [
+            252,
+            261
+          ]
+        }
+      ]
+    },
+    {
+      "title": "决策与计划",
+      "items": [
+        {
+          "title": "",
+          "text": "公司仍计划于下半年开始 Rubin 平台的量产发货。",
+          "detail": "",
+          "refs": [
+            81
+          ]
+        },
+        {
+          "title": "",
+          "text": "从本季度起，将股权激励费用计入非 GAAP 结果。",
+          "detail": "",
+          "refs": [
+            116,
+            117
+          ]
+        },
+        {
+          "title": "",
+          "text": "与 Groq 签署非独家许可协议，授权其低延迟推理技术，并接收一批工程师加入 NVIDIA。",
+          "detail": "",
+          "refs": [
+            152
+          ]
+        },
+        {
+          "title": "",
+          "text": "与 Anthropic 建立合作并对其投资 100 亿美元，Anthropic 将在 Grace Blackwell 和 Vera Rubin 系统上训练与推理。",
+          "detail": "",
+          "refs": [
+            140,
+            141,
+            143
+          ]
+        }
+      ]
+    },
+    {
+      "title": "待办与日程",
+      "items": [
+        {
+          "title": "",
+          "text": "继续推进与 OpenAI 的合作协议，公司称已接近达成。",
+          "detail": "",
+          "refs": [
+            137,
+            138
+          ]
+        },
+        {
+          "title": "",
+          "text": "在下月 GTC 上分享更多关于 Groq 技术创新融入 NVIDIA 架构的信息，并说明如何将 Groq 作为加速器扩展架构。",
+          "detail": "下月 GTC",
+          "refs": [
+            153,
+            270
+          ]
+        },
+        {
+          "title": "",
+          "text": "在准备 Vera Rubin 过渡期间持续向市场更新进展。",
+          "detail": "",
+          "refs": [
+            126
+          ]
+        },
+        {
+          "title": "",
+          "text": "在 GTC 上说明针对 Groq 低延迟解码的设计想法，并披露 Vera CPU 架构与角色的更多细节。",
+          "detail": "GTC",
+          "refs": [
+            259,
+            452
+          ]
+        },
+        {
+          "title": "",
+          "text": "参加摩根士丹利 TMT 大会炉边谈话。",
+          "detail": "3月4日",
+          "refs": [
+            555
+          ]
+        },
+        {
+          "title": "",
+          "text": "在 GTC 发表主题演讲。",
+          "detail": "3月16日",
+          "refs": [
+            556
+          ]
+        },
+        {
+          "title": "",
+          "text": "召开电话会讨论 2027 财年第一季度业绩。",
+          "detail": "5月20日",
+          "refs": [
+            557
+          ]
+        }
+      ]
+    },
+    {
+      "title": "未决问题",
+      "items": [
+        {
+          "title": "",
+          "text": "面向中国客户的 H200 产品是否会有进口获准进入中国，以及能否产生收入，尚未确定。",
+          "detail": "",
+          "refs": [
+            74
+          ]
+        },
+        {
+          "title": "",
+          "text": "Vera Rubin 自下半年开始的初期放量规模尚不能确定，取决于上市速度及客户部署速度。",
+          "detail": "",
+          "refs": [
+            290,
+            291
+          ]
+        },
+        {
+          "title": "",
+          "text": "游戏业务能否在 fiscal 2027 实现同比增长，取决于年底前供应状况，目前判断尚早。",
+          "detail": "",
+          "refs": [
+            298,
+            299
+          ]
+        },
+        {
+          "title": "",
+          "text": "非超大规模客户增长快是否意味着其最终将占英伟达业务的更大比重，管理层未作明确判断。",
+          "detail": "",
+          "refs": [
+            403,
+            410
+          ]
+        },
+        {
+          "title": "",
+          "text": "提问者追问为何不进行大规模集中股票回购，管理层仅表示会在年内寻找机会，未给出具体回购规模或时间安排。",
+          "detail": "",
+          "refs": [
+            478,
+            485
+          ]
+        },
+        {
+          "title": "",
+          "text": "2030 年数据中心资本开支 3–4 万亿美元区间是否仍维持，本次未被明确重申。",
+          "detail": "",
+          "refs": [
+            490,
+            493
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    [
+      "总结一下",
+      "英伟达于 2026 年 2 月 25 日举行 FY2026 第四季度财报电话会。CFO 报告季度总营收 680 亿美元、同比增长 73%，数据中心季度收入 620 亿美元、同比增长 75%，全年数据中心收入 1940 亿美元、同比增长 68%。公司预计 2026 日历年各季度收入将环比增长，并称已为延伸至 2027 日历年的需求备有库存与供应承诺。管理层同时提示，面向中国的 H200 产品虽获部分批准但尚未产生收入，能否获准进口仍不确定；游戏业务预计受供应约束。公司宣布从本季度起将股权激励费用计入 non-GAAP 结果。\n\n• 季度与全年业绩：数据中心和 Blackwell 拉动增长：第四季度总营收 680 亿美元、同比增长 73%，数据中心季度收入 620 亿美元、同比增长 75%、环比增长 22%，主要由 Blackwell 与 Blackwell Ultra 的持续放量推动；Grace Blackwell 系统约占当季数据中心收入的三分之二。全年数据中心收入 1940 亿美元、同比增长 68%。公司预计 2026 日历年各季度收入将环比增长，并称已备好库存与供应承诺以应对延伸至 2027 日历年的需求。\n• 网络业务与生态扩张：网络业务第四季度收入 110 亿美元、同比增长超过 3.5 倍，主要由 NVLink、Spectrum-X 以太网与 InfiniBand 的采用推动；全年网络收入超过 310 亿美元。管理层称网络是平台的一大延伸，Spectrum-X 以太网交换平台年化规模估计从上半年约 100 亿美元升至下半年约 110–120 亿美元，并筹划在 GTC 公布低延迟解码方案。公司同时以资产负债表投资生态：与 Anthropic 合作并投资 100 亿美元，与 Groq 签署非独家许可协议并接收工程师加入。\n• 游戏、汽车与物理 AI：高增长但供应承压：游戏收入 37 亿美元、同比增长 47%，但公司预计 Q1 及之后供应约束将成为游戏业务的逆风。专业可视化收入首次突破 10 亿美元门槛，达 13 亿美元、同比增长 159%。汽车收入 6.04 亿美元、同比增长 6%；Robotaxi 商业车队预计从 2025 年的数千辆扩展到未来十年的数百万辆，形成规模达数千亿美元的市场。\n• Q1 指引与非 GAAP 口径变更：公司预计 Q1 总收入 780 亿美元、上下浮动 2%，增长主要由数据中心驱动，展望中假设来自中国的数据中心计算收入为零。GAAP 与 non-GAAP 毛利率预计分别为 74.9% 和 75%。公司宣布从本季度起将股权激励费用计入 non-GAAP 结果，称股权激励是吸引和留住人才的基础薪酬组成部分。\n• 中国业务与 Rubin 平台进展：面向中国客户的少量 H200 产品已获美国政府批准，但尚未产生任何收入，也不清楚是否会有进口获准进入中国。公司上月在 CES 发布由六款新芯片组成的 Rubin 平台，本周已向客户交付首批样品，仍计划于下半年开始量产发货。",
+      [
+        25,
+        33,
+        48,
+        140,
+        86,
+        91,
+        116,
+        118,
+        74,
+        81
+      ]
+    ],
+    [
+      "第四季度总营收和数据中心收入分别是多少，同比增长多少？",
+      "第四季度总营收 680 亿美元，同比增长 73%；数据中心收入 620 亿美元，同比增长 75%，环比增长 22%。",
+      [
+        25,
+        45
+      ]
+    ],
+    [
+      "H200 对华销售目前处于什么状态？",
+      "美国已批准向中国客户有限供应 H200。电话会召开时尚未产生相关收入，中国是否允许进口仍不确定。",
+      [
+        74
+      ]
+    ],
+    [
+      "Q1 非 GAAP 结果与以往相比在口径上有什么变化，原因是什么？",
+      "从本季度起，公司把股权激励费用计入非 GAAP 业绩，因为这项费用是员工薪酬的基本组成部分。",
+      [
+        116,
+        117
+      ]
+    ],
+    [
+      "Rubin 平台预计何时开始量产发货？",
+      "公司已交付首批样品，计划在下半年开始量产发货。",
+      [
+        81
+      ]
+    ],
+    [
+      "公司下一季度（2027 财年第一季度）业绩电话会安排在何时？",
+      "公司计划于 5 月 20 日召开 2027 财年第一季度业绩电话会。",
+      [
+        557
+      ]
+    ],
+    [
+      "第四季度营收和数据中心业务表现如何？",
+      "公司第四季度总营收 680 亿美元，同比增长 73%。其中数据中心营收 620 亿美元，同比增长 75%，环比增长 22%。全年数据中心营收达 1,940 亿美元。",
+      [
+        25,
+        45,
+        31
+      ]
+    ],
+    [
+      "下一季度营收指引是多少？包含中国收入吗？",
+      "下一季度总营收预计为 780 亿美元，上下浮动 2%。增长预计主要来自数据中心，指引未计入来自中国的数据中心计算收入。",
+      [
+        120,
+        121,
+        122,
+        123
+      ]
+    ],
+    [
+      "Rubin 进展如何？量产规模确定了吗？",
+      "首批 Rubin 样品已经交付客户，管理层当时仍计划在下半年开始量产出货。问答环节称起始爬坡规模尚难确定。",
+      [
+        81,
+        290
+      ]
+    ],
+    [
+      "游戏业务增长后还有哪些供应问题？",
+      "游戏业务季度营收同比增长 47%，受 Blackwell 需求及供应改善推动。管理层同时预计后续仍面临供应约束。",
+      [
+        86,
+        91
+      ]
+    ],
+    [
+      "黄仁勋何时在 GTC 演讲？",
+      "会议公布的安排是 3 月 16 日在圣何塞 GTC 发表主题演讲。",
+      [
+        556
+      ]
+    ]
+  ],
+  "segments": [
+    {
+      "start": 0.44,
+      "text": "Good afternoon."
+    },
+    {
+      "start": 1.48,
+      "text": "My name is sarah and i will be your conference operator today."
+    },
+    {
+      "start": 5.08,
+      "text": "At this time, i would like to welcome everyone to nvidia's fourth quarter earnings call."
+    },
+    {
+      "start": 10.2,
+      "text": "All lines have been placed on mute to prevent any background noise."
+    },
+    {
+      "start": 13.92,
+      "text": "After the speaker's remarks, there will be a question and answer session."
+    },
+    {
+      "start": 17.68,
+      "text": "If you would like to ask a question during this time, simply press star followed by the number one on your telephone keypad."
+    },
+    {
+      "start": 24.24,
+      "text": "If you would like to withdraw your question, press star one again."
+    },
+    {
+      "start": 27.6,
+      "text": "Thank you."
+    },
+    {
+      "start": 28.95,
+      "text": "So Shihya Hari, you may begin your conference."
+    },
+    {
+      "start": 33.02,
+      "text": "Thank you."
+    },
+    {
+      "start": 33.86,
+      "text": "Good afternoon everyone and welcome to nvidia's conference call for the fourth quarter of fiscal 2026."
+    },
+    {
+      "start": 40.22,
+      "text": "With me today from nvidia, our jensen wong president and chief executive officer and collect crests executive vice president and chief financial officer."
+    },
+    {
+      "start": 49.42,
+      "text": "Our call is being webcast live and nvidia's investor relations website."
+    },
+    {
+      "start": 53.79,
+      "text": "The webcast will be available for replay until the conference call to discuss our financial results for the first quarter of fiscal 2027."
+    },
+    {
+      "start": 61.75,
+      "text": "The content of today's call is in videos property."
+    },
+    {
+      "start": 64.75,
+      "text": "It can't be reproduced or transcribed without our prior written consent."
+    },
+    {
+      "start": 69.43,
+      "text": "During this call, we may make forward-looking statements based on current expectations."
+    },
+    {
+      "start": 74.39,
+      "text": "These are subject to a number of significant risks and uncertainties, and our actual results may differ materially."
+    },
+    {
+      "start": 80.91,
+      "text": "For a discussion of factors that could affect our future financial results in business, please refer to the disclosure in today's earnings release, our most recent forms 10-K and 10-Q, and the reports that we may file on Form 8-K with the Securities and Exchange Commission."
+    },
+    {
+      "start": 96.85,
+      "text": "All our statements are made as of today, February 25th, 2026, based on information currently available to us."
+    },
+    {
+      "start": 105.29,
+      "text": "Except as required by law, we assume no obligation to update any such statements."
+    },
+    {
+      "start": 110.57,
+      "text": "During this call, we will discuss non-GAAP financial measures."
+    },
+    {
+      "start": 114.39,
+      "text": "You can find a reconciliation of these non-gap financial measures to gap financial measures in our cfo commentary, which is posted on our website."
+    },
+    {
+      "start": 122.91,
+      "text": "With that, let me turn the call over to klet."
+    },
+    {
+      "start": 126.02,
+      "text": "Thanks to you, we delivered another outstanding quarter with record revenue, operating income and free cash flow."
+    },
+    {
+      "start": 134.54,
+      "text": "Total revenue of 68 billion was up 73% year over year accelerating from q3.",
+      "speaker": "Colette Kress · 财务报告",
+      "translation": "第四季度总营收为 680 亿美元，同比增长 73%。"
+    },
+    {
+      "start": 142.42,
+      "text": "Growth on a sequential basis was also a record as we added 11 billion in data center revenue across a diverse and expanding set of customers."
+    },
+    {
+      "start": 152.8,
+      "text": "INCLUDING CLOUD PROVIDERS, HYPERSCALERS, AI MODEL MAKERS, ENTERPRISES AND SOVEREIGN NATIONS."
+    },
+    {
+      "start": 159.38,
+      "text": "Demand for our blackwell architecture, extreme co-designed at data center scale, continues to strengthen as inference deployments grow, in addition to training."
+    },
+    {
+      "start": 171.12,
+      "text": "The transition to accelerated computing and the infusion of ai across existing hyperscale workloads continue to fuel our growth."
+    },
+    {
+      "start": 181.98,
+      "text": "A jentik and physical ai applications built on increasingly smarter and multimodal models are beginning to drive our financial performance."
+    },
+    {
+      "start": 192.78,
+      "text": "On a full year basis data center generated revenue of 194 billion up 68% year over year.",
+      "speaker": "Colette Kress · 财务报告",
+      "translation": "全年数据中心营收为 1,940 亿美元，同比增长 68%。"
+    },
+    {
+      "start": 202.6,
+      "text": "We have now scaled our data center business by nearly 13x since the emergence of ChatGPT in fiscal 2023."
+    },
+    {
+      "start": 214.0,
+      "text": "We look ahead, we expect sequential revenue growth throughout calendar 2026 exceeding."
+    },
+    {
+      "start": 222.24,
+      "text": "What was included in the 500 billion blackwell and ruben revenue opportunity."
+    },
+    {
+      "start": 228.28,
+      "text": "We shared last year."
+    },
+    {
+      "start": 230.24,
+      "text": "We believe we have inventory and supply commitments in place to address future demand, including shipments extending into calendar 2027."
+    },
+    {
+      "start": 243.79,
+      "text": "Every data center is power constrained."
+    },
+    {
+      "start": 247.15,
+      "text": "Customers make critical architectural decisions based on performance per watt, given these constraints and the need to maximize ai factory revenue."
+    },
+    {
+      "start": 256.74,
+      "text": "Some analysis declared nvidia inference king as recent results from inference acts reinforced our inference leadership with gb300 and vl72 achieving up to 50x performance per watt and 35x lower cost per token compared with offering."
+    },
+    {
+      "start": 278.48,
+      "text": "And continuous optimization of cuda software helped deliver up to five times better performance on gb200 and vl 72 just within four months."
+    },
+    {
+      "start": 291.5,
+      "text": "NVIDIA produces the lowest cost per token, and data centers running on NVIDIA generate the highest revenues."
+    },
+    {
+      "start": 300.96,
+      "text": "Our pace of innovation, particularly at our scale, is unmatched, fueled by an annual R&D budget approaching $20 billion, and our ability to extreme co-design across compute and networking, across chips, systems, algorithms, and software."
+    },
+    {
+      "start": 319.92,
+      "text": "We intend to deliver X-factor leaps in performance per watt."
+    },
+    {
+      "start": 324.68,
+      "text": "EVERY GENERATION AND EXTEND OUR LEADERSHIP POSITION OVER THE LONG TERM."
+    },
+    {
+      "start": 331.08,
+      "text": "Q4 data center revenue of 62 billion increased 75% year over year and 22% sequentially driven primarily by sustained strength in blackwell and the blackwell ultra ramp.",
+      "speaker": "Colette Kress · 数据中心",
+      "translation": "第四季度数据中心营收 620 亿美元，同比增长 75%，环比增长 22%。Blackwell 和 Blackwell Ultra 是主要驱动。"
+    },
+    {
+      "start": 346.56,
+      "text": "With nvidia infrastructure in high demand, even hopper and much of the six-year-old amper based products are sold out in the cloud."
+    },
+    {
+      "start": 356.83,
+      "text": "Nearly a year has passed since the release of our grace blackwell gnv, l72 systems today, nearly nine gigawatts of infrastructure on blackwell are deployed and consumed by the major cloud service providers hyperscalers ai model makers and enterprises."
+    },
+    {
+      "start": 378.92,
+      "text": "Networking a cornerstone of our data center scale infrastructure offering was a standout this quarter, generating 11 billion in revenue, up more than 3.5 x year over year."
+    },
+    {
+      "start": 392.69,
+      "text": "Demand for our scale up and scale out technologies reached record levels, both growing double digit sequentially, driven by strong adoption of envy link."
+    },
+    {
+      "start": 404.73,
+      "text": "Spectrum x ethernet and infiniband."
+    },
+    {
+      "start": 408.77,
+      "text": "On a year over year basis, growth was driven primarily by envy link 72 scale up switches as grace blackwell systems accounted for roughly two thirds of data center revenue in the quarter."
+    },
+    {
+      "start": 421.73,
+      "text": "Envy link scale up fabric has revolutionized computing and demonstrates the power of extreme co-design across all of the chips of the supercomputer and the full stack."
+    },
+    {
+      "start": 434.1,
+      "text": "In Q4, we announced that we will enable AWS with NVLink to integrate with their custom silicon."
+    },
+    {
+      "start": 442.23,
+      "text": "Momentum is strong with our spectrum x ethernet scale up and scale across networking, as customers work to unify distributed data centers into integratedgigascale ai factories."
+    },
+    {
+      "start": 456.02,
+      "text": "For the full year, our networking business exceeded 31 billion in revenue up more than 10x compared to fiscal 2021."
+    },
+    {
+      "start": 467.74,
+      "text": "The year we acquired melano's."
+    },
+    {
+      "start": 471.46,
+      "text": "Our demand profile is broad, diverse, and expanding beyond just chatbots."
+    },
+    {
+      "start": 477.66,
+      "text": "First, there is a fundamental platform shift from classical machine learning to generative AI."
+    },
+    {
+      "start": 484.18,
+      "text": "Strong evidence of ROI as hyperscalers upgrade massive traditional workloads to generative AI, including search, ad generation."
+    },
+    {
+      "start": 495.03,
+      "text": "And content recommender systems is encouraging our largest customers to accelerate their capital spending."
+    },
+    {
+      "start": 502.79,
+      "text": "For example, at meta advancements in their gem model drove a 3.5 increase in ad clicks on facebook and more than 1% gain in conversations on instagram translating into meaningful revenue growth."
+    },
+    {
+      "start": 519.22,
+      "text": "With the same nvidia infrastructure meta, superintelligence labs can train and deploy their frontier agentic ai systems."
+    },
+    {
+      "start": 530.14,
+      "text": "Frontier agentic systems have reached an inflection point."
+    },
+    {
+      "start": 535.14,
+      "text": "Claude code, claude, co-work and OpenAI codex have achieved useful intelligence."
+    },
+    {
+      "start": 542.62,
+      "text": "ADAPTATION IS SKYROCKETING, AND TOKENS ARE PROFITABLE, DRIVING EXTREME URGENCY TO SCALE UP COMPUTE ."
+    },
+    {
+      "start": 551.18,
+      "text": "Compute directly translate to intelligence and revenue growth."
+    },
+    {
+      "start": 557.91,
+      "text": "Analyst expectations for 2026 capex across the top five cloud."
+    },
+    {
+      "start": 564.67,
+      "text": "Providers and hyperscalers who collectively account for a little over 50% of our data center revenue are up nearly 120 billion since the start of the year and approaching 700 billion."
+    },
+    {
+      "start": 579.83,
+      "text": "We continue to expect the transition of classic data center workloads to gpu accelerated computing, and the use of ai to enhance today's hyperscale workloads and contribute toward roughly half of our long term opportunity."
+    },
+    {
+      "start": 597.98,
+      "text": "Every country will build and operate some parts of its AI infrastructure, just like with electricity and internet today."
+    },
+    {
+      "start": 606.58,
+      "text": "In fiscal year 2026, our sovereign AI business more than tripled year over year, and over 30 billion."
+    },
+    {
+      "start": 615.81,
+      "text": "Driven primarily by customers based in Canada, France, the Netherlands, Singapore, and the UK."
+    },
+    {
+      "start": 623.87,
+      "text": "Over the long run, we expect our sovereign opportunity to grow at least in line with the ai infrastructure market, as countries spend on ai proportional to their gdp."
+    },
+    {
+      "start": 639.12,
+      "text": "While small amounts of H200 products for China-based customers were approved by the US government, we have yet to generate any revenue, and we do not know whether any imports will be allowed into China."
+    },
+    {
+      "start": 653.59,
+      "text": "Our competitors in china bolstered by recent ipos are making progress, and have the potential to disrupt the structure of the global ai industry over the long term."
+    },
+    {
+      "start": 665.29,
+      "text": "To sustain its leadership position in ai compute, america must engage every developer, and be the platform for choice for every commercial business."
+    },
+    {
+      "start": 675.25,
+      "text": "Including those in china."
+    },
+    {
+      "start": 677.56,
+      "text": "We will continue to engage with the US and China governments, and advocate for America's ability to compete around the world."
+    },
+    {
+      "start": 687.03,
+      "text": "We unveiled the ruben platform last month at ces comprised of six new chips, the vera cpu, ruben gpu envy link 6 switch, connect x9, super nintendo blue field, 4 dpu and spectrum 6 ethernet switch."
+    },
+    {
+      "start": 707.66,
+      "text": "The platform will train moe models with one fourth, the number of gpus and reduce inference token costs by up to 10x compared to blackwell."
+    },
+    {
+      "start": 721.02,
+      "text": "We shipped our first via rubin samples to customers earlier this week and we remain on track to commence production shipments in the second half of the year.",
+      "speaker": "Colette Kress · 产品进展",
+      "translation": "首批 Rubin 样品已交付客户，当时仍计划于下半年开始量产出货。"
+    },
+    {
+      "start": 732.94,
+      "text": "Based on its modular, cable free trade design, ruben will deliver improved resiliency and serviceability relative to blackwell."
+    },
+    {
+      "start": 744.7,
+      "text": "We expect every cloud model builder."
+    },
+    {
+      "start": 748.67,
+      "text": "TO DEPLOY: Vera Rubin ."
+    },
+    {
+      "start": 753.57,
+      "text": "Moving to gaming."
+    },
+    {
+      "start": 755.33,
+      "text": "Gaming revenue of 3.7 billion increased 47% year-on-year driven by strong blackwell demand and improved supply.",
+      "speaker": "Colette Kress · 游戏业务",
+      "translation": "游戏业务季度营收 37 亿美元，同比增长 47%。管理层提到 Blackwell 需求和供应改善。"
+    },
+    {
+      "start": 764.81,
+      "text": "Gforce rtx is the leading platform for pc gamers creators and developers in q4."
+    },
+    {
+      "start": 771.77,
+      "text": "We added several new technologies and advancements including dlss."
+    },
+    {
+      "start": 776.41,
+      "text": "4.5, which uses ai to bring game visuals to a new level."
+    },
+    {
+      "start": 782.61,
+      "text": "Gsync pulsar bringing incredible clear graphics even in motion and 35% faster llm inference across leading ai pc frameworks."
+    },
+    {
+      "start": 795.79,
+      "text": "Looking ahead, while end demand for our products remain strong, and channel inventory levels are healthy, we expect supply constraints to be the headwind to gaming in q1 and beyond.",
+      "speaker": "Colette Kress · 游戏展望",
+      "translation": "尽管终端需求强劲，管理层预计供应约束会影响游戏业务。"
+    },
+    {
+      "start": 810.1,
+      "text": "For professional visualization, it crossed the 1 billion mark for the first time with revenue of 1.3 billion up 159% year over year and 74% sequentially."
+    },
+    {
+      "start": 825.46,
+      "text": "During the quarter, we launched the rtx pro 5000 blackwell workstation with 72 gigabytes of fast memory for ai."
+    },
+    {
+      "start": 835.99,
+      "text": "AI Developers Running LLMs And Agentic Workflows ."
+    },
+    {
+      "start": 841.55,
+      "text": "Automotive revenue of 604 million was up 6% year over year and was driven by robust demand for self-driving solutions."
+    },
+    {
+      "start": 852.57,
+      "text": "At ces, we introduced alpamayo, the world's first open portfolio of reasoning vision language action models, simulation blueprints and data sets enabling vehicles that can think the first passenger car featuring alpamayo built on nvidia drive will be on the road soon in the new mercedes-benz cla."
+    },
+    {
+      "start": 879.73,
+      "text": "Physical ai is here."
+    },
+    {
+      "start": 881.89,
+      "text": "Having already contributed north of 6 billion in video revenue in fiscal year 2026, robot taxi rides are growing exponentially with commercial fleets from waymo tesla, uber, we ride and zoos and many others are expected to scale from thousands of vehicles in 2025 to millions over the next decade."
+    },
+    {
+      "start": 904.22,
+      "text": "Creating a market poised to generate hundreds of billions of dollars of revenue."
+    },
+    {
+      "start": 909.94,
+      "text": "This expansion will demand orders of a magnitude more compute, with every major OEM and service provider developing on NVIDIA's platform."
+    },
+    {
+      "start": 920.11,
+      "text": "We continue to advance robotics development with the new nvidia cosmos and isa group open models frameworks and nvidia's powered robots and autonomous machines for leading companies, including boston dynamics, caterpillar, franco robotics, lg electronics and neuro robotics."
+    },
+    {
+      "start": 942.93,
+      "text": "To accelerate industrial physical AI adoption, we also announced new expanding partnerships with DSO Systems, Siemens, and Synopsys to bring NVIDIA AI infrastructure, Omniverse digital twins, world models, and CUDA X libraries to millions of researchers, designers, and engineers building the world's industries."
+    },
+    {
+      "start": 968.8,
+      "text": "Let's move to the rest of the p&l."
+    },
+    {
+      "start": 971.52,
+      "text": "Gap gross margin was 75% and non-gap gross margin was 75.2% increasing sequentially as backwell continued to ramp."
+    },
+    {
+      "start": 981.92,
+      "text": "Gap operating expenses were up 16% sequentially and up 21% on a non-gap basis related to new product introductions and compute and infrastructure costs."
+    },
+    {
+      "start": 995.21,
+      "text": "Non-GAAP effective tax rate for the fourth quarter was 15.4% below our outlook for the quarter, primarily due to the impact of a one-time tax benefit."
+    },
+    {
+      "start": 1006.66,
+      "text": "Inventory grew 8 percent quarter over quarter, while purchase commitments also increased significantly, as we have strategically secured inventory and capacity to meet demand."
+    },
+    {
+      "start": 1019.58,
+      "text": "Beyond the next several quarters, this is further out in time than usual, and reflects the longer demand visibility we have."
+    },
+    {
+      "start": 1028.58,
+      "text": "While we expect tightness in the supply for our advanced architectures to persist, we remain confident in our ability to capitalize on the growth opportunity ahead with our scale."
+    },
+    {
+      "start": 1042.14,
+      "text": "Expensive s- supply chain, and the long standing partnerships continuing to serve us well."
+    },
+    {
+      "start": 1050.54,
+      "text": "We generated free cash flow of 35 billion in Q4 and 97 billion in fiscal year 2026."
+    },
+    {
+      "start": 1058.46,
+      "text": "For the year, we returned 41 billion or 43% of free cash flow to our shareholders in the form of share repurchases and dividends."
+    },
+    {
+      "start": 1068.47,
+      "text": "We continue to invest in our technology and our ecosystem to cultivate market development, drive long term growth, and ultimately yield total shareholder returns superior to the market or our peer group."
+    },
+    {
+      "start": 1084.84,
+      "text": "Importantly, we will continue to run a strategic and disciplined process as it relates to our investments, and we remain committed to returning capital to our shareholders."
+    },
+    {
+      "start": 1097.04,
+      "text": "Let me turn to the outlook for the first quarter."
+    },
+    {
+      "start": 1100.79,
+      "text": "Starting this quarter, we will be including stock based compensation expense in our non-gap results."
+    },
+    {
+      "start": 1108.95,
+      "text": "Stock based compensation is a foundational component of our compensation program."
+    },
+    {
+      "start": 1113.67,
+      "text": "To attract and retain world class talent."
+    },
+    {
+      "start": 1117.75,
+      "text": "Let me first start with revenue."
+    },
+    {
+      "start": 1120.4,
+      "text": "Total revenue is expected to be 78 billion.",
+      "speaker": "Colette Kress · 下一季度指引",
+      "translation": "下一季度预计总营收 780 亿美元。"
+    },
+    {
+      "start": 1124.6,
+      "text": "Plus or minus 2%.",
+      "speaker": "Colette Kress · 下一季度指引",
+      "translation": "营收指引的浮动区间为上下 2%。"
+    },
+    {
+      "start": 1126.72,
+      "text": "We expect most of our growth to be driven by data center consistent with last quarter.",
+      "speaker": "Colette Kress · 下一季度指引",
+      "translation": "管理层预计增长主要由数据中心业务带动。"
+    },
+    {
+      "start": 1131.96,
+      "text": "We are not assuming any data center compute revenue from china in our outlook.",
+      "speaker": "Colette Kress · 下一季度指引",
+      "translation": "这份指引未计入来自中国的数据中心计算收入。"
+    },
+    {
+      "start": 1139.18,
+      "text": "Gap and non-gap gross margins are expected to be 74.9% and 75% respectively plus or minus 50 basis points."
+    },
+    {
+      "start": 1150.7,
+      "text": "For the full year, we continue to see gross margins in the mid-70s."
+    },
+    {
+      "start": 1155.86,
+      "text": "We will keep you updated on our progress as we prepare for the vera rubin transition."
+    },
+    {
+      "start": 1161.86,
+      "text": "Gap and non gap operating expenses are expected to be approximately 7.7 billion and 7.5 billion respectively, including stock based compensation expense of 1.9 billion."
+    },
+    {
+      "start": 1176.73,
+      "text": "For the full year, we expect non-gap operating expenses to grow in the low 40s on a year over year basis, as we continue to invest in our expanding opportunity set."
+    },
+    {
+      "start": 1189.99,
+      "text": "For the full year fiscal year 27, we expect to gap and non-gap tax rates to be in between seven and 19% excluding any discrete items and material changes to our tax environment."
+    },
+    {
+      "start": 1204.89,
+      "text": "With that, let me turn the call over to jensen."
+    },
+    {
+      "start": 1207.89,
+      "text": "I think he has a few words for us."
+    },
+    {
+      "start": 1210.57,
+      "text": "This quarter, we significantly deepened and expanded our partnerships with leading frontier model makers."
+    },
+    {
+      "start": 1217.44,
+      "text": "We recently celebrated OpenAI's launch of GPT 5.3 Codex."
+    },
+    {
+      "start": 1223.66,
+      "text": "Trained with and inferencing on Grace Blackwell and MeLink 72 systems."
+    },
+    {
+      "start": 1229.77,
+      "text": "GPT 5.3 codecs can take on long running tasks that involve research, tool use, and complex execution."
+    },
+    {
+      "start": 1239.65,
+      "text": "5.3 codecs is deployed broadly inside NVIDIA, our engineers love it."
+    },
+    {
+      "start": 1245.93,
+      "text": "We continue to work with OpenAI toward a partnership agreement, and believe we are close."
+    },
+    {
+      "start": 1251.78,
+      "text": "We are thrilled with our ongoing partnership with OpenAI, a once-in-a-generation company we've had the pleasure of partnering with since their first days."
+    },
+    {
+      "start": 1262.85,
+      "text": "Meta Superintelligence Labs is scaling up at lightning speed."
+    },
+    {
+      "start": 1267.85,
+      "text": "Last week, we announced that Meta is deploying millions of Blackwells and Ruben GPUs, Nvidia CPUs, and Spectrum X Ethernet for training and inference."
+    },
+    {
+      "start": 1279.97,
+      "text": "This quarter, we announced a partnership with Anthropic."
+    },
+    {
+      "start": 1284.36,
+      "text": "And a 10 billion dollar investment in their company."
+    },
+    {
+      "start": 1287.53,
+      "text": "Anthropic will train an inference on Grace Blackwell and Vera Rubin Systems."
+    },
+    {
+      "start": 1293.38,
+      "text": "Anthropics Claude Code Work."
+    },
+    {
+      "start": 1296.3,
+      "text": "Agent platform is revolutionary and has opened the floodgates for enterprise AI adoption."
+    },
+    {
+      "start": 1304.06,
+      "text": "Between Claude COWORK and Open Claw."
+    },
+    {
+      "start": 1307.87,
+      "text": "Compute demand is skyrocketing and ChatGPT moment."
+    },
+    {
+      "start": 1312.85,
+      "text": "Of agentic AI has arrived."
+    },
+    {
+      "start": 1316.6,
+      "text": "With partnerships spanning anthropic, meta, OpenAI, and xai, nvidia deployed across every cloud, and with our ability to build full stack ai infrastructure from the ground up."
+    },
+    {
+      "start": 1330.68,
+      "text": "Or support them in the cloud."
+    },
+    {
+      "start": 1333.92,
+      "text": "We're uniquely positioned to partner with frontier model builders at every stage, training, inference, and ai factory scale out."
+    },
+    {
+      "start": 1345.15,
+      "text": "Finally, we recently entered into a non-exclusive licensing agreement with Grok for its low latency inference technology, and welcomed a team of brilliant engineers to NVIDIA."
+    },
+    {
+      "start": 1356.53,
+      "text": "As we did with melano, we will extend nvidia's architecture with grok's innovations to enable new levels of ai infrastructure performance and value."
+    },
+    {
+      "start": 1366.96,
+      "text": "We look forward to sharing more at GTC next month."
+    },
+    {
+      "start": 1371.04,
+      "text": "Okay, back to you."
+    },
+    {
+      "start": 1373.04,
+      "text": "We will now transition to Q&A."
+    },
+    {
+      "start": 1375.44,
+      "text": "Operator, please pull for questions."
+    },
+    {
+      "start": 1379.89,
+      "text": "At this time, i would like to remind everyone in order to ask a question, press star, then the number one on your telephone keypad."
+    },
+    {
+      "start": 1387.09,
+      "text": "We'll pause for just a moment to compile the q&a roster."
+    },
+    {
+      "start": 1392.28,
+      "text": "Your first question comes from Vivek Arria with Bank of America Securities."
+    },
+    {
+      "start": 1397.52,
+      "text": "Your line is open."
+    },
+    {
+      "start": 1400.55,
+      "text": "Thanks for taking my question."
+    },
+    {
+      "start": 1401.95,
+      "text": "I think you mentioned that you now have growth visibility into Calendar 27, also, and I think your purchase commitments kind of reflect that confidence."
+    },
+    {
+      "start": 1412.43,
+      "text": "But Jensen, I'm curious, you know, when you look at your top cloud customers, cloud capex close to $700 billion this year, many investors are concerned that it would be harder for this level to grow into next year, and for several of them, their cash flow generation."
+    },
+    {
+      "start": 1430.88,
+      "text": "Capability is also getting compressed."
+    },
+    {
+      "start": 1433.4,
+      "text": "So i know you're very confident about your roadmap, right?"
+    },
+    {
+      "start": 1437.72,
+      "text": "And your purchase commitments and whatnot."
+    },
+    {
+      "start": 1439.36,
+      "text": "But how confident are you about your customers ability to continue to grow their capex and if their capex doesn't grow and nvidia still find a way to grow in that envelope."
+    },
+    {
+      "start": 1450.6,
+      "text": "Thank you."
+    },
+    {
+      "start": 1452.53,
+      "text": "I am confident in their cash flow growing, and the reason for that is very simple."
+    },
+    {
+      "start": 1460.01,
+      "text": "We have now seen the inflection of agentic ai."
+    },
+    {
+      "start": 1464.37,
+      "text": "And the usefulness of agents across the world and enterprises everywhere, you're seeing incredible compute demand because of it."
+    },
+    {
+      "start": 1473.57,
+      "text": "In this new world of AI, compute is revenues."
+    },
+    {
+      "start": 1478.61,
+      "text": "without compute there's no way to generate tokens, without tokens there's no way to grow revenues.",
+      "speaker": "管理层 · 分析师问答",
+      "translation": "管理层把算力、生成 token 的能力和客户收入增长联系起来。"
+    },
+    {
+      "start": 1484.9,
+      "text": "So in this new world of ai, compute equals revenues, and i am certain that at this point with the product productive use of codex and Claude Code and the the excitement around cloud co-work and you know just the the incredible enthusiasm about open claw and the enterprise versions of them."
+    },
+    {
+      "start": 1510.82,
+      "text": "All of the enterprise isvs who are now working on agentic systems on top of their tools platforms."
+    },
+    {
+      "start": 1518.7,
+      "text": "I i i'm certain at this point."
+    },
+    {
+      "start": 1520.82,
+      "text": "That we are at the inflection point, we've reached the inflection point, and we're generating profitable tokens that are productive for customers and profitable for the cloud service providers."
+    },
+    {
+      "start": 1532.26,
+      "text": "And so the simple the simple logic of it, the simple way to think about it is computing has changed."
+    },
+    {
+      "start": 1538.23,
+      "text": "What used to be software running on computers, modest amount of computers, you know, call it three or four hundred billion dollars worth of capex each year has now gone into ai and ai in order to have in order to generate tokens, you need compute capacity."
+    },
+    {
+      "start": 1557.37,
+      "text": "and that translates directly to growth, and that translates directly to revenues."
+    },
+    {
+      "start": 1565.55,
+      "text": "Your next question comes from joe moore with morgan stanley."
+    },
+    {
+      "start": 1570.03,
+      "text": "Your line is open."
+    },
+    {
+      "start": 1572.35,
+      "text": "Great, thank you and congratulations on the numbers."
+    },
+    {
+      "start": 1574.99,
+      "text": "You talked about some of the strategic investments that you've made into anthropic and potentially OpenAI core as well, but also partners intel nokia synopsis, you know, you're you're clearly at the center of everything."
+    },
+    {
+      "start": 1586.95,
+      "text": "Can you talk about the role of those investments and kind of how do you view?"
+    },
+    {
+      "start": 1591.26,
+      "text": "The balance sheet as a tool to kind of grow the nvidia's position in the ecosystem and and participate in that growth."
+    },
+    {
+      "start": 1597.78,
+      "text": "As you know, fundamentally, at the core of everything nvidia is our ecosystem."
+    },
+    {
+      "start": 1602.42,
+      "text": "That's what everybody loves about our business."
+    },
+    {
+      "start": 1605.55,
+      "text": "The richness of our ecosystem, just about every startup in the world is working on nvidia's eco on nvidia's platform."
+    },
+    {
+      "start": 1611.63,
+      "text": "We're in every cloud, we're in every on-prem data center, we're all over the world's edge and robotic systems."
+    },
+    {
+      "start": 1619.27,
+      "text": "Thousands of ai natives are built on top of nvidia."
+    },
+    {
+      "start": 1622.63,
+      "text": "We want."
+    },
+    {
+      "start": 1624.36,
+      "text": "To take the great opportunity that we have, as we're in the beginning of this new computing era, this new computing platform shift, to put everybody on NVIDIA."
+    },
+    {
+      "start": 1636.64,
+      "text": "Everybody, everything is already built on CUDA, and so we're starting from a really terrific starting point."
+    },
+    {
+      "start": 1642.56,
+      "text": "But as we build out the entire AI ecosystem, whether it's in AI for... Language, or physical ai, or ai physics, or biology, or robotics or manufacturing, we want all of these ecosystems to be built on top of nvidia, and this is such a wonderful opportunity for us."
+    },
+    {
+      "start": 1662.01,
+      "text": "To invest into the ecosystem across the entire stack."
+    },
+    {
+      "start": 1666.25,
+      "text": "Our ecosystem is also richer today than it used to be."
+    },
+    {
+      "start": 1669.72,
+      "text": "We used to be largely a computing platform on gpus, but now we're computing ai infrastructure company, and we have computing platforms on well, every aspect of that, and everything from computing to ai models to networking to our dpu, all of that has computing stacks on top of it."
+    },
+    {
+      "start": 1694.57,
+      "text": "And as i mentioned before, whether it's an enterprise or in manufacturing, industrial or science or robotics, each one of these ecosystems have different stacks, and we want to make sure that we continue to invest into our ecosystem, so our investments are focused very squarely strategically on expanding and deepening our ecosystem reach."
+    },
+    {
+      "start": 1720.79,
+      "text": "Your next question comes from Harlan Suer with J."
+    },
+    {
+      "start": 1724.43,
+      "text": "P."
+    },
+    {
+      "start": 1724.83,
+      "text": "Morgan."
+    },
+    {
+      "start": 1725.39,
+      "text": "Your line is open."
+    },
+    {
+      "start": 1727.81,
+      "text": "Good afternoon."
+    },
+    {
+      "start": 1728.45,
+      "text": "Thanks for taking my question."
+    },
+    {
+      "start": 1730.17,
+      "text": "Networking continues to rise as a percentage of your overall data center profile, right through fiscal 26."
+    },
+    {
+      "start": 1736.33,
+      "text": "Your networking revenues accelerated on a year-over-year basis every single quarter, right?"
+    },
+    {
+      "start": 1741.89,
+      "text": "With 3.6X growth, as you guys mentioned, year-over-year growth in Q4."
+    },
+    {
+      "start": 1747.3,
+      "text": "Obviously, on the strength of your scale up and scale out networking product portfolio."
+    },
+    {
+      "start": 1751.9,
+      "text": "I would seem to remember that first half of last year, your annualized run rate on your spectrum, max ethernet, switching platform was around 10 billion annualized."
+    },
+    {
+      "start": 1760.86,
+      "text": "It looks like that may have stepped up to around 11 12 billion in the second half of last year."
+    },
+    {
+      "start": 1767.5,
+      "text": "Benson looking at your order book, especially with spectrum xgs."
+    },
+    {
+      "start": 1771.67,
+      "text": "Upcoming 102t spectrum, 6 switching platforms launching soon."
+    },
+    {
+      "start": 1776.39,
+      "text": "Where is the spectrum runway trendy now?"
+    },
+    {
+      "start": 1778.99,
+      "text": "And as you foresee exiting sort of this calendar year, yeah."
+    },
+    {
+      "start": 1785.27,
+      "text": "You know, as you know, we see ourselves as an ai infrastructure company and the ai computing infrastructure includes cpus gpus."
+    },
+    {
+      "start": 1796.39,
+      "text": "And we invented mv link to scale up."
+    },
+    {
+      "start": 1800.39,
+      "text": "The one computing node into a giant computing rack."
+    },
+    {
+      "start": 1804.98,
+      "text": "We invented the idea of a rack scale computer."
+    },
+    {
+      "start": 1808.44,
+      "text": "We know we don't ship nodes of computers, we ship racks of computers."
+    },
+    {
+      "start": 1813.48,
+      "text": "And those that envy links that envy link switch scale up system is then scaled out using spectrum x and infiniband."
+    },
+    {
+      "start": 1821.64,
+      "text": "We support both."
+    },
+    {
+      "start": 1823.12,
+      "text": "And then further, we also scale across data centers using spectrum x scale across."
+    },
+    {
+      "start": 1830.16,
+      "text": "And so, the way we think about networking is really an extension, it's it, we offer everything openly so that people could decide to mix and match in different scale andyou know, however they would like to integrate it into their bespoke data center, but in the final analysis, it's all one big part of our platform."
+    },
+    {
+      "start": 1847.8,
+      "text": "So."
+    },
+    {
+      "start": 1848.43,
+      "text": "And the invention of envy link, i really turbocharged our networking business."
+    },
+    {
+      "start": 1857.47,
+      "text": "Every rack comes with nine nodes of switches, and each one of them has two chips in it, and in the future they'll have more."
+    },
+    {
+      "start": 1866.52,
+      "text": "And so the amount of switching that we do per rack is really quite incredible."
+    },
+    {
+      "start": 1871.64,
+      "text": "We're also now the largest networking company in the world, and and if you look at ethernet, we came into the ethernet market about a couple of years ago into ethernet switching."
+    },
+    {
+      "start": 1883.95,
+      "text": "And i i think that we're probably the largest ethernet networking company in the world today and surely will be soon."
+    },
+    {
+      "start": 1892.15,
+      "text": "And so spectral x ethernet has been a home run for us."
+    },
+    {
+      "start": 1896.28,
+      "text": "But you know we're open to however people want to do networking, some people just really love the low latency and the scale up capability of infiniband, and we will continue to support that of course, and and some people love to integrate their networking across their data center based on ethernet."
+    },
+    {
+      "start": 1914.83,
+      "text": "And we created a an ethernet capability that that extends ethernet with artificial intelligence way of processing in the data center and we're incredibly good at that and our spectrum x performance really shows it."
+    },
+    {
+      "start": 1929.59,
+      "text": "You know, the difference of it when you when you built a 10 billion or 20 billion dollar ai factory, the difference of 10%, you know, and and it could be easily 20%."
+    },
+    {
+      "start": 1941.09,
+      "text": "On the effectiveness and the through the utilization of your network for your data center that translates to real money."
+    },
+    {
+      "start": 1948.73,
+      "text": "And so nvidia's networking business is really really growing fast and it's, you know, i think it's just because because we we built the the ai infrastructure so effectively and the ai infrastructure business is growing incredibly fast."
+    },
+    {
+      "start": 1967.07,
+      "text": "Your next question comes from C."
+    },
+    {
+      "start": 1969.47,
+      "text": "J."
+    },
+    {
+      "start": 1969.75,
+      "text": "Muse with Cantor Fitzgerald."
+    },
+    {
+      "start": 1972.11,
+      "text": "Your line is open."
+    },
+    {
+      "start": 1974.32,
+      "text": "Yeah, good afternoon."
+    },
+    {
+      "start": 1975.16,
+      "text": "Thank you for taking the question."
+    },
+    {
+      "start": 1976.84,
+      "text": "I guess with cpx for large context windows and grok likely adding a decode specific solution."
+    },
+    {
+      "start": 1982.4,
+      "text": "Curious how we should think about your future roadmap."
+    },
+    {
+      "start": 1984.88,
+      "text": "Who are you thinking about customized silicon either by workload or customer as an increasing focus by nvidia, particularly helped by your move to a dialogue architecture."
+    },
+    {
+      "start": 1993.6,
+      "text": "Thanks so much."
+    },
+    {
+      "start": 1996.56,
+      "text": "UM, WE DON'T USE WE WE WANT TO."
+    },
+    {
+      "start": 2001.51,
+      "text": "Everybody should want to extend, push out di as long as they can."
+    },
+    {
+      "start": 2004.91,
+      "text": "And the reason for that is because every time you cross a di, you have a di, you have to cross an interface."
+    },
+    {
+      "start": 2010.27,
+      "text": "Every time you cross an interface, you add latency, you add power unnecessarily."
+    },
+    {
+      "start": 2014.91,
+      "text": "We're not allergic to di, we use di already, but we try to use di only when we absolutely have no choice but to do so."
+    },
+    {
+      "start": 2022.87,
+      "text": "And so we... If you look at the Grace Blackwell architecture and the Ruben architecture."
+    },
+    {
+      "start": 2027.86,
+      "text": "We use two giant radical limited dies, and we abut them, and that reduces the amount of architecture crossing."
+    },
+    {
+      "start": 2034.74,
+      "text": "The dilate tax shows up in the architecture effectiveness of of the competitors."
+    },
+    {
+      "start": 2042.34,
+      "text": "If you look at nvidia, people call it our software advantage."
+    },
+    {
+      "start": 2046.12,
+      "text": "But you know, where software starts and architecture starts and ends is kind of hard to tell."
+    },
+    {
+      "start": 2050.6,
+      "text": "It's you know, our software is effective because our architecture is so good, and so the Kudo architecture is unquestionably more effective, more efficient, delivers more performance per flop per watt than any computing architecture out there, and it's because of the way we architect with respect to."
+    },
+    {
+      "start": 2071.15,
+      "text": "How we think about Grok and the low latency decoder, I have got some great ideas that I would like to share with you at GTC."
+    },
+    {
+      "start": 2079.62,
+      "text": "But the simple idea is that our infrastructure is incredibly versatile because of CUDA, and we are going to continue to do that."
+    },
+    {
+      "start": 2090.26,
+      "text": "You know, all of our GPUs are architecturally compatible, which means that when I am working on optimizing models today for Blackwell."
+    },
+    {
+      "start": 2100.73,
+      "text": "All of that work and all that dedication to optimizing software stacks and new models."
+    },
+    {
+      "start": 2107.09,
+      "text": "Also benefit hopper and also benefit ampere."
+    },
+    {
+      "start": 2110.33,
+      "text": "It's the reason why a 100 continues to feel fresh and continues to stay performant years after we've deployed it into the world architecture, compatibility allows us to do that."
+    },
+    {
+      "start": 2123.85,
+      "text": "It allows us to invest."
+    },
+    {
+      "start": 2125.86,
+      "text": "Enormously in software engineering and optimization, knowing that our entire install base in the cloud, on-prem, everywhere from generations of architectures of GPUs will all benefit."
+    },
+    {
+      "start": 2140.42,
+      "text": "And so we will continue to do that, and allows us to extend the useful life, allows us to have innovation, flexibility and velocity."
+    },
+    {
+      "start": 2149.58,
+      "text": "Which translates the performance and very importantly performance per dollar and performance per watt for our customers."
+    },
+    {
+      "start": 2157.06,
+      "text": "And and so what we'll do with rock is you'll you'll come to see come to see gtc."
+    },
+    {
+      "start": 2164.58,
+      "text": "But what we'll do is we'll extend our architecture with grok as an accelerator in very much the ways that we extended nvidia's architecture with melano."
+    },
+    {
+      "start": 2178.85,
+      "text": "The next question comes from Stacey Rascon with Bernstein Research."
+    },
+    {
+      "start": 2184.01,
+      "text": "Your line is open."
+    },
+    {
+      "start": 2186.23,
+      "text": "Hi guys, thanks for taking my questions."
+    },
+    {
+      "start": 2189.07,
+      "text": "Colette, I wanted to dig a little bit into the call for sequential growth through the year."
+    },
+    {
+      "start": 2193.35,
+      "text": "So I mean you grew this quarter more than 10 billion sequentially in data center and the guide seems to imply, you know, the bulk of the increase 10 billion sequential in data center."
+    },
+    {
+      "start": 2204.51,
+      "text": "Like, how do you see that as we go through the year, especially as ruben ramps into the back half?"
+    },
+    {
+      "start": 2209.79,
+      "text": "Blackwell has been a pretty massive acceleration for sequential growth."
+    },
+    {
+      "start": 2212.75,
+      "text": "Should we expect something similar?"
+    },
+    {
+      "start": 2214.95,
+      "text": "As we get to ruben, and then i was also just hoping you could comment on your expectations for gaming."
+    },
+    {
+      "start": 2220.15,
+      "text": "I understand the memory issues and everything else."
+    },
+    {
+      "start": 2222.07,
+      "text": "Do you think gaming."
+    },
+    {
+      "start": 2223.68,
+      "text": "can still grow year-over-year in fiscal '27?"
+    },
+    {
+      "start": 2226.52,
+      "text": "Or will that be under more pressure given memory?"
+    },
+    {
+      "start": 2228.6,
+      "text": "So those 2 questions, please."
+    },
+    {
+      "start": 2232.66,
+      "text": "Thanks, stacy."
+    },
+    {
+      "start": 2233.22,
+      "text": "Let me let me start with the revenue going forward again."
+    },
+    {
+      "start": 2236.94,
+      "text": "We're we're trying to look at revenue quarter by quarter."
+    },
+    {
+      "start": 2240.98,
+      "text": "As you think about the full year, we are absolutely going to be still selling and providing blackwell probably at the same time that we're also seeing vera rubin come to market."
+    },
+    {
+      "start": 2252.86,
+      "text": "This is a very great architecture that helps them just today quickly standing up and have already planned."
+    },
+    {
+      "start": 2260.76,
+      "text": "Many different orders across the different customers to provide that.",
+      "speaker": "管理层 · 分析师问答",
+      "translation": "管理层表示 Vera Rubin 刚开始爬坡时的具体规模还难以判断。"
+    },
+    {
+      "start": 2267.04,
+      "text": "It's too early yet to determine how much in terms of that vera rubin that beginning ramp will start in the second half and we'll get through it."
+    },
+    {
+      "start": 2276.72,
+      "text": "But no, no confusion in terms of the strong demand and the interest we do expect pretty much every single customer."
+    },
+    {
+      "start": 2285.15,
+      "text": "Uh, to be purchasing Vera Rubin."
+    },
+    {
+      "start": 2288.35,
+      "text": "Uh, the question is: Are how soon are we in market?"
+    },
+    {
+      "start": 2291.67,
+      "text": "And how soon are they able to stand that up in terms of in their data centers?"
+    },
+    {
+      "start": 2296.15,
+      "text": "Um, that was your first part."
+    },
+    {
+      "start": 2298.23,
+      "text": "The second part was focusing on our gaming."
+    },
+    {
+      "start": 2300.67,
+      "text": "Um, as much as we would love to have additional more supply, we do believe for a couple quarters it is going to be very tight if things improve by the end of the year."
+    },
+    {
+      "start": 2311.47,
+      "text": "There is an opportunity to think about what that is from a year-over-year growth, but it's still too early for us."
+    },
+    {
+      "start": 2317.79,
+      "text": "To know at this time, and we'll get back to you as soon as we can."
+    },
+    {
+      "start": 2323.91,
+      "text": "Your next question comes from Atif Malik with City."
+    },
+    {
+      "start": 2328.59,
+      "text": "Your line is open."
+    },
+    {
+      "start": 2331.94,
+      "text": "Thank you for taking my question."
+    },
+    {
+      "start": 2333.58,
+      "text": "Jensen, I'm curious if you can touch on the importance of CUDA as now more of the investment dollars in AI are coming from inference workloads."
+    },
+    {
+      "start": 2344.24,
+      "text": "Without CUDA, we would not know what to do with inference."
+    },
+    {
+      "start": 2348.82,
+      "text": "um, the entire stack."
+    },
+    {
+      "start": 2352.03,
+      "text": "From tensor rtm that we introduced a few years ago, which is still the most performant inference stack in the world."
+    },
+    {
+      "start": 2359.95,
+      "text": "Optimizing it for envy link requires us to discovery and invent new parallelization algorithms that sits on top of cuda."
+    },
+    {
+      "start": 2369.63,
+      "text": "To distribute the workload."
+    },
+    {
+      "start": 2372.1,
+      "text": "And the inferencing to take advantage of the aggregate bandwidth across mv link 72."
+    },
+    {
+      "start": 2380.38,
+      "text": "Mv link 72 has enabled us to deliver generationally."
+    },
+    {
+      "start": 2385.88,
+      "text": "fifty times more performance per watt."
+    },
+    {
+      "start": 2389.62,
+      "text": "It is an, it's just an incredible leap."
+    },
+    {
+      "start": 2392.9,
+      "text": "And it's sensible mv link."
+    },
+    {
+      "start": 2395.58,
+      "text": "72 is a great invention."
+    },
+    {
+      "start": 2396.9,
+      "text": "It was hard to do the the creation of the switching technology."
+    },
+    {
+      "start": 2402.9,
+      "text": "This aggregating the switches building that system racks all of that, you know, we did it all in plain sight and everybody knew how hard it was for us to do."
+    },
+    {
+      "start": 2412.3,
+      "text": "And but the results are incredible."
+    },
+    {
+      "start": 2414.99,
+      "text": "You know, so performance per watt is 50 times performance per dollar, 35 times."
+    },
+    {
+      "start": 2421.31,
+      "text": "And so the leap and inference is incredible."
+    },
+    {
+      "start": 2424.51,
+      "text": "It's very important."
+    },
+    {
+      "start": 2425.27,
+      "text": "It's really important to realize."
+    },
+    {
+      "start": 2427.6,
+      "text": "That inference equals revenues now for our customers."
+    },
+    {
+      "start": 2432.72,
+      "text": "Because agents are generating so many tokens."
+    },
+    {
+      "start": 2436.69,
+      "text": "And the results are so effective."
+    },
+    {
+      "start": 2438.77,
+      "text": "When the agents are coding, it's off generating thousands, tens of thousands, hundreds of thousands because they're running for, you know, minutes to hours."
+    },
+    {
+      "start": 2449.35,
+      "text": "And so these systems, these agentic systems are spawning off different agents working as a team."
+    },
+    {
+      "start": 2455.95,
+      "text": "The number of tokens that are being generated is really really gone exponential."
+    },
+    {
+      "start": 2461.03,
+      "text": "And so so we need to inference at a much higher speed."
+    },
+    {
+      "start": 2465.87,
+      "text": "And when you're inferencing at a much higher speed and each one of those tokens are dollarized."
+    },
+    {
+      "start": 2472.75,
+      "text": "It directly translates into revenues and so inference equals inference performance equals revenues for our customers."
+    },
+    {
+      "start": 2480.03,
+      "text": "For the data centers, inference tokens per watt."
+    },
+    {
+      "start": 2485.02,
+      "text": "translates directly to the revenues of the CSPs and the reason for that."
+    },
+    {
+      "start": 2491.77,
+      "text": "It's because everybody is power limited, and so I mean no matter how many data centers you have, each data center, you know, 100 megawatts or one gigawatt, has power limits."
+    },
+    {
+      "start": 2504.57,
+      "text": "So the architecture that has the best performance per watt translates because each token, each the performance tokens per watt, each token is dollarized."
+    },
+    {
+      "start": 2516.9,
+      "text": "Tokens per watt translates to dollars per watt, which translates in a gigawatt directly to revenues."
+    },
+    {
+      "start": 2525.02,
+      "text": "And so, you could see that."
+    },
+    {
+      "start": 2527.57,
+      "text": "Every CSP understands this now, every hyperscaler understands this, that capex translates to compute, compute with the right architecture."
+    },
+    {
+      "start": 2538.51,
+      "text": "Translates to maximizing revenues and compute equals revenues."
+    },
+    {
+      "start": 2543.71,
+      "text": "Without investing capacity today, without investing in compute, there cannot be revenue growth, and that that i think everybody understands."
+    },
+    {
+      "start": 2552.47,
+      "text": "Compute equals revenues."
+    },
+    {
+      "start": 2554.27,
+      "text": "Choosing the right architecture is incredibly important, is."
+    },
+    {
+      "start": 2559.71,
+      "text": "More than strategic now, it directly affects their earnings, and choosing the right architecture, the one with the best performance per watt, is literally everything."
+    },
+    {
+      "start": 2574.42,
+      "text": "Your next question comes from Ben Wrights with Melius Research."
+    },
+    {
+      "start": 2579.46,
+      "text": "Your line is open."
+    },
+    {
+      "start": 2581.92,
+      "text": "Yeah, hey, thanks."
+    },
+    {
+      "start": 2583.0,
+      "text": "First, let me say kudos on including the stock comp in non-GAAP."
+    },
+    {
+      "start": 2586.92,
+      "text": "I think that's a great move, but that isn't my question."
+    },
+    {
+      "start": 2590.04,
+      "text": "My question is around gross margins and the sustainability of the mid-70s long-term."
+    },
+    {
+      "start": 2595.76,
+      "text": "Should we read into the visibility on supply being available into Calendar 27?"
+    },
+    {
+      "start": 2601.24,
+      "text": "That it's sustainable until... until then, and then... Jensen, what about after that?"
+    },
+    {
+      "start": 2606.09,
+      "text": "Are there innovations in memory consumption you can unveil that makes us feel better about the ability to keep margins at that level for a long time?"
+    },
+    {
+      "start": 2614.45,
+      "text": "Thanks."
+    },
+    {
+      "start": 2616.47,
+      "text": "THE SINGLE MOST IMPORTANT LEVER OF OUR GROSS MARGINS IS ACTUALLY DELIVERING GENERATIONAL LEAPS TO OUR CUSTOMERS."
+    },
+    {
+      "start": 2624.9,
+      "text": "That is the single most important thing if we could deliver."
+    },
+    {
+      "start": 2629.61,
+      "text": "GENERATIONALLY PERFORMANCE PER WHAT."
+    },
+    {
+      "start": 2633.82,
+      "text": "That exceeds dramatically what Moore's law can do."
+    },
+    {
+      "start": 2638.0,
+      "text": "If we can deliver performance per dollar dramatically more than the cost of our systems, than the price of our systems, then we can continue to sustain our."
+    },
+    {
+      "start": 2652.06,
+      "text": "Gross margins, that's the simple most important concept."
+    },
+    {
+      "start": 2656.1,
+      "text": "Every the reason why we're moving so fast is because number one."
+    },
+    {
+      "start": 2660.56,
+      "text": "The demand for tokens in the world, as a result of the inflection points that we've gone through, has now, has gone completely exponential."
+    },
+    {
+      "start": 2671.16,
+      "text": "I think we're all seeing that."
+    },
+    {
+      "start": 2672.88,
+      "text": "To the point where even our 6 year old gpus in the cloud are completely consumed, and the pricing is going up."
+    },
+    {
+      "start": 2679.7,
+      "text": "And so, we know we know that the amount of computation necessary, the amount of compute necessary for the for the modern way of doing software."
+    },
+    {
+      "start": 2690.1,
+      "text": "Is growing exponentially, and so our strategy is to deliver an entire ai infrastructure every single year."
+    },
+    {
+      "start": 2699.08,
+      "text": "This year we introduced six new chips."
+    },
+    {
+      "start": 2702.63,
+      "text": "Ruben next generation will do many new chips as well."
+    },
+    {
+      "start": 2706.92,
+      "text": "And every single generation, we are committed to deliver."
+    },
+    {
+      "start": 2712.3,
+      "text": "many x factors."
+    },
+    {
+      "start": 2714.41,
+      "text": "Of performance per what, and performance per dollar, and that pace, and our ability to do extreme co-design allows us to deliver that value and that benefit to the customers."
+    },
+    {
+      "start": 2726.33,
+      "text": "And that that is the single most vi- vital thing, as a social, as it relates to our value delivered."
+    },
+    {
+      "start": 2736.32,
+      "text": "Your next question comes from Antoine Chikaban with New Street Research."
+    },
+    {
+      "start": 2742.44,
+      "text": "Your line is open."
+    },
+    {
+      "start": 2744.72,
+      "text": "Hi, thanks a lot for doing my question."
+    },
+    {
+      "start": 2746.56,
+      "text": "I'd like to ask about space data centers, which some of your customers are considering."
+    },
+    {
+      "start": 2751.68,
+      "text": "How feasible do you think that is?"
+    },
+    {
+      "start": 2753.24,
+      "text": "And on what kind of horizon?"
+    },
+    {
+      "start": 2755.27,
+      "text": "UM, AND WHAT DO THE ECONOMICS LOOK LIKE TODAY?"
+    },
+    {
+      "start": 2758.11,
+      "text": "AND HOW DO YOU THINK THAT COULD EVOLVE OVER TIME?"
+    },
+    {
+      "start": 2760.67,
+      "text": "THANK YOU."
+    },
+    {
+      "start": 2763.39,
+      "text": "Well, the economics are poor today, but it's going to improve over time."
+    },
+    {
+      "start": 2767.72,
+      "text": "As you know, as you know, the way that space works is ra- radically different than how it works down here."
+    },
+    {
+      "start": 2773.76,
+      "text": "There's an abundance of energy, but solar panels are large, but there's plenty of space in space."
+    },
+    {
+      "start": 2782.52,
+      "text": "The heat dissipation, it's cold in space."
+    },
+    {
+      "start": 2787.16,
+      "text": "However, there's no there's no airflow and so the only way to to dissipate he is through conduction."
+    },
+    {
+      "start": 2794.56,
+      "text": "And the radiators that you need to create are fairly large."
+    },
+    {
+      "start": 2799.22,
+      "text": "Liquid cooling is obviously out of the question, because it kind of, it's heavy and you know, freeze and and so, the the the methods that we use here on earth are are a little different than the way we would do it in space."
+    },
+    {
+      "start": 2812.22,
+      "text": "But there are many different computing problems that really wants to be done in space."
+    },
+    {
+      "start": 2816.96,
+      "text": "And so Nvidia is already the world's first GPU in space, Hopper is in space, and one of the best use cases of GPUs in space is imaging, to be able to image at extremely high resolutions using optics and artificial intelligence, and to be able to do that computation."
+    },
+    {
+      "start": 2843.2,
+      "text": "Of reprojection of different angles, and be able to upres and do noise reduction, and just be able to see, be able to image at very large, very high resolutions, extremely large scales, and very, very fast."
+    },
+    {
+      "start": 2857.48,
+      "text": "It is hard to do that by sending you know petabytes and petabytes of imaging data back here on Earth, and doing that work."
+    },
+    {
+      "start": 2864.48,
+      "text": "It is easier just to do it out in space, and then... IGNORE, IGNORE ALL OF THE DATA COLLECTED AND PROCESSED UNTIL YOU SEE SOMETHING INTERESTING, AND SO ARTIFICIAL INTELLIGENCE IN SPACE WILL HAVE VERY GOOD, VERY INTERESTING APPLICATIONS."
+    },
+    {
+      "start": 2881.52,
+      "text": "Your next question comes from Mark LePakas with Evercore ISI."
+    },
+    {
+      "start": 2887.08,
+      "text": "Your line is open."
+    },
+    {
+      "start": 2889.63,
+      "text": "Hi, thanks for taking my question."
+    },
+    {
+      "start": 2891.99,
+      "text": "I want to take up with the comment you made on the script about revenue diversification."
+    },
+    {
+      "start": 2898.27,
+      "text": "I believe collect you said that hyperscalers were over 50% of revenues, but growth was led by the rest of your data center customers."
+    },
+    {
+      "start": 2907.83,
+      "text": "And, you know, as a clarification, i just want to make sure i understood that."
+    },
+    {
+      "start": 2910.95,
+      "text": "Does that imply your your non hyperscale customers grew faster?"
+    },
+    {
+      "start": 2915.51,
+      "text": "Um, and and if so, what are the can you help us understand what are the non hyperscalers doing different?"
+    },
+    {
+      "start": 2922.43,
+      "text": "Are they doing different things than the hyperscalers or the same things on a different scale?"
+    },
+    {
+      "start": 2927.87,
+      "text": "And and does this you expect this trend to continue?"
+    },
+    {
+      "start": 2930.95,
+      "text": "Would expect your customer base to evolve to a point where non hyperscalers are become a bigger part of your the larger part of your business."
+    },
+    {
+      "start": 2939.27,
+      "text": "Thank you."
+    },
+    {
+      "start": 2941.16,
+      "text": "Yes, let's let's see if we can help on this question."
+    },
+    {
+      "start": 2944.6,
+      "text": "So when you think about our top five as we articulated as being our csps, our hyperscalers and they have right now, sat at about 50% of our total revenue."
+    },
+    {
+      "start": 2956.52,
+      "text": "There's a big organization therefore of diversity of all different other types of companies that we are working with that it goes through our ai model makers."
+    },
+    {
+      "start": 2966.31,
+      "text": "That goes through our enterprises, that goes to supercomputing, it goes to our sovereigns."
+    },
+    {
+      "start": 2972.99,
+      "text": "There's a lot of other different facts on there."
+    },
+    {
+      "start": 2976.19,
+      "text": "But you are correct, it's a very fast growing area as well."
+    },
+    {
+      "start": 2980.95,
+      "text": "We have a strong position in terms of all of our different cloud providers on our platform."
+    },
+    {
+      "start": 2986.35,
+      "text": "And now we also have a s- extreme diversity of different customers that we are seeing all the way across the world."
+    },
+    {
+      "start": 2993.36,
+      "text": "And this will really benefit seeing that diversity and being able to serve all of those parts."
+    },
+    {
+      "start": 3000.0,
+      "text": "I'm just see if jensen wants to add them."
+    },
+    {
+      "start": 3001.56,
+      "text": "Yeah, this is one of the advantages that we have with our ecosystem."
+    },
+    {
+      "start": 3004.36,
+      "text": "I'll build on top of cuda."
+    },
+    {
+      "start": 3006.08,
+      "text": "We have, we're we're the only accelerated computing platform."
+    },
+    {
+      "start": 3011.49,
+      "text": "That is in every cloud that's available through every single computer maker, available at the edge."
+    },
+    {
+      "start": 3019.06,
+      "text": "And we're now cultivating telecommunications."
+    },
+    {
+      "start": 3023.78,
+      "text": "Obviously, the future radios will all be ai-driven radios and and the future wireless network will also be a computing platform."
+    },
+    {
+      "start": 3032.38,
+      "text": "That is a foregone conclusion, but somebody has to go and invent the technologies to make that possible."
+    },
+    {
+      "start": 3037.94,
+      "text": "And we created the tech, we created a platform called aerial to go do that."
+    },
+    {
+      "start": 3042.27,
+      "text": "Where we're out in just about every single robot, every single self-driving car, our ability could as ability to have the benefit of the performance of specialized processors on the one hand."
+    },
+    {
+      "start": 3058.52,
+      "text": "With the tensor cores inside our gpus, on the other hand, the flexibility of cuda allows us to solve language problems, computer vision problems, robotics problems."
+    },
+    {
+      "start": 3069.23,
+      "text": "To biology problems, you know, physics problems, and and just about all kinds of ai, and all kinds of computation computation algorithms, and so."
+    },
+    {
+      "start": 3080.03,
+      "text": "the diversity of our customer base is one of the greatest strengths that we have."
+    },
+    {
+      "start": 3085.43,
+      "text": "the the second thing of course is without our own ecosystem."
+    },
+    {
+      "start": 3090.18,
+      "text": "Even if our even if our processor was was programmable, if we didn't cultivate our ecosystem, and talking about some of the things that we were were doing today, investing in our future ecosystem."
+    },
+    {
+      "start": 3101.7,
+      "text": "And continue to enhance our ecosystem."
+    },
+    {
+      "start": 3104.26,
+      "text": "Without our ecosystem, it's hard for us to grow beyond what design wins we capture for somebody else's ecosystem."
+    },
+    {
+      "start": 3112.22,
+      "text": "And so we could grow and expand our ecosystem very naturally because of."
+    },
+    {
+      "start": 3116.32,
+      "text": "because of the platform that we created."
+    },
+    {
+      "start": 3120.28,
+      "text": "And then lastly, one of the things that's really important."
+    },
+    {
+      "start": 3123.91,
+      "text": "Is the partnerships that we have with OpenAI and anthropic with xai with meta now makes and of course just about every single open source in the world."
+    },
+    {
+      "start": 3136.23,
+      "text": "There's."
+    },
+    {
+      "start": 3137.38,
+      "text": "One and a half million ai models on hugging face, all of it runs on nvidia cuda."
+    },
+    {
+      "start": 3143.22,
+      "text": "And so an open source in totality probably represents the largest second largest model in the world."
+    },
+    {
+      "start": 3150.22,
+      "text": "OpenAI is the largest second largest probably all the collection of all the opening open sources."
+    },
+    {
+      "start": 3155.72,
+      "text": "AND SO."
+    },
+    {
+      "start": 3156.98,
+      "text": "And video's ability to run all of that makes our our platform super fungible, super easy to use, and really safe to invest into, and so."
+    },
+    {
+      "start": 3167.97,
+      "text": "That creates that creates the diversity of customers and and the diversity of the platforms and available in every single country, and because you know we support the the whole world's ecosystem."
+    },
+    {
+      "start": 3185.13,
+      "text": "Your next question comes from Aaron Rakers with Wells Fargo."
+    },
+    {
+      "start": 3189.73,
+      "text": "Your line is open."
+    },
+    {
+      "start": 3192.44,
+      "text": "Yeah, thanks for taking the question."
+    },
+    {
+      "start": 3195.16,
+      "text": "I guess, you know, sticking with the idea of the platform and extreme co-design."
+    },
+    {
+      "start": 3200.0,
+      "text": "Some of the news over this last quarter has obviously been nvidia's ability or push to bring vera cpus to market on the standalone solution basis."
+    },
+    {
+      "start": 3209.76,
+      "text": "So i guess jensen, i'm curious of what's the importance of vera plays in this architecture revolution as we move forward."
+    },
+    {
+      "start": 3217.71,
+      "text": "Is this being driven more by the proliferation or the heterogeneity of inference workloads?"
+    },
+    {
+      "start": 3223.67,
+      "text": "I'm just curious of how you see that evolving for nvidia, particularly on a standalone cpu basis."
+    },
+    {
+      "start": 3230.43,
+      "text": "Thank you."
+    },
+    {
+      "start": 3231.79,
+      "text": "Yeah, thanks."
+    },
+    {
+      "start": 3234.15,
+      "text": "And i'll tell you some more about it at gtc, but at the highest level, we made, we made fundamentally different architecture decisions about our cpus compared to the rest of the world cpus."
+    },
+    {
+      "start": 3245.51,
+      "text": "It's the only data center cpu that supports lpddr5."
+    },
+    {
+      "start": 3250.72,
+      "text": "It is designed to be to be focused on very high data processing capabilities."
+    },
+    {
+      "start": 3260.68,
+      "text": "And the reason for that is because most of the computing problems that we're interested in are data driven, artificial intelligence being one."
+    },
+    {
+      "start": 3268.85,
+      "text": "and and."
+    },
+    {
+      "start": 3271.42,
+      "text": "The single threaded performance in this ratio with bandwidth is just off the charts."
+    },
+    {
+      "start": 3278.48,
+      "text": "and and."
+    },
+    {
+      "start": 3281.33,
+      "text": "And we made those architectural decisions because."
+    },
+    {
+      "start": 3285.01,
+      "text": "In the entire phase, the different phases of ai from data processing, before you even do training, you have to do data processing."
+    },
+    {
+      "start": 3293.45,
+      "text": "So you have data processing."
+    },
+    {
+      "start": 3296.16,
+      "text": "pre training and in post training now, um, the AIs are learning how to use tools and and um."
+    },
+    {
+      "start": 3304.67,
+      "text": "The usage of tools, many of those tools run in cpu only environments or they run in cpu with gpu accelerated environments."
+    },
+    {
+      "start": 3314.19,
+      "text": "And vera was vera was designed."
+    },
+    {
+      "start": 3317.79,
+      "text": "To be an excellent cpu for post-training."
+    },
+    {
+      "start": 3321.07,
+      "text": "And and so some of the some of the use cases in the in the entire pipeline, Of artificial intelligence includes using a lot of CPUs, you know we."
+    },
+    {
+      "start": 3335.51,
+      "text": "We love cpus as well as gpus and when you accelerate the algorithms to the limit as we have amd's law would suggest that you need really, really fast single threaded cpus."
+    },
+    {
+      "start": 3348.79,
+      "text": "And that's the reason why we built grace to be to be extraordinary, great at single threaded performance and vera is off the charts better than that."
+    },
+    {
+      "start": 3361.46,
+      "text": "Your next question comes from Tim Arcuri with UBS."
+    },
+    {
+      "start": 3366.1,
+      "text": "Your line is open."
+    },
+    {
+      "start": 3368.66,
+      "text": "Thanks a lot."
+    },
+    {
+      "start": 3369.1,
+      "text": "I'm collette."
+    },
+    {
+      "start": 3369.58,
+      "text": "I was wondering if you can talk about the deployment of capital."
+    },
+    {
+      "start": 3372.7,
+      "text": "I know that you really jacked up the purchase commits, but it sounds like maybe you're over the hump on this and you're going to probably generate about 100 billion dollars in cash this year."
+    },
+    {
+      "start": 3381.22,
+      "text": "So and you know, pretty much no matter how good the results have been, the stock hasn't really gone up gone up much."
+    },
+    {
+      "start": 3386.86,
+      "text": "So i think it's you probably feel like this is a pretty good price to be, you know, buying back."
+    },
+    {
+      "start": 3392.25,
+      "text": "Bunch of it here."
+    },
+    {
+      "start": 3393.17,
+      "text": "So i was wondering if you can talk about that like you know question being why not put a big stake in the ground and just you know have a huge share of repo here."
+    },
+    {
+      "start": 3400.17,
+      "text": "Thanks."
+    },
+    {
+      "start": 3402.48,
+      "text": "So, thanks for the question."
+    },
+    {
+      "start": 3404.96,
+      "text": "We look at our capital return very very carefully, and we do believe that one of the most important things that we can do is really supporting the extreme eco-ecosystem that's in front of us, that stems from everywhere."
+    },
+    {
+      "start": 3420.36,
+      "text": "From our suppliers, and the work that we need to do to assure that we can have the supply that's needed, and help them from a capacity."
+    },
+    {
+      "start": 3428.91,
+      "text": "All the way that we are in terms of the early developers of the ai solutions that will be on our platform."
+    },
+    {
+      "start": 3436.35,
+      "text": "So, we will continue to make this a very important part of our process and strategic investments."
+    },
+    {
+      "start": 3443.19,
+      "text": "But of course, we are still repurchasing our stock, we are still with our dividend as well, and we will continue to find the rightunique opportunities within the year."
+    },
+    {
+      "start": 3454.16,
+      "text": "for doing those different purchases."
+    },
+    {
+      "start": 3460.8,
+      "text": "Your final question comes from Jim Schneider with Goldman Sachs."
+    },
+    {
+      "start": 3465.48,
+      "text": "Your line is open."
+    },
+    {
+      "start": 3468.4,
+      "text": "Thank you for taking my question, Justin."
+    },
+    {
+      "start": 3470.48,
+      "text": "You've previously outlined the potential to get to three to four trillion of data center capex by 2030, which implies a potential acceleration in growth rates, which you've sort of guided to this place this next quarter."
+    },
+    {
+      "start": 3483.36,
+      "text": "The question is: what are some of the key application areas that you believe are most likely to drive that inflection?"
+    },
+    {
+      "start": 3489.92,
+      "text": "Is that physical AI, agentic, or something else?"
+    },
+    {
+      "start": 3492.88,
+      "text": "And do you still feel good about that three to four trillion dollar envelope?"
+    },
+    {
+      "start": 3496.92,
+      "text": "Thank you."
+    },
+    {
+      "start": 3498.44,
+      "text": "Yeah, let's let's back that up and and just reason through it from a few different ways."
+    },
+    {
+      "start": 3504.76,
+      "text": "So the first way is is our first principles, the way that software is done in the future using ai is token driven."
+    },
+    {
+      "start": 3514.28,
+      "text": "And i think you everybody talks about tokenomics and talks about data centers generating tokens and."
+    },
+    {
+      "start": 3521.08,
+      "text": "Inference is about generating tokens, and we generate tokens."
+    },
+    {
+      "start": 3525.72,
+      "text": "You know, we're just talking about tokens."
+    },
+    {
+      "start": 3528.08,
+      "text": "How NVIDIA's NVLink 72 enabled us to generate tokens at 50 times better performance per unit energy than the previous generation."
+    },
+    {
+      "start": 3537.88,
+      "text": "And so token generation is at the center of almost everything that relates to software in the future and relates to computing."
+    },
+    {
+      "start": 3547.79,
+      "text": "If you look at look at the way we use computing in the past, however, the amount of computation demand for software in the past is a a tiny fraction of what is necessary in the future."
+    },
+    {
+      "start": 3561.47,
+      "text": "And AI is here, AI is not going to go back, AI is only going, only get better from here."
+    },
+    {
+      "start": 3567.43,
+      "text": "And so if you think about it, and you said okay, well the world was investing about 3 to 400 billion a year in classical computing."
+    },
+    {
+      "start": 3578.8,
+      "text": "And now AI is here, and the amount of computation necessary is a thousand times higher than the way we used to do computing."
+    },
+    {
+      "start": 3588.73,
+      "text": "The computing demand is just a lot higher, and so if we continue to believe there's value in it, and we'll talk about that in a second, then the world will invest to produce that token, and so the amount of token generation capability that the world needs is a lot more than 700 billion, and I'm fairly confident."
+    },
+    {
+      "start": 3613.73,
+      "text": "That we're going to continue to generate tokens, we're going to continue to invest in compute capacity, um, from this point out."
+    },
+    {
+      "start": 3621.21,
+      "text": "And and fundamentally because."
+    },
+    {
+      "start": 3625.63,
+      "text": "Every single company depends on software, every software will depend on ai, and so every company will produce tokens, and that's the reason why i call them ai factories."
+    },
+    {
+      "start": 3636.61,
+      "text": "And and whether your company in the cloud data centers, you have ai factories to generate tokens for your revenues, if your enterprise software company, you're gonna generate tokens for the agentic systems that are on top of your tools."
+    },
+    {
+      "start": 3651.89,
+      "text": "If you are a robotics factory."
+    },
+    {
+      "start": 3654.84,
+      "text": "And self driving cars first indication of that, you have huge supercomputers, which are basically ai factories to generate tokens."
+    },
+    {
+      "start": 3664.68,
+      "text": "That goes into your cars, that becomes its ai."
+    },
+    {
+      "start": 3667.56,
+      "text": "And then you also have to put computers inside the cars to continuously generate tokens."
+    },
+    {
+      "start": 3672.39,
+      "text": "And so we are fairly sure now that this is the future of computing."
+    },
+    {
+      "start": 3677.29,
+      "text": "Now why is it so certain that this is the future of computing?"
+    },
+    {
+      "start": 3680.77,
+      "text": "And the reason for that is because."
+    },
+    {
+      "start": 3683.31,
+      "text": "The way we used to do software was pre-recorded."
+    },
+    {
+      "start": 3686.59,
+      "text": "Everything was captured a priori."
+    },
+    {
+      "start": 3689.39,
+      "text": "We pre-compile the software, we pre-write the content, we pre-record the videos."
+    },
+    {
+      "start": 3698.23,
+      "text": "But now everything is generative in real time, and when it is generated in real time, it can take into context of the person, the situation."
+    },
+    {
+      "start": 3708.76,
+      "text": "The query, and the intentions could all be taken into into consideration to generate the outcome of this new software called we call ai, agentic ai."
+    },
+    {
+      "start": 3720.12,
+      "text": "And so, the amount of computation necessary."
+    },
+    {
+      "start": 3724.33,
+      "text": "Is far far greater than pre-recorded, you know, just as just as a a computer has a lot more computation capability than a dvd recorder, a dvd player that was pre-recorded."
+    },
+    {
+      "start": 3737.65,
+      "text": "Artificial intelligence needs a lot more com- uh computing capability than the way we used to do software in the past."
+    },
+    {
+      "start": 3744.57,
+      "text": "Now, the question about the question about computation about sustainability, at the first level is just at the computer science level."
+    },
+    {
+      "start": 3754.93,
+      "text": "This is the way computing is going to be done."
+    },
+    {
+      "start": 3757.59,
+      "text": "Now from an industrial level."
+    },
+    {
+      "start": 3760.42,
+      "text": "because all of our companies."
+    },
+    {
+      "start": 3763.33,
+      "text": "In the final analysis, are powered by software, and the cloud companies are powered by software, and if the new software requires tokens to be generated, and the tokens are monetized."
+    },
+    {
+      "start": 3775.05,
+      "text": "Then it stands to reason that their data center build out directly drives their revenues."
+    },
+    {
+      "start": 3781.18,
+      "text": "and so compute drives revenues and i think they all understand that."
+    },
+    {
+      "start": 3785.3,
+      "text": "i think people are increasingly starting to understand that as well, and then lastly."
+    },
+    {
+      "start": 3790.83,
+      "text": "UM, YOU KNOW, THE BENEFITS THAT AI PRODUCES FOR THE WORLD ULTIMATELY HAS TO GENERATE REVENUES, AND WE'RE SEEING."
+    },
+    {
+      "start": 3801.07,
+      "text": "Right in front, right right being developed as we see, as as as we stand here, agentic ai has turned an inflection point, and it literally happened in the last couple two three months."
+    },
+    {
+      "start": 3813.31,
+      "text": "Of course, inside the industry, we've been seeing it for a while, you know, probably six months or so."
+    },
+    {
+      "start": 3819.64,
+      "text": "UM, BUT THE WORLD IS NOW AWAKENED TO THE AGENTIC AI INFLECTION."
+    },
+    {
+      "start": 3824.88,
+      "text": "THE AGENTS ARE SUPER SMART, THEY'RE SOLVING REAL PROBLEMS."
+    },
+    {
+      "start": 3829.99,
+      "text": "coding is."
+    },
+    {
+      "start": 3831.5,
+      "text": "obviously supported by agentic systems now, and all of our coders here at nvidia are using agentic systems either."
+    },
+    {
+      "start": 3841.05,
+      "text": "Claude Code or OpenAI codex enormously to and oftentimes both and cursor oftentimes all three depends on the use case but they have agents and co design partners engineering partners to help them solve problems."
+    },
+    {
+      "start": 3860.58,
+      "text": "And you could see their revenue skyrocketing, you know, these companies in the case of anthropic, i think their revenues 10x in a year and they are severely capacity constrained because demand is just incredible and the token demand is incredible."
+    },
+    {
+      "start": 3878.62,
+      "text": "The token generation rate is growing exponentially and the same thing with, of course, OpenAI their demand is incredible."
+    },
+    {
+      "start": 3885.72,
+      "text": "And so the more compute that they can stand online, bring online, the faster their revenues will grow, and that goes back tothe the comment that i was saying, that inference is revenues, that compute equals revenues now, in this new new world."
+    },
+    {
+      "start": 3905.76,
+      "text": "And in a lot of ways, that's the reason why."
+    },
+    {
+      "start": 3908.53,
+      "text": "We say it's a new industrial revolution, there are new factories, new infrastructure being built, and this new way of doing computing is not going to go back."
+    },
+    {
+      "start": 3919.33,
+      "text": "And so to the extent that we believe that producing tokens is going to be the future of computing, which I believe and I think largely the industry believes, then we're going to be building out this capacity."
+    },
+    {
+      "start": 3932.09,
+      "text": "From this point forward, and continue to expand from here."
+    },
+    {
+      "start": 3935.93,
+      "text": "Now, the the thing that is, the wave that we're seeing now is the agentic ai inflection."
+    },
+    {
+      "start": 3942.61,
+      "text": "And the next inflection beyond that is physical ai, where we take ai and these agentic systems into the physical applications, such as manufacturing, such as robotics, and so."
+    },
+    {
+      "start": 3954.41,
+      "text": "That's a giant opportunity ahead."
+    },
+    {
+      "start": 3957.51,
+      "text": "Okay。"
+    },
+    {
+      "start": 3961.5,
+      "text": "This concludes the question and answer session."
+    },
+    {
+      "start": 3963.82,
+      "text": "I'll turn the call to Toshaya Harry."
+    },
+    {
+      "start": 3967.74,
+      "text": "In closing, please note jensen will be participating in a fireside chat at the morgan stanley tmt conference in san francisco on march 4th."
+    },
+    {
+      "start": 3975.86,
+      "text": "He'll also be giving a keynote at gtc in san jose on march 16th.",
+      "speaker": "投资者关系团队 · 活动安排",
+      "translation": "会议最后预告了黄仁勋 3 月 16 日在圣何塞 GTC 的主题演讲。"
+    },
+    {
+      "start": 3980.84,
+      "text": "Our earnings call to discuss the results of our first quarter of fiscal 2027 is scheduled for may 20th."
+    },
+    {
+      "start": 3987.28,
+      "text": "Thank you for joining us today."
+    },
+    {
+      "start": 3988.76,
+      "text": "Operator, please go ahead and close the call."
+    },
+    {
+      "start": 3992.79,
+      "text": "Thank you."
+    },
+    {
+      "start": 3993.23,
+      "text": "This concludes today's conference call."
+    },
+    {
+      "start": 3995.27,
+      "text": "You may now disconnect."
+    }
+  ]
+}

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="通过英伟达 FY2026 Q4 业绩电话会体验会议纪要、时间轴和带引用问答。">
   <title>Meeting Agent · 在线演示</title>
-  <link rel="stylesheet" href="demo.css">
-  <script defer src="demo.js"></script>
+  <link rel="stylesheet" href="demo.css?v=563">
+  <script defer src="demo.js?v=563"></script>
 </head>
 <body>
   <header><strong>Meeting Agent</strong><a href="https://github.com/yuangxin/meeting-agent">GitHub 源码 ↗</a></header>
@@ -15,14 +15,15 @@
       <h2>演示会议</h2>
       <p class="selection">英伟达 FY2026 Q4 业绩电话会</p>
       <p>2026 年 2 月 25 日 · 约 67 分钟 · 中文纪要</p>
-      <p>点击时间戳查看对应证据。时间轴展示用于本案例的会议片段。</p>
+      <p>点击时间戳核对英文原文。纪要和转写由 AI 生成，部分专名及数字已校对。</p>
+      <div id="contents" aria-label="纪要目录"></div>
       <p><a href="https://investor.nvidia.com/events-and-presentations/events-and-presentations/event-details/2026/NVIDIA-4th-Quarter-FY26-Financial-Results-2026-sO6kGS3C2P/default.aspx">英伟达官方回放 ↗</a></p>
       <p><a href="https://s201.q4cdn.com/141608511/files/doc_financials/2026/q4/NVDA-Q4-2026-Earnings-Call-25-February-2026-5_00-PM-ET.pdf">官方完整逐字稿（PDF）↗</a></p>
     </aside>
     <article>
       <div class="heading">
         <h1>英伟达 FY2026 Q4 业绩电话会</h1>
-        <p>第四季度业绩、Rubin 出货进度、下一季度指引和分析师问答。</p>
+        <p>2026 年 2 月 25 日 · 66 分 37 秒 · 563 段转写</p>
       </div>
       <nav aria-label="会议视图">
         <button type="button" data-view="notes" aria-pressed="true" aria-controls="notes">纪要</button>
@@ -31,23 +32,23 @@
       </nav>
       <section id="notes" class="view">
         <h2>会议概览</h2>
-        <p class="overview">英伟达第四季度营收 680 亿美元，同比增长 73%，数据中心营收达 620 亿美元。管理层预计下一季度营收 780 亿美元、上下浮动 2%，指引未计入来自中国的数据中心计算收入。首批 Rubin 样品已经交付，管理层在问答环节说明了量产出货计划和起始爬坡的不确定性。</p>
+        <p id="summary" class="overview" role="status">正在加载会议纪要…</p>
         <div id="notes-groups"></div>
       </section>
       <section id="transcript" class="view" hidden>
         <h2>会议时间轴</h2>
-        <label for="search">搜索会议证据</label>
-        <input id="search" type="search" placeholder="例如 数据中心、Rubin 或 GTC">
+        <label for="search">搜索英文原文、时间或精选中文译文</label>
+        <input id="search" type="search" placeholder="例如 Blackwell、数据中心或 05:31">
+        <p id="count" role="status"></p>
         <ul id="source-list" class="rows"></ul>
         <p id="empty" role="status" hidden>没有匹配的会议片段。</p>
       </section>
       <section id="questions" class="view" hidden>
         <h2>会议问答</h2>
-        <p>选择一个预置问题，查看回答和对应的原文证据。</p>
+        <p>展开问题查看已保存的回答和原文出处。</p>
         <div id="presets"></div>
-        <div id="answer" class="overview" aria-live="polite" hidden></div>
       </section>
-      <aside id="evidence" class="evidence" hidden aria-labelledby="evidence-heading">
+      <dialog id="evidence" class="evidence" aria-labelledby="evidence-heading">
         <div class="evidence-heading">
           <h2 id="evidence-heading">引用出处</h2>
           <button type="button" id="close-evidence" aria-label="关闭引用出处">关闭</button>
@@ -56,7 +57,7 @@
         <div class="evidence-actions">
           <button type="button" id="open-source">在时间轴查看</button>
         </div>
-      </aside>
+      </dialog>
       <p id="load-error" class="view" role="status" hidden>演示数据加载失败，请刷新页面。</p>
     </article>
   </main>
