@@ -118,7 +118,7 @@ Copy-Item .env.example .env
 
 事实 F1 使用 RAGAS FactualCorrectness 衡量回答与参考答案的事实匹配程度。纪要单独核验，三轮均覆盖 4 个预设要点，每轮抽取的 9 项事实均有原文支持。以上结果来自单场会议。
 
-[评测方法与复现](EVALUATION.md) · [逐题和逐轮得分](evaluation/results.md) · [测试问题](evaluation/bench-nv.json) · [F1 参考答案](evaluation/nv-references.json)
+[30 道评测题详解](evaluation/questions.md) · [评测方法与复现](EVALUATION.md) · [逐题和逐轮得分](evaluation/results.md) · [原始题集](evaluation/bench-nv.json) · [F1 参考答案](evaluation/nv-references.json)
 
 ## 自动化测试
 
