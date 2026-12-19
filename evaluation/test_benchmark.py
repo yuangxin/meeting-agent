@@ -1,6 +1,7 @@
 import unittest
 from collections import Counter
 import benchmark as b
+import compare_retrieval as retrieval
 
 
 class BenchmarkTests(unittest.TestCase):
@@ -25,6 +26,25 @@ class BenchmarkTests(unittest.TestCase):
         scores = b.measure([{'a'},{'b'}],['c','a','a'],[])
         self.assertEqual(scores['recall_at_10'],.5)
         self.assertEqual(scores['mrr_at_10'],.5)
+
+    def test_segment_and_group_metrics(self):
+        case = {"evidence": [[1, 2, 3], [3, 4]]}
+        row = dict(ranked_ids=["segment-0003"] * 2, context_ids=["segment-0001"])
+        retrieval.score_nvidia_row(case, row)
+        self.assertEqual(row["recall_at_10"], 0.25)
+        self.assertEqual(row["group_recall_at_10"], 1)
+        self.assertTrue(row["all_evidence_at_10"])
+        self.assertEqual(row["context_coverage"], 0.5)
+        self.assertFalse(row["all_evidence"])
+        self.assertEqual(row["recall_at_5"], 0.25)
+
+    def test_cutoff_and_unanswerable(self):
+        scores = b.measure([{"a"}], list("0123456789a"), ["a"])
+        for key in ("mrr_at_10", "recall_at_10", "group_recall_at_10", "ndcg_at_10"):
+            self.assertEqual(scores[key], 0)
+        self.assertEqual(scores["coverage"], 1)
+        self.assertFalse(scores["all_evidence_at_10"])
+        self.assertTrue(all(v is None for v in b.measure([], [], []).values()))
 
     def test_reference_coverage(self):
         self.assertEqual(set(b.SETS), {'nv'})

@@ -22,9 +22,8 @@ from dotenv import load_dotenv
 from fastapi.testclient import TestClient
 
 import demo
-from compare_retrieval import evidence_groups, measure, read_segments
+from compare_retrieval import coverage, evidence_groups, measure, read_segments
 from reference_judge import METRICS, review_answer
-from run_nvidia import coverage
 from text_ai import MODEL
 
 

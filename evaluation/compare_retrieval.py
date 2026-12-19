@@ -1,6 +1,10 @@
-"""Compare retrieval variants using frozen labels without calling a generator."""
+"""Compare retrieval variants using frozen labels with optional NVIDIA QA."""
 
 import argparse
+import asyncio
+from contextlib import AsyncExitStack
+import hashlib
+import os
 from collections import defaultdict
 from html import unescape
 import json
@@ -9,13 +13,15 @@ from pathlib import Path
 import re
 from statistics import mean, median
 import sys
-from time import perf_counter
+from time import perf_counter, sleep
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from retrieval import language, position_indices, retrieve_segments, semantic_rank
-from text_ai import DeepSeek
+from text_ai import DeepSeek, IncompleteModelOutput, MODEL
+from retrieval import EN_MODEL, fuse_rankings, keyword_rank, semantic_model
+import httpx
 
 
 def evidence_groups(case, segments, *, transcript_id=None):
@@ -35,9 +41,15 @@ def evidence_groups(case, segments, *, transcript_id=None):
     return [{f"segment-{i:04d}" for i in group} for group in case["evidence"]]
 
 
+def coverage(groups, ids):
+    present = set(ids)
+    return mean(bool(group & present) for group in groups) if groups else None
+
+
 def measure(groups, ranked, context):
-    hits = [bool(set(context) & group) for group in groups]
-    metrics = {"coverage": mean(hits), "all_evidence": all(hits)}
+    """Recall counts unique segments. Group recall counts groups hit at least once."""
+    context_score = coverage(groups, context)
+    metrics = {"coverage": context_score, "all_evidence": context_score == 1 if groups else None}
     relevant = set().union(*groups)
     ranked = list(dict.fromkeys(ranked))
     for k in (5, 10):
@@ -47,9 +59,10 @@ def measure(groups, ranked, context):
             f"recall_at_{k}": len(gains) / len(relevant) if relevant else 0.0,
             f"mrr_at_{k}": 1 / gains[0] if gains else 0.0,
             f"ndcg_at_{k}": sum(1 / log2(rank + 1) for rank in gains) / ideal if ideal else 0.0,
-            f"group_recall_at_{k}": mean(bool(set(ranked[:k]) & group) for group in groups),
+            f"group_recall_at_{k}": coverage(groups, ranked[:k]),
         })
-    return metrics
+    metrics["all_evidence_at_10"] = metrics["group_recall_at_10"] == 1
+    return metrics if groups else dict.fromkeys(metrics)
 
 
 def read_segments(path):
@@ -94,13 +107,192 @@ def merge_timed(rows):
             for i, (start, end, speaker, text) in enumerate(sorted(chunks), 1)]
 
 
+DATASET = Path(__file__).with_name("nvidia-fy2026-q4.json")
+
+K = 10
+RRF_WEIGHTS = (0.6, 1.0)
+BASELINES = ("bm25", "vector", "hybrid")
+WEIGHTED = "hybrid-weighted"
+EXPANDED = "hybrid-expanded"
+METHODS = (*BASELINES, WEIGHTED, EXPANDED)
+
+
+def save(report, output):
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = output.with_suffix(".tmp")
+    temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
+    temporary.replace(output)
+
+
+def build_rows(cases, source, methods):
+    texts = tuple(row["text"] for row in source)
+    rows = {}
+    for case in cases:
+        question = case["question"]
+        bm25 = keyword_rank(question, texts, K * 2)
+        vector = semantic_rank(question, texts, "en", K * 2)
+        rankings = {
+            "bm25": bm25[:K], "vector": vector[:K], "hybrid": fuse_rankings(bm25, vector, limit=K),
+            WEIGHTED: fuse_rankings(bm25, vector, limit=K, weights=RRF_WEIGHTS),
+            EXPANDED: fuse_rankings(bm25, vector, limit=K),
+        }
+        for method in methods:
+            ranking = rankings[method]
+            radius = 2 if method == EXPANDED else 1
+            nearby = sorted({j for i in ranking for j in range(max(0, i - radius), min(len(source), i + radius + 1))})
+            rows[f"{method}/{case['id']}"] = {
+                "case": case["id"], "method": method,
+                "ranked_ids": [source[i]["id"] for i in ranking],
+                "context_ids": [source[i]["id"] for i in nearby],
+            }
+    return rows
+
+
+def answer(model, case, context):
+    for attempt in range(2):
+        try:
+            return model.answer_from_evidence(case["question"], context, False)
+        except (httpx.TransportError, IncompleteModelOutput):
+            if attempt:
+                raise
+        except httpx.HTTPStatusError as error:
+            if attempt or error.response.status_code not in {429, 500, 502, 503, 504}:
+                raise
+            sleep(2)
+
+
+def score_nvidia_row(case, row):
+    scores = measure(evidence_groups(case, ()), row["ranked_ids"], row["context_ids"])
+    row["context_coverage"] = scores.pop("coverage")
+    row.update(scores)
+
+
+async def run_nvidia(output, qa):
+    import torch
+    from importlib.metadata import version
+    start = perf_counter()
+    dataset_bytes = DATASET.read_bytes()
+    dataset = json.loads(dataset_bytes)
+    record = ROOT / "output" / "history" / dataset["record_id"] / "record.json"
+    job = json.loads(record.read_text(encoding="utf-8"))
+    source = job["result"]["segments"]
+    segments = {row["id"]: row for row in source}
+    cases = {case["id"]: case for case in dataset["cases"]}
+    for case in cases.values():
+        for group in case["evidence"]:
+            assert all(f"segment-{number:04d}" in segments for number in group)
+    checksum = hashlib.sha256(dataset_bytes + json.dumps(source, ensure_ascii=False).encode()).hexdigest()
+    torch.set_num_threads(min(4, torch.get_num_threads()))
+    if semantic_model(EN_MODEL) is None:
+        raise RuntimeError("The installed vector model is required to compare the five methods.")
+    if output.exists():
+        report = json.loads(output.read_text(encoding="utf-8"))
+        if report.get("metric_schema") != "segment-v1" or report["benchmark_checksum"] != checksum:
+            raise RuntimeError("Incompatible checkpoint. Choose a new --output path.")
+    else:
+        report = {
+            "metric_schema": "segment-v1", "benchmark_checksum": checksum, "transcript_segments": len(source),
+            "duration_seconds": job["result"]["duration_seconds"], "ragas_version": version("ragas") if qa else None,
+            "generator": MODEL, "judge": MODEL, "embedding_model": EN_MODEL, "k": K,
+            "results": {},
+        }
+    missing = [method for method in METHODS if any(f"{method}/{k}" not in report["results"] for k in cases)]
+    if missing:
+        for key, row in build_rows(cases.values(), source, missing).items():
+            report["results"].setdefault(key, row)
+        report["weighted_rrf_weights"] = list(RRF_WEIGHTS)
+    rows = report["results"]
+    for row in rows.values():
+        score_nvidia_row(cases[row["case"]], row)
+    save(report, output)
+    for method in METHODS:
+        measured = [r for r in rows.values() if r["method"] == method and r["recall_at_10"] is not None]
+        print(f"{method}: Recall@{K}={mean(r['recall_at_10'] for r in measured):.3f}, "
+              f"MRR@{K}={mean(r['mrr_at_10'] for r in measured):.3f}, "
+              f"GroupRecall@{K}={mean(r['group_recall_at_10'] for r in measured):.3f}, "
+              f"context coverage={mean(r['context_coverage'] for r in measured):.3f} ({len(measured)} questions)",
+              flush=True)
+
+    if not qa:
+        return
+    os.environ.setdefault("RAGAS_DO_NOT_TRACK", "true")
+    from demo import get_deepseek_key
+    from instructor import Mode, from_openai
+    from openai import AsyncOpenAI
+    from ragas.llms.base import InstructorLLM
+    from ragas.metrics.collections import FactualCorrectness, Faithfulness
+
+    report["ragas_version"] = version("ragas")
+    key = get_deepseek_key()
+    gate = asyncio.Semaphore(8)
+    async with AsyncExitStack() as resources:
+        judge = await resources.enter_async_context(
+            AsyncOpenAI(api_key=key, base_url="https://api.deepseek.com/v1", timeout=70)
+        )
+        client = resources.enter_context(httpx.Client(timeout=70))
+        model = DeepSeek(client, key)
+        llm = InstructorLLM(
+            client=from_openai(judge, mode=Mode.JSON), model=MODEL, provider="openai",
+            max_tokens=2500, extra_body={"thinking": {"type": "disabled"}},
+        )
+        faithfulness = Faithfulness(llm=llm)
+        correctness = FactualCorrectness(llm=llm, mode="f1")
+
+        async def evaluate(row):
+            case = cases[row["case"]]
+            context = [segments[identifier] for identifier in row["context_ids"]]
+            row.pop("error", None)
+            async with gate:
+                try:
+                    if "answer" not in row:
+                        row["answer"] = await asyncio.to_thread(answer, model, case, context)
+                        save(report, output)
+                    supplied = row["answer"]
+                    abstained = not supplied["evidence_ids"]
+                    if not case["evidence"]:
+                        row["abstained"] = abstained
+                    elif abstained:
+                        row.update(answer_f1=0.0, faithfulness=None)
+                    else:
+                        if "faithfulness" not in row:
+                            score = await faithfulness.ascore(
+                                user_input=case["question"], response=supplied["answer"],
+                                retrieved_contexts=[segment["text"] for segment in context],
+                            )
+                            row["faithfulness"] = float(score.value)
+                            save(report, output)
+                        if "answer_f1" not in row:
+                            score = await correctness.ascore(response=supplied["answer"], reference=case["reference"])
+                            row["answer_f1"] = float(score.value)
+                except Exception as error:
+                    row["error"] = type(error).__name__
+                save(report, output)
+                print(row["method"], row["case"], row.get("answer_f1"), row.get("error", "ok"), flush=True)
+
+        await asyncio.gather(*(evaluate(row) for row in rows.values()
+                               if "answer_f1" not in row and "abstained" not in row))
+
+    print(f"Evaluation artifacts: {output}. Elapsed: {perf_counter() - start:.1f}s", flush=True)
+    if any("error" in row for row in rows.values()):
+        raise SystemExit(1)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("dataset", type=Path)
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("dataset", nargs="?", type=Path)
+    mode.add_argument("--nvidia", action="store_true", help="Compare five methods on the saved NVIDIA dataset")
+    p.add_argument("--qa", action="store_true", help="Run paid NVIDIA generation and grading")
     p.add_argument("--record-id")
     p.add_argument("--transcript", type=Path, help="A transcript snapshot or array of timestamped segments")
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
+    if args.nvidia:
+        if args.transcript or args.record_id:
+            p.error("--nvidia uses its fixed record")
+        return asyncio.run(run_nvidia(args.output, args.qa))
+    if args.qa:
+        p.error("--qa requires --nvidia")
     data = json.loads(args.dataset.read_text(encoding="utf-8"))
     if args.transcript and any("time_windows" not in row for row in data["cases"]):
         p.error("Use time_windows labels when comparing a different transcript")
@@ -154,7 +346,7 @@ def main():
                                   "seconds": perf_counter() - start, **measure(groups, ranked, context)})
     summary = {}
     for name, results in rows.items():
-        keys = ["coverage", "all_evidence", *(f"{metric}_at_{k}" for k in (5, 10)
+        keys = ["coverage", "all_evidence", "all_evidence_at_10", *(f"{metric}_at_{k}" for k in (5, 10)
                 for metric in ("recall", "mrr", "ndcg", "group_recall"))]
         summary[name] = {key: mean(row[key] for row in results) if results else None for key in keys} | {
             "cases": len(results), "skipped": skipped[name],
