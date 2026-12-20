@@ -1,65 +1,65 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="通过英伟达 FY2026 Q4 业绩电话会体验会议纪要、时间轴和带引用问答。">
-  <title>Meeting Agent · 在线演示</title>
-  <link rel="stylesheet" href="demo.css?v=563">
-  <script defer src="demo.js?v=563"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting Agent · Video walkthrough</title>
+<meta name="description" content="Watch a meeting recording and a handwritten outline become an editable report with timestamped sources.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6fb;color:#1b1b38;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1250px,93%);margin:auto;padding:26px 0 48px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:19px;border-bottom:1px solid #dedeea}
+strong{font-size:20px;letter-spacing:-.6px}strong:before{content:"";display:inline-block;background:repeating-linear-gradient(90deg,#5a48c6 0 4px,transparent 4px 7px);clip-path:polygon(0 40%,20% 40%,20% 15%,43% 15%,43% 0,63% 0,63% 25%,82% 25%,82% 40%,100% 40%,100% 65%,82% 65%,82% 80%,63% 80%,63% 100%,43% 100%,43% 85%,20% 85%,20% 65%,0 65%);width:33px;height:26px;margin-right:10px;vertical-align:middle}
+a{color:#503eb4;text-decoration:none;font-weight:600;font-size:14px}a:hover{text-decoration:underline}
+h1{font-size:clamp(25px,3.2vw,43px);letter-spacing:-.045em;line-height:1.15;margin:26px 0 10px}
+p{color:#5a5a76;margin:0 0 21px;font-size:15px}
+article{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:22px;align-items:start}
+video{width:100%;aspect-ratio:16/9;display:block;background:#171833;border-radius:14px;box-shadow:0 10px 32px #13144114}
+nav{background:white;border:1px solid #e1e1ee;border-radius:14px;padding:16px 10px}
+h2{margin:0 10px 12px;font-size:15px}button{display:flex;align-items:center;gap:14px;width:100%;border:none;border-radius:8px;background:none;color:inherit;line-height:1.35;font-family:inherit;font-size:14px;text-align:left;padding:13px 10px;cursor:pointer}
+button:hover{background:#f5f4fa}button[aria-current=true]{color:#4a34ab;background:#eeebff;font-weight:650}time{color:#6757ba;font:13px Consolas,monospace}
+footer{margin-top:22px;font-size:13px;color:#666683}footer span{max-width:78ch}a:focus-visible,button:focus-visible{outline:3px solid #6250bc}
+@media(max-width:900px){article{grid-template-columns:1fr}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}h2{grid-column:1/-1}button{padding:11px 8px}}
+</style>
 </head>
 <body>
-  <header><strong>Meeting Agent</strong><a href="https://github.com/yuangxin/meeting-agent">GitHub 源码 ↗</a></header>
-  <main>
-    <aside class="meeting">
-      <h2>演示会议</h2>
-      <p class="selection">英伟达 FY2026 Q4 业绩电话会</p>
-      <p>2026 年 2 月 25 日 · 约 67 分钟 · 中文纪要</p>
-      <p>点击时间戳核对英文原文。纪要和转写由 AI 生成，部分专名及数字已校对。</p>
-      <div id="contents" aria-label="纪要目录"></div>
-      <p><a href="https://investor.nvidia.com/events-and-presentations/events-and-presentations/event-details/2026/NVIDIA-4th-Quarter-FY26-Financial-Results-2026-sO6kGS3C2P/default.aspx">英伟达官方回放 ↗</a></p>
-      <p><a href="https://s201.q4cdn.com/141608511/files/doc_financials/2026/q4/NVDA-Q4-2026-Earnings-Call-25-February-2026-5_00-PM-ET.pdf">官方完整逐字稿（PDF）↗</a></p>
-    </aside>
-    <article>
-      <div class="heading">
-        <h1>英伟达 FY2026 Q4 业绩电话会</h1>
-        <p>2026 年 2 月 25 日 · 66 分 37 秒 · 563 段转写</p>
-      </div>
-      <nav aria-label="会议视图">
-        <button type="button" data-view="notes" aria-pressed="true" aria-controls="notes">纪要</button>
-        <button type="button" data-view="transcript" aria-pressed="false" aria-controls="transcript">时间轴</button>
-        <button type="button" data-view="questions" aria-pressed="false" aria-controls="questions">问答</button>
-      </nav>
-      <section id="notes" class="view">
-        <h2>会议概览</h2>
-        <p id="summary" class="overview" role="status">正在加载会议纪要…</p>
-        <div id="notes-groups"></div>
-      </section>
-      <section id="transcript" class="view" hidden>
-        <h2>会议时间轴</h2>
-        <label for="search">搜索英文原文、时间或精选中文译文</label>
-        <input id="search" type="search" placeholder="例如 Blackwell、数据中心或 05:31">
-        <p id="count" role="status"></p>
-        <ul id="source-list" class="rows"></ul>
-        <p id="empty" role="status" hidden>没有匹配的会议片段。</p>
-      </section>
-      <section id="questions" class="view" hidden>
-        <h2>会议问答</h2>
-        <p>展开问题查看已保存的回答和原文出处。</p>
-        <div id="presets"></div>
-      </section>
-      <dialog id="evidence" class="evidence" aria-labelledby="evidence-heading">
-        <div class="evidence-heading">
-          <h2 id="evidence-heading">引用出处</h2>
-          <button type="button" id="close-evidence" aria-label="关闭引用出处">关闭</button>
-        </div>
-        <ul id="quotes" class="rows"></ul>
-        <div class="evidence-actions">
-          <button type="button" id="open-source">在时间轴查看</button>
-        </div>
-      </dialog>
-      <p id="load-error" class="view" role="status" hidden>演示数据加载失败，请刷新页面。</p>
-    </article>
-  </main>
+<main>
+<header><strong>Meeting Agent</strong><a href="https://github.com/yuangxin/meeting-agent">View on GitHub ↗</a></header>
+<h1>From a meeting recording to a report</h1>
+<p>Follow the NVIDIA FY2026 Q4 earnings call through transcription, handwritten notes and source checks.</p>
+<article>
+<video id="film" controls playsinline preload="metadata" poster="walkthrough.jpg" src="meeting-agent.mp4" aria-label="Meeting Agent walkthrough with English narration and subtitles">
+<track kind="chapters" srclang="en" label="Chapters" src="chapters.vtt">
+</video>
+<nav aria-label="Video chapters"><h2>Jump to a chapter</h2>
+<button data-at="0.000"><time>00:00</time>Overview</button>
+<button data-at="5.800"><time>00:05</time>Import &amp; speakers</button>
+<button data-at="19.400"><time>00:19</time>Review minutes</button>
+<button data-at="42.333"><time>00:42</time>Search &amp; correct</button>
+<button data-at="56.800"><time>00:56</time>Ask a question</button>
+<button data-at="70.867"><time>01:10</time>Handwriting OCR</button>
+<button data-at="86.733"><time>01:26</time>Complete notes</button>
+<button data-at="102.933"><time>01:42</time>Replay &amp; export</button>
+<button data-at="118.733"><time>01:58</time>Meeting history</button>
+</nav>
+</article>
+<footer><span>English narration and on-screen captions · Chinese interface<br>Recorded with saved meeting results. Processing times are shortened.</span><a href="meeting-agent.mp4" download>Download MP4 ↓</a></footer>
+</main>
+<script>
+const player=document.querySelector('video');
+const buttons=[...document.querySelectorAll('nav button')];
+function highlight(){
+ const current=buttons.filter(b=>Number(b.dataset.at)<=player.currentTime).pop();
+ buttons.forEach(b=>b.setAttribute('aria-current',String(b===current)));
+}
+for(const button of buttons)button.addEventListener('click',()=>{
+ player.currentTime=Number(button.dataset.at);
+ player.play().catch(()=>player.focus());
+ if(player.getBoundingClientRect().top<0)player.scrollIntoView({block:'center'});
+});
+player.addEventListener('timeupdate',highlight);
+highlight();
+</script>
 </body>
 </html>
