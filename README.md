@@ -4,24 +4,15 @@
 
 拖入文件后，Meeting Agent 自动转写并生成会议概览、决策、待办和未决问题。点击引用即可定位到原文和播放时间，也可以继续追问本场会议。
 
-[界面演示](#界面演示) · [工作流](#工作流) · [LangChain 问答](#langchain-长会议问答流程) · [本地运行](#本地运行) · [长会议评测](#长会议评测) · [30 道题详解](evaluation/questions.md)
+[视频演示](#视频演示) · [工作流](#工作流) · [LangChain 问答](#langchain-长会议问答流程) · [本地运行](#本地运行) · [长会议评测](#长会议评测) · [30 道题详解](evaluation/questions.md)
 
-## 界面演示
+## 视频演示
 
-[观看项目演示视频](https://yuangxin.github.io/meeting-agent/) · 英文旁白和字幕，约 2 分钟。通过英伟达 FY2026 Q4 电话会展示导入、纪要、原文校对、问答、手写笔记补全、录音回听和导出。录制使用已保存的会议结果，省略了部分处理等待时间。
+[![点击播放 Meeting Agent 项目演示，时长 2 分 07 秒，英文旁白和中英双语字幕](docs/walkthrough.jpg)](https://yuangxin.github.io/meeting-agent/meeting-agent.mp4?v=zh-en)
 
-以下截图使用英伟达 FY2026 Q4 公开业绩电话会。可以从纪要打开时间戳，也可以在问答页查看回答引用的原句。
+[▶ 直接播放视频](https://yuangxin.github.io/meeting-agent/meeting-agent.mp4?v=zh-en) · [按章节观看](https://yuangxin.github.io/meeting-agent/) · 2 分 07 秒 · 英文旁白 · 中英双语字幕
 
-![纪要工作台，展示会议摘要、决策、时间戳和章节目录](docs/images/meeting-notes.png)
-
-<details>
-<summary>查看原文和问答界面</summary>
-
-![原文页面，展示逐句转写、时间戳、搜索和校对入口](docs/images/meeting-transcript.png)
-
-![问答页面，展示回答、时间戳引用和原文出处侧栏](docs/images/meeting-qa.png)
-
-</details>
+以英伟达 FY2026 Q4 财报电话会为例，演示如何从录音生成纪要、校对原文、追问会议内容，再用手写笔记补全报告并回听录音。录制使用已保存的会议结果，省略了部分处理等待时间。
 
 ## 功能
 
