@@ -84,6 +84,7 @@ function showFile(files) {
 }
 
 function resetView(id) {
+  resetReport();
   viewVersion++;
   activeId = id;
   activeJob = undefined;
@@ -854,9 +855,12 @@ for (const media of [element("evidence-video"), element("evidence-audio")]) {
 }
 
 function closeEvidence(restoreFocus = false) {
+  element("playback-status").textContent = "";
+  evidenceTrigger?.removeAttribute("aria-current");
   stopEvidencePlayback();
   for (const media of [element("evidence-video"), element("evidence-audio")]) {
     media.hidden = true;
+    media.ontimeupdate = null;
     media.onloadedmetadata = null;
     media.onerror = null;
     if (media.hasAttribute("src")) {
@@ -879,10 +883,11 @@ element("open-evidence-source").addEventListener("click", () => {
   document.getElementById(item.segment_id)?.querySelector("button")?.focus({ preventScroll: true });
 });
 
-function openEvidence(item, trigger) {
+function openEvidence(item, trigger, playClip = false) {
   closeEvidence();
   currentEvidence = item;
   evidenceTrigger = trigger;
+  trigger?.setAttribute("aria-current", "true");
   element("evidence-meta").textContent = [
     item.title, item.speaker, Number.isFinite(item.start_seconds) ? timestamp(item.start_seconds) : "",
   ].filter(Boolean).join(" · ");
@@ -893,22 +898,37 @@ function openEvidence(item, trigger) {
     speakerPreview = undefined;
     const media = element(audioName.test(record.filename) ? "evidence-audio" : "evidence-video");
     media.onloadedmetadata = () => { media.currentTime = item.start_seconds; };
-    media.onerror = () => { media.hidden = true; };
+    media.onerror = () => {
+      media.hidden = true;
+      element("playback-status").textContent = "录音加载失败，仍可核对下方原文。";
+    };
     media.src = `/api/history/${activeId}/media`;
     media.hidden = false;
+    if (playClip) {
+      media.ontimeupdate = () => {
+        if (media.currentTime >= item.end_seconds) {
+          media.pause();
+          media.ontimeupdate = null;
+        }
+      };
+      media.play().catch(() => {
+        if (currentEvidence === item && !media.error)
+          element("playback-status").textContent = "请点击播放器中的播放键。";
+      });
+    }
   }
   element("evidence-panel").hidden = false;
   element("evidence-heading").focus({ preventScroll: true });
   element("evidence-panel").scrollIntoView({ block: "nearest" });
 }
 
-function addCitations(container, ids, sources) {
+function addCitations(container, ids, sources, playClip = false) {
   const items = sources || ids.flatMap((id) => {
     const segment = completedResult?.segments.find((item) => item.id === id);
     if (!segment) return [];
     return [{
       record_id: activeId, segment_id: id, title: activeJob?.title,
-      start_seconds: segment.start_seconds, text: segment.text,
+      start_seconds: segment.start_seconds, end_seconds: segment.end_seconds, text: segment.text,
       speaker: segment.speaker == null ? "" : speakerLabel(segment.speaker),
     }];
   });
@@ -918,9 +938,11 @@ function addCitations(container, ids, sources) {
     citation.type = "button";
     citation.className = "secondary citation";
     const label = Number.isFinite(item.start_seconds) ? timestamp(item.start_seconds) : "原文";
-    citation.textContent = label;
-    citation.setAttribute("aria-label", `查看出处 ${citation.textContent}`);
-    citation.addEventListener("click", () => openEvidence(item, citation));
+    const playable = playClip && activeJob?.filename && Number.isFinite(item.start_seconds);
+    citation.textContent = playable ? "▶ " + label : label;
+    citation.title = item.text;
+    citation.setAttribute("aria-label", (playable ? "播放原声 " : "查看出处 ") + label);
+    citation.addEventListener("click", () => openEvidence(item, citation, playable));
     container.append(citation);
   }
 }
@@ -1371,3 +1393,136 @@ element("ask-form").addEventListener("submit", (event) => {
 const initialRecord = window.location.hash.slice(1);
 if (/^[0-9a-f]{32}$/.test(initialRecord)) openRecord(initialRecord);
 else refreshHistory();
+
+function resetReport() {
+  element("photo-name").textContent = "单张 JPG / PNG · 最大 5 MB";
+  const preview = element("photo-preview");
+  if (preview.src) URL.revokeObjectURL(preview.src);
+  preview.removeAttribute("src");
+  preview.hidden = element("report-result").hidden = true;
+  for (const id of ["photo", "outline"]) element(id).value = "";
+  element("report-links").replaceChildren();
+  element("report-status").textContent = "";
+  reportBusy(false);
+}
+
+function reportBusy(busy) {
+  element("photo-drop").setAttribute("aria-disabled", String(busy));
+  element("report-result").inert = busy;
+  for (const id of ["photo", "outline", "recognize", "expand-notes"]) {
+    element(id).disabled = busy;
+  }
+}
+
+const photoDrop = element("photo-drop");
+const photoInput = element("photo");
+for (const eventName of ["dragenter", "dragover"]) {
+  photoDrop.addEventListener(eventName, event => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = photoInput.disabled ? "none" : "copy";
+    if (!photoInput.disabled) photoDrop.classList.add("over");
+  });
+}
+photoDrop.ondragleave = event => {
+  if (!photoDrop.contains(event.relatedTarget)) photoDrop.classList.remove("over");
+};
+photoDrop.ondrop = event => {
+  event.preventDefault();
+  photoDrop.classList.remove("over");
+  if (photoInput.disabled) return;
+  photoInput.files = event.dataTransfer.files;
+  previewPhoto();
+};
+photoInput.onchange = previewPhoto;
+
+function previewPhoto() {
+  const file = photoInput.files[0];
+  const preview = element("photo-preview");
+  if (preview.src) URL.revokeObjectURL(preview.src);
+  if (photoInput.files.length !== 1 || !["image/jpeg", "image/png"].includes(file.type)
+      || !file.size || file.size > 5000000) {
+    photoInput.value = "";
+    preview.hidden = true;
+    preview.removeAttribute("src");
+    element("photo-name").textContent = "请重新选择一张 5 MB 以内的 JPG 或 PNG 照片";
+    element("report-status").textContent = "";
+    return;
+  }
+  element("photo-name").textContent = file.name;
+  preview.src = URL.createObjectURL(file);
+  preview.hidden = false;
+  element("report-status").textContent = "请点击识别照片，或手动更新笔记。";
+}
+
+async function processNotes(ocr) {
+  const version = viewVersion;
+  const path = '/api/documents/' + documentId;
+  const outline = element("outline");
+  const status = element("report-status");
+  try {
+    const file = element("photo").files[0];
+    if (ocr && (!file || file.size > 5000000)) throw Error("请选择 5 MB 以内的照片。");
+    if (!ocr && !outline.value.trim()) throw Error("请先填写笔记。");
+    if ((ocr ? outline.value : !element("report-result").hidden) && !confirm(ocr ? "覆盖已有笔记？" : "重新生成并覆盖现有报告？")) return;
+    reportBusy(true);
+    status.textContent = ocr ? "正在识别照片…" : "正在根据会议原文补全…";
+    if (ocr) {
+      const image = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = () => reject(Error("读取图片失败。"));
+        reader.readAsDataURL(file);
+      });
+      if (version !== viewVersion) return;
+      const result = await postJson(path + "/handwriting", {image});
+      if (version !== viewVersion) return;
+      outline.value = result.text;
+      status.textContent = "请核对数字、日期和标题，再补全报告。";
+      return;
+    }
+    if (outline.value.length > 6000) throw Error("请将笔记缩短至 6000 字以内。");
+    const {sections} = await postJson(path + "/report", {notes: outline.value});
+    if (version !== viewVersion) return;
+    renderReport(sections);
+    status.textContent = "报告已生成。点击时间戳回听对应片段，点击正文即可编辑。";
+    element("report-result").scrollIntoView({block:"start"});
+  } catch (error) {
+    if (version === viewVersion) status.textContent = error.message;
+  } finally {
+    if (version === viewVersion) reportBusy(false);
+  }
+}
+element("recognize").onclick = () => processNotes(true);
+element("expand-notes").onclick = () => processNotes(false);
+function renderReport(sections) {
+  closeEvidence();
+  const container = element("report-links");
+  container.replaceChildren();
+  for (const {title, body, evidence_ids} of sections) {
+    const section = document.createElement("section");
+    const heading = document.createElement("h3");
+    const paragraph = document.createElement("div");
+    heading.textContent = title;
+    paragraph.textContent = body;
+    for (const field of [heading, paragraph]) {
+      field.contentEditable = "plaintext-only";
+      field.setAttribute("aria-label", "编辑" + (field === heading ? "标题" : "正文") + title);
+    }
+    const sources = document.createElement("div");
+    sources.className = "report-sources";
+    sources.textContent = evidence_ids.length ? (activeJob?.filename ? "回听原声" : "核对原文") : "缺少原文依据";
+    addCitations(sources, [...new Set(evidence_ids)], null, true);
+    section.append(heading, paragraph, sources);
+    container.append(section);
+  }
+  element("report-result").hidden = false;
+}
+
+element("save-report").onclick = () => {
+  const markdown = [...element("report-links").children].map(section => {
+    const [heading, paragraph, sources] = section.children;
+    const times = [...sources.querySelectorAll("button")].map(b => b.textContent.replace("▶ ", ""));
+    return "## " + heading.innerText + "\n\n" + paragraph.innerText + "\n\n" + times.join(" · ");
+  }).join("\n\n");
+  saveFile(markdown, "text/markdown", "report.md");
+};
