@@ -8,9 +8,9 @@
 
 ## 视频演示
 
-[![点击播放 Meeting Agent 项目演示，时长 2 分 07 秒，英文旁白和中英双语字幕](docs/walkthrough.jpg)](https://yuangxin.github.io/meeting-agent/meeting-agent.mp4?v=zh-en)
+https://github.com/user-attachments/assets/cbaf7b4d-24e3-4f58-80cc-560829466fb8
 
-[▶ 直接播放视频](https://yuangxin.github.io/meeting-agent/meeting-agent.mp4?v=zh-en) · [按章节观看](https://yuangxin.github.io/meeting-agent/) · 2 分 07 秒 · 英文旁白 · 中英双语字幕
+[高清 MP4](https://yuangxin.github.io/meeting-agent/meeting-agent.mp4?v=zh-en) · [按章节观看](https://yuangxin.github.io/meeting-agent/) · 2 分 07 秒 · 英文旁白 · 中英双语字幕
 
 以英伟达 FY2026 Q4 财报电话会为例，演示如何从录音生成纪要、校对原文、追问会议内容，再用手写笔记补全报告并回听录音。录制使用已保存的会议结果，省略了部分处理等待时间。
 
